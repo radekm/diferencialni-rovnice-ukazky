@@ -15,7 +15,7 @@ máš vyzkoušet.
 | 1 | [Co je diferenciální rovnice](01-co-je-diferencialni-rovnice.md) |
 | 2 | [Eulerova metoda a integrál](02-eulerova-metoda-a-integral.md) |
 | 3 | [Separace proměnných, exponenciála, logaritmus](03-separace-promennych.md) |
-| 4 | Lineární rovnice 1. řádu a rovnováha |
+| 4 | [Lineární rovnice 1. řádu a rovnováha](04-linearni-rovnice-a-rovnovaha.md) |
 | 5 | Soustavy rovnic |
 | 6 | Šíření nemoci (model SIR) |
 | 7 | Rovnice 2. řádu: kmitání |
@@ -65,7 +65,7 @@ Doplňuje se postupně s každou lekcí.
 | řešení | funkce, která po dosazení splní rovnici v každém okamžiku (lekce 1) |
 | počáteční podmínka | předepsaná hodnota řešení v jednom čase, např. $y(0) = 1000$; vybere jedno řešení (lekce 1) |
 | směrové pole | krátké úsečky se sklonem $f(t, y)$ v mnoha bodech roviny; řešení se jich dotýkají (lekce 1) |
-| rovnovážný stav | konstantní řešení rovnice (lekce 1, podrobně lekce 4) |
+| rovnovážný stav (rovnováha) | konstantní řešení rovnice; u $dy/dt = f(y)$ nulový bod $f$ (lekce 1, podrobně lekce 4) |
 | autonomní rovnice | rovnice, jejíž pravá strana nezávisí na čase, např. $dy/dt = y(1-y)$ (lekce 1) |
 | Eulerova metoda | numerické řešení po krocích: $y_{n+1} = y_n + f(t_n, y_n)\,\Delta t$ (lekce 2) |
 | krok | délka $\Delta t$ jednoho kroku numerické metody (lekce 2) |
@@ -78,3 +78,17 @@ Doplňuje se postupně s každou lekcí.
 | složené úročení | úrok se připisuje k vkladu a dál se z něj počítá úrok (lekce 3) |
 | spojité úročení | úrok připisovaný v každém okamžiku: $dy/dt = r\,y$, zůstatek $P\,e^{rt}$ (lekce 3) |
 | současná hodnota | kolik je dnes potřeba uložit, abychom za $t$ let měli $K$: $K\,e^{-rt}$ (lekce 3) |
+| teplota | jak je něco teplé nebo studené; měří se teploměrem, např. ve °C (lekce 4) |
+| teplo | energie, která samovolně teče z teplejší věci do studenější (lekce 4) |
+| tepelná kapacita | kolik tepla je potřeba na ohřátí věci o jeden stupeň (lekce 4) |
+| Newtonův zákon ochlazování | $dT/dt = -k\,(T - T_o)$: teplota se mění rychlostí úměrnou rozdílu od okolí (lekce 4) |
+| lineární rovnice 1. řádu | $dy/dt + p(t)\,y = q(t)$; $y$ a $dy/dt$ jen v první mocnině (lekce 4) |
+| stabilní rovnováha | řešení začínající blízko se k ní vracejí (lekce 4) |
+| nestabilní rovnováha | řešení začínající libovolně blízko od ní utíkají (lekce 4) |
+| polostabilní rovnováha | z jedné strany se řešení vracejí, z druhé utíkají (lekce 4) |
+| fázová přímka | osa hodnot $y$ se šipkami podle znaménka $f(y)$ a s rovnovážnými stavy (lekce 4) |
+| linearizace | náhrada $f$ kolem rovnováhy přímkou: $du/dt \approx f'(y^*)\,u$; stabilní pro $f'(y^*) < 0$ (lekce 4) |
+| logistická rovnice | $dN/dt = r\,N\,(1 - N/K)$, růst brzděný kapacitou prostředí; řešení je logistická křivka (lekce 4) |
+| kapacita prostředí | největší populace $K$, kterou prostředí dlouhodobě uživí (lekce 4) |
+| největší udržitelný odlov | $rK/4$; při větším odlovu logistická populace vymře (lekce 4) |
+| integrační faktor | funkce $\mu = e^{\int p\,dt}$, po jejímž přinásobení je z lineární rovnice $d(\mu y) = \mu q\,dt$ (lekce 4) |

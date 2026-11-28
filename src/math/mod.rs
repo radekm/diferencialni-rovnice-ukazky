@@ -3,6 +3,8 @@
 pub mod euler;
 pub mod growth;
 pub mod integral;
+pub mod linear;
 pub mod microscope;
 pub mod ode;
+pub mod phase_line;
 pub mod slope_field;

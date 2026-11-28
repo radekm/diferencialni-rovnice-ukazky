@@ -427,4 +427,4 @@ Po 10 hodinách: $200 \cdot 2^{-2{,}5} \approx 35{,}4$ mg.
 ---
 
 Předchozí lekce: [2. Eulerova metoda a integrál](02-eulerova-metoda-a-integral.md) ·
-Další lekce: **4. Lineární rovnice 1. řádu a rovnováha** *(připravuje se)*
+Další lekce: [4. Lineární rovnice 1. řádu a rovnováha](04-linearni-rovnice-a-rovnovaha.md)

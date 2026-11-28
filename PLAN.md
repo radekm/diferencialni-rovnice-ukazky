@@ -95,7 +95,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [x] Lekce 1: Co je diferenciální rovnice
 - [x] Lekce 2: Eulerova metoda a integrál
 - [x] Lekce 3: Separace proměnných, exponenciála, logaritmus
-- [ ] Lekce 4: Lineární rovnice 1. řádu a rovnováha
+- [x] Lekce 4: Lineární rovnice 1. řádu a rovnováha
 
 ### Fáze 2: Soustavy a fyzika (lekce 5–8)
 - [ ] Lekce 5: Soustavy rovnic
@@ -122,9 +122,9 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Poznámky pro pokračování
 
-Praktické zkušenosti z lekcí 0–3, aby je další práce nemusela objevovat znovu.
+Praktické zkušenosti z lekcí 0–4, aby je další práce nemusela objevovat znovu.
 
-- **Vzor lekce:** hotové lekce 0–3 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+- **Vzor lekce:** hotové lekce 0–4 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
   vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
   7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
 - **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
@@ -147,7 +147,14 @@ Praktické zkušenosti z lekcí 0–3, aby je další práce nemusela objevovat 
   malá čísla jako `5·10⁻⁵`) a `axis_label` v `src/lessons/mod.rs`.
 - **Dostupná numerika:** `math::ode` (RK4, `solve` dopředu i dozadu), `math::euler`,
   `math::integral` (levé součty), `math::growth`, `math::slope_field::FieldEquation`
-  (rovnice `k·y`, `t − y`, `y(1 − y)`, `t`).
+  (rovnice `k·y`, `t − y`, `y(1 − y)`, `t`), `math::linear` (`a·y + b`, ochlazování,
+  logistické řešení, odezva na periodické okolí), `math::phase_line` (autonomní rovnice,
+  rovnováhy a jejich stabilita).
+- **Popisky os v úzkých grafech:** egui_plot kreslí popisky osy x jen tehdy, jsou-li od sebe
+  aspoň 60 px, a standardní mřížka jde po mocninách deseti. U úzkých grafů pak popisky chybí;
+  pomůže vlastní mřížka (`nice_spacer` v `l04_linear.rs`, kroky 1, 2, 5, 10…).
+- **Screenshoty starších lekcí se mění** s každou novou lekcí, protože postranní panel ukazuje
+  seznam lekcí. Je to v pořádku, přegenerované obrázky se commitují s novou lekcí.
 - **Pozor na hromadné úpravy skriptem:** `cargo fmt` přeformátuje kód a pozdější textová náhrada
   pak tiše nenajde cíl. Po úpravě vždy ověřit (`grep`), že se změna provedla.
 
