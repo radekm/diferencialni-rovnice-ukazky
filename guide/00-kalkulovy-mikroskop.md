@@ -287,7 +287,7 @@ tedy „druhého řádu“.
 
 ## Vyzkoušej v programu
 
-Spusť program (`cargo run --release`) a v levém panelu vyber **0. Kalkulový mikroskop**.
+Spusť program a v levém panelu vyber **0. Kalkulový mikroskop**.
 
 **1. Bez zvětšení.** Funkce je $y = x^2$, bod $x_0 = 1$, zvětšení $1\times$, takže krok je
 $\Delta x = 1$. Bod $P$ leží na grafu v $x_0$, bod $Q$ o krok dál. Zelené úsečky jsou $\Delta x$

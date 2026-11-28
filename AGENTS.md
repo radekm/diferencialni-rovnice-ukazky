@@ -98,6 +98,10 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
   aby se čtenář mohl nejdřív otestovat sám. Uvnitř `<details>` musí být kolem markdownu
   prázdné řádky.
 
+- Učebnice **neobsahuje příkazy pro spuštění programu** (`cargo …` apod.). Čtenář program spustit
+  umí. Text jen říká, kterou lekci v programu otevřít a co v ní nastavit. Technické pokyny patří
+  do kořenového `README.md`.
+
 ### Struktura každé lekce
 
 1. **Úvod**: proč nás to zajímá, na co navazujeme.

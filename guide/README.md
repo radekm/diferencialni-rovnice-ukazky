@@ -40,24 +40,10 @@ Každá lekce má stejnou stavbu:
 4. **Cvičení**: delší úlohy, taky s plným řešením.
 5. **Shrnutí**: to nejdůležitější na jednom místě.
 
-## Jak spustit program
+## Program
 
-Potřebuješ [Rust](https://www.rust-lang.org/tools/install). V kořeni repozitáře spusť:
-
-```sh
-cargo run --release
-```
-
-V levém panelu si vybereš lekci, v hlavní části okna je její vizualizace.
-
-Další možnosti (hlavně pro tvorbu učebnice):
-
-```sh
-cargo run --release -- --list-scenes                       # seznam scén pro screenshoty
-cargo run --release -- --screenshot <scéna> <soubor.png>   # screenshot jedné scény
-cargo run --release -- --screenshot-all guide/img          # všechny screenshoty
-cargo run --release -- --log-level debug                   # podrobnější logování na stderr
-```
+Po spuštění programu si v levém panelu vybereš lekci a v hlavní části okna je její
+vizualizace. Názvy lekcí v programu odpovídají kapitolám učebnice.
 
 ## Slovníček
 
