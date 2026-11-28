@@ -463,4 +463,4 @@ $\frac{d}{dt}(e^t - 1) = e^t$ a $e^0 - 1 = 0$.
 ---
 
 Předchozí lekce: [1. Co je diferenciální rovnice](01-co-je-diferencialni-rovnice.md) ·
-Další lekce: **3. Separace proměnných, exponenciála, logaritmus** *(připravuje se)*
+Další lekce: [3. Separace proměnných, exponenciála, logaritmus](03-separace-promennych.md)

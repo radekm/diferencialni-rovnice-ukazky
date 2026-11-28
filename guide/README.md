@@ -14,7 +14,7 @@ máš vyzkoušet.
 | 0 | [Kalkulový mikroskop (opakování infinitezimálů)](00-kalkulovy-mikroskop.md) |
 | 1 | [Co je diferenciální rovnice](01-co-je-diferencialni-rovnice.md) |
 | 2 | [Eulerova metoda a integrál](02-eulerova-metoda-a-integral.md) |
-| 3 | Separace proměnných, exponenciála, logaritmus |
+| 3 | [Separace proměnných, exponenciála, logaritmus](03-separace-promennych.md) |
 | 4 | Lineární rovnice 1. řádu a rovnováha |
 | 5 | Soustavy rovnic |
 | 6 | Šíření nemoci (model SIR) |
@@ -72,3 +72,9 @@ Doplňuje se postupně s každou lekcí.
 | integrál | $\int_a^b f(t)\,dt$, součet nekonečně mnoha obdélníčků $f(t)\,dt$ (lekce 2) |
 | primitivní funkce | funkce $F$ se zadanou derivací $F' = f$; určená až na konstantu (lekce 2) |
 | hlavní věta | $\int_a^b f(t)\,dt = F(b) - F(a)$, je-li $F' = f$ (lekce 2) |
+| separace proměnných | metoda pro $dy/dt = g(t)\,h(y)$: $dy/h(y) = g(t)\,dt$ a integrace obou stran (lekce 3) |
+| doba zdvojení, poločas | doba, za kterou se exponenciálně rostoucí hodnota zdvojí, resp. klesající sníží na polovinu: $\ln 2 / \lvert k \rvert$ (lekce 3) |
+| úroková sazba | roční odměna za půjčené peníze v procentech vkladu, např. 5 % ročně (lekce 3) |
+| složené úročení | úrok se připisuje k vkladu a dál se z něj počítá úrok (lekce 3) |
+| spojité úročení | úrok připisovaný v každém okamžiku: $dy/dt = r\,y$, zůstatek $P\,e^{rt}$ (lekce 3) |
+| současná hodnota | kolik je dnes potřeba uložit, abychom za $t$ let měli $K$: $K\,e^{-rt}$ (lekce 3) |

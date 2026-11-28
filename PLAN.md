@@ -94,7 +94,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [x] Lekce 0: Opakování infinitezimálů (kalkulový mikroskop)
 - [x] Lekce 1: Co je diferenciální rovnice
 - [x] Lekce 2: Eulerova metoda a integrál
-- [ ] Lekce 3: Separace proměnných, exponenciála, logaritmus
+- [x] Lekce 3: Separace proměnných, exponenciála, logaritmus
 - [ ] Lekce 4: Lineární rovnice 1. řádu a rovnováha
 
 ### Fáze 2: Soustavy a fyzika (lekce 5–8)

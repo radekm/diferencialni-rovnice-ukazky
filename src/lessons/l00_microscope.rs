@@ -196,8 +196,8 @@ impl Microscope {
                         .width(4.0),
                     );
                 }
-                // Δx a Δy jako dvě samostatné úsečky (lomená čára se svislým úsekem
-                // se v egui_plot vykresluje chybně jako vyplněný trojúhelník).
+                // Δx a Δy jako dvě samostatné úsečky. (Lomenou čáru se svislým úsekem by
+                // egui_plot bez allow_band(false) slil do vyplněného pásu.)
                 for (name, segment) in [
                     ("Δx", vec![[view.x0, view.y0], [x1, view.y0]]),
                     ("Δy", vec![[x1, view.y0], [x1, view.y0 + view.dy]]),

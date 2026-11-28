@@ -4,6 +4,7 @@ mod intro;
 mod l00_microscope;
 mod l01_slope_field;
 mod l02_euler;
+mod l03_growth;
 
 use anyhow::bail;
 
@@ -102,6 +103,7 @@ pub fn all_lessons() -> Vec<Box<dyn Lesson>> {
         Box::new(l00_microscope::Microscope::default()),
         Box::new(l01_slope_field::SlopeField::default()),
         Box::new(l02_euler::EulerLesson::default()),
+        Box::new(l03_growth::GrowthLesson::default()),
     ]
 }
 

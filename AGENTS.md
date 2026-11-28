@@ -70,6 +70,14 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 - Desetinná čísla v rozhraní se píšou s **desetinnou čárkou** (`format_number`, popisky os
   grafů přes `axis_label`).
 
+## Grafy (egui_plot)
+
+- Čáry, které mají svislé úseky (schody, lomené čáry s vodorovným a svislým krokem), se
+  kreslí s `.allow_band(false)`. Jinak je egui_plot optimalizací „band“ slije do vyplněného
+  pásu.
+- Grafy ve vizualizacích mají vypnuté posouvání a přibližování myší, pokud lekce výslovně
+  nepotřebuje opak; rozsah os určuje lekce.
+
 ## Logování
 
 - Strukturované logování přes `tracing`, výstup na **stderr** (`tracing-subscriber` fmt).
