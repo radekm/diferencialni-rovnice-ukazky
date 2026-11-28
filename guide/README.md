@@ -12,7 +12,7 @@ máš vyzkoušet.
 | # | Lekce |
 |---|-------|
 | 0 | [Kalkulový mikroskop (opakování infinitezimálů)](00-kalkulovy-mikroskop.md) |
-| 1 | Co je diferenciální rovnice |
+| 1 | [Co je diferenciální rovnice](01-co-je-diferencialni-rovnice.md) |
 | 2 | Eulerova metoda a integrál |
 | 3 | Separace proměnných, exponenciála, logaritmus |
 | 4 | Lineární rovnice 1. řádu a rovnováha |
@@ -59,3 +59,11 @@ Doplňuje se postupně s každou lekcí.
 | tečna | přímka, se kterou graf pod kalkulovým mikroskopem splývá; má sklon $f'(x)$ (lekce 0) |
 | sečna | přímka procházející dvěma body grafu; její sklon je $\Delta y/\Delta x$ (lekce 0) |
 | $\Delta x$ (delta x) | malá, ale obyčejná (reálná) změna; program ji používá místo $dx$ (lekce 0) |
+| diferenciální rovnice (DR) | rovnice pro neznámou funkci, ve které vystupuje její derivace (lekce 1) |
+| obyčejná DR | neznámá funkce závisí jen na jedné proměnné, např. na čase (lekce 1) |
+| řád rovnice | řád nejvyšší derivace, která se v rovnici objeví (lekce 1) |
+| řešení | funkce, která po dosazení splní rovnici v každém okamžiku (lekce 1) |
+| počáteční podmínka | předepsaná hodnota řešení v jednom čase, např. $y(0) = 1000$; vybere jedno řešení (lekce 1) |
+| směrové pole | krátké úsečky se sklonem $f(t, y)$ v mnoha bodech roviny; řešení se jich dotýkají (lekce 1) |
+| rovnovážný stav | konstantní řešení rovnice (lekce 1, podrobně lekce 4) |
+| autonomní rovnice | rovnice, jejíž pravá strana nezávisí na čase, např. $dy/dt = y(1-y)$ (lekce 1) |

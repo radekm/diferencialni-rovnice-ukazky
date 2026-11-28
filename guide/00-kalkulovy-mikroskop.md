@@ -578,4 +578,4 @@ počátku souřadnic. (Ověř si to v programu: $y = e^x$, $x_0 = 1$, zvětšen�
 
 ---
 
-Další lekce: **1. Co je diferenciální rovnice** *(připravuje se)*
+Další lekce: [1. Co je diferenciální rovnice](01-co-je-diferencialni-rovnice.md)

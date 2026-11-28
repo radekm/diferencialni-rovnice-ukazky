@@ -2,6 +2,7 @@
 
 mod intro;
 mod l00_microscope;
+mod l01_slope_field;
 
 use anyhow::bail;
 
@@ -98,6 +99,7 @@ pub fn all_lessons() -> Vec<Box<dyn Lesson>> {
     vec![
         Box::new(intro::Intro::default()),
         Box::new(l00_microscope::Microscope::default()),
+        Box::new(l01_slope_field::SlopeField::default()),
     ]
 }
 
