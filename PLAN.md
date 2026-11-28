@@ -120,6 +120,37 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [ ] kontrolu, že čísla v textu odpovídají programu
 - [ ] odškrtnutí v tomto souboru a zpětnou vazbu od autora
 
+## Poznámky pro pokračování
+
+Praktické zkušenosti z lekcí 0–3, aby je další práce nemusela objevovat znovu.
+
+- **Vzor lekce:** hotové lekce 0–3 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+  vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
+  7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
+- **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
+  `cargo` (viz AGENTS.md).
+- **Postup u lekce:** numerika v `src/math/` s testy, které hlídají čísla uvedená v textu (test
+  s komentářem „Čísla z textu lekce N“) → vizualizace v `src/lessons/lNN_*.rs` se scénami
+  `lNN-…` → registrace v `src/lessons/mod.rs` a `src/math/mod.rs` → screenshoty → text →
+  aktualizace `guide/README.md` (obsah + slovníček), odkazu „Další lekce“ v předchozí lekci
+  a tohoto souboru → `cargo fmt`, `clippy`, `test` → commit a push na `master`.
+- **Screenshoty bez monitoru:**
+  `xvfb-run -a -s "-screen 0 1600x1000x24" ./target/release/diffeq-lab --screenshot-all guide/img`
+  (napřed `cargo build --release`). Každý screenshot je potřeba prohlédnout.
+- **API egui 0.37 / eframe 0.37:** `eframe::App::ui(&mut self, ui, frame)` (ne `update`),
+  panely přes `egui::Panel::left(...).show(ui, …)` a `egui::CentralPanel::default().show(ui, …)`,
+  screenshot přes `ctx.request_screenshot(callback)`.
+- **egui_plot 0.38:** čáry se svislými úseky vyžadují `.allow_band(false)`; položka s prázdným
+  jménem se nezobrazí v legendě; pevný výřez přes `plot_ui.set_plot_bounds(...)`, kliknutí přes
+  `response.response.clicked()` a `plot_ui.pointer_coordinate()`.
+- **Formátování čísel v UI:** `format_number`, `format_significant` (bez koncových nul,
+  malá čísla jako `5·10⁻⁵`) a `axis_label` v `src/lessons/mod.rs`.
+- **Dostupná numerika:** `math::ode` (RK4, `solve` dopředu i dozadu), `math::euler`,
+  `math::integral` (levé součty), `math::growth`, `math::slope_field::FieldEquation`
+  (rovnice `k·y`, `t − y`, `y(1 − y)`, `t`).
+- **Pozor na hromadné úpravy skriptem:** `cargo fmt` přeformátuje kód a pozdější textová náhrada
+  pak tiše nenajde cíl. Po úpravě vždy ověřit (`grep`), že se změna provedla.
+
 ## Rizika a otevřené otázky
 
 - **Webová verze (WASM):** eframe s wgpu umí běžet i v prohlížeči (WebGPU, případně WebGL).
