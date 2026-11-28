@@ -1,6 +1,7 @@
 //! Lekce: každá lekce učebnice má jednu interaktivní vizualizaci.
 
 mod intro;
+mod l00_microscope;
 
 use anyhow::bail;
 
@@ -35,6 +36,56 @@ pub fn format_number(value: f64, decimals: usize) -> String {
     format!("{value:.decimals$}").replace('.', ",")
 }
 
+/// Naformátuje číslo na daný počet platných číslic, s desetinnou čárkou a bez koncových
+/// nul (`2,010` → `2,01`). Velmi malá čísla zapíše jako `1·10⁻⁸`, aby se nemusely počítat nuly.
+pub fn format_significant(value: f64, digits: usize) -> String {
+    if value == 0.0 || !value.is_finite() {
+        return format_number(value, 0);
+    }
+    let magnitude = value.abs().log10().floor() as i32;
+    if magnitude >= -4 {
+        let decimals = (digits as i32 - 1 - magnitude).max(0) as usize;
+        return trim_zeros(format_number(value, decimals));
+    }
+    let mantissa = value / 10f64.powi(magnitude);
+    format!(
+        "{}·10{}",
+        trim_zeros(format_number(mantissa, digits.saturating_sub(1))),
+        superscript(magnitude)
+    )
+}
+
+/// Odstraní koncové nuly za desetinnou čárkou (a případně i samotnou čárku).
+fn trim_zeros(text: String) -> String {
+    if text.contains(',') {
+        text.trim_end_matches('0').trim_end_matches(',').to_owned()
+    } else {
+        text
+    }
+}
+
+/// Převede celé číslo na horní index (−8 → ⁻⁸).
+fn superscript(value: i32) -> String {
+    value
+        .to_string()
+        .chars()
+        .map(|c| match c {
+            '-' => '⁻',
+            '0' => '⁰',
+            '1' => '¹',
+            '2' => '²',
+            '3' => '³',
+            '4' => '⁴',
+            '5' => '⁵',
+            '6' => '⁶',
+            '7' => '⁷',
+            '8' => '⁸',
+            '9' => '⁹',
+            other => other,
+        })
+        .collect()
+}
+
 /// Popisek značky na ose grafu s desetinnou čárkou. Počet desetinných míst odpovídá
 /// vzdálenosti značek (krok 0,1 → jedno místo, krok 5 → žádné).
 pub fn axis_label(mark: egui_plot::GridMark, _range: &std::ops::RangeInclusive<f64>) -> String {
@@ -44,7 +95,10 @@ pub fn axis_label(mark: egui_plot::GridMark, _range: &std::ops::RangeInclusive<f
 
 /// Všechny lekce v pořadí, v jakém jsou v učebnici.
 pub fn all_lessons() -> Vec<Box<dyn Lesson>> {
-    vec![Box::new(intro::Intro::default())]
+    vec![
+        Box::new(intro::Intro::default()),
+        Box::new(l00_microscope::Microscope::default()),
+    ]
 }
 
 /// Identifikátory všech scén ze všech lekcí.
@@ -75,6 +129,18 @@ mod tests {
     fn format_number_uses_decimal_comma() {
         assert_eq!(format_number(0.1666, 2), "0,17");
         assert_eq!(format_number(-3.0, 1), "-3,0");
+    }
+
+    #[test]
+    fn format_significant_examples() {
+        assert_eq!(format_significant(2.1, 4), "2,1");
+        assert_eq!(format_significant(2.0, 4), "2");
+        assert_eq!(format_significant(0.0001, 4), "0,0001");
+        assert_eq!(format_significant(0.0201, 3), "0,0201");
+        assert_eq!(format_significant(1234.6, 3), "1235");
+        assert_eq!(format_significant(0.0, 3), "0");
+        assert_eq!(format_significant(1.0e-8, 2), "1·10⁻⁸");
+        assert_eq!(format_significant(-2.5e-6, 2), "-2,5·10⁻⁶");
     }
 
     #[test]

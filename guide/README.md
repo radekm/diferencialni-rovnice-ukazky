@@ -11,7 +11,7 @@ máš vyzkoušet.
 
 | # | Lekce |
 |---|-------|
-| 0 | Opakování: infinitezimály |
+| 0 | [Kalkulový mikroskop (opakování infinitezimálů)](00-kalkulovy-mikroskop.md) |
 | 1 | Co je diferenciální rovnice |
 | 2 | Eulerova metoda a integrál |
 | 3 | Separace proměnných, exponenciála, logaritmus |
@@ -65,4 +65,11 @@ Doplňuje se postupně s každou lekcí.
 
 | Pojem | Význam |
 |-------|--------|
-| infinitezimál | nekonečně malé číslo: větší než nula, ale menší než jakékoli kladné reálné číslo |
+| infinitezimál | nekonečně malé číslo: větší než nula, ale menší než jakékoli kladné reálné číslo (lekce 0) |
+| nekonečně blízká čísla | čísla, která se liší jen o infinitezimál; pouhé oko je nerozliší (lekce 0) |
+| řád infinitezimálu | $dx$ je prvního řádu, $(dx)^2$ nebo $du\,dv$ druhého; vyšší řády vedle prvního zahazujeme (lekce 0) |
+| diferenciál | nekonečně malá změna funkce: $d(f(x)) = f(x+dx) - f(x)$ (lekce 0) |
+| derivace | poměr $dy/dx$; když je proměnnou čas, rychlost změny (lekce 0) |
+| tečna | přímka, se kterou graf pod kalkulovým mikroskopem splývá; má sklon $f'(x)$ (lekce 0) |
+| sečna | přímka procházející dvěma body grafu; její sklon je $\Delta y/\Delta x$ (lekce 0) |
+| $\Delta x$ (delta x) | malá, ale obyčejná (reálná) změna; program ji používá místo $dx$ (lekce 0) |

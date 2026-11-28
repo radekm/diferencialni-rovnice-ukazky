@@ -2,6 +2,7 @@
 
 mod app;
 mod lessons;
+mod math;
 mod screenshot;
 
 use std::io::IsTerminal as _;

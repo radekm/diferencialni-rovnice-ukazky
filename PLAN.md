@@ -65,7 +65,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 | # | Lekce | Hlavní obsah | Vizualizace v programu |
 |---|-------|--------------|------------------------|
-| 0 | Opakování: infinitezimály | $dx$, diferenciál, derivace jako $dy/dx$, zanedbávání vyšších řádů, číslo $e$, značení | „Mikroskop“: zoom na bod grafu, křivka se mění v přímku; $dx$, $dy$, tečna |
+| 0 | Kalkulový mikroskop (opakování infinitezimálů) | $dx$, diferenciál, derivace jako $dy/dx$, zanedbávání vyšších řádů, číslo $e$, značení | „Mikroskop“: zoom na bod grafu, křivka se mění v přímku; $dx$, $dy$, tečna |
 | 1 | Co je diferenciální rovnice | rovnice pro neznámou funkci, řešení, počáteční podmínka, směrové pole | Směrové pole několika rovnic, kliknutím se zadá počáteční bod a nakreslí řešení |
 | 2 | Eulerova metoda a integrál | skládání malých kroků; integrál od základu jako součet $f(x)\,dx$; hlavní věta; DR $dy/dt = f(t)$ jako integrál | Eulerovy kroky s volitelnou délkou vs. přesné řešení; obdélníčky pod křivkou a jejich součet |
 | 3 | Separace proměnných, exponenciála, logaritmus | $dy/dt = ky$, $\ln$ jako integrál $1/y$; růst, rozpad, poločas; úročení n-krát ročně vs. spojitě | Růst/rozpad s posuvníkem $k$; srovnání složeného a spojitého úročení |
@@ -91,7 +91,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [x] `guide/README.md`: obsah, jak spustit program, slovníček (zatím prázdný)
 
 ### Fáze 1: Základy (lekce 0–4)
-- [ ] Lekce 0: Opakování infinitezimálů
+- [x] Lekce 0: Opakování infinitezimálů (kalkulový mikroskop)
 - [ ] Lekce 1: Co je diferenciální rovnice
 - [ ] Lekce 2: Eulerova metoda a integrál
 - [ ] Lekce 3: Separace proměnných, exponenciála, logaritmus
