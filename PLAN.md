@@ -93,7 +93,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 ### Fáze 1: Základy (lekce 0–4)
 - [x] Lekce 0: Opakování infinitezimálů (kalkulový mikroskop)
 - [x] Lekce 1: Co je diferenciální rovnice
-- [ ] Lekce 2: Eulerova metoda a integrál
+- [x] Lekce 2: Eulerova metoda a integrál
 - [ ] Lekce 3: Separace proměnných, exponenciála, logaritmus
 - [ ] Lekce 4: Lineární rovnice 1. řádu a rovnováha
 

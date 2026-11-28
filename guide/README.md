@@ -13,7 +13,7 @@ máš vyzkoušet.
 |---|-------|
 | 0 | [Kalkulový mikroskop (opakování infinitezimálů)](00-kalkulovy-mikroskop.md) |
 | 1 | [Co je diferenciální rovnice](01-co-je-diferencialni-rovnice.md) |
-| 2 | Eulerova metoda a integrál |
+| 2 | [Eulerova metoda a integrál](02-eulerova-metoda-a-integral.md) |
 | 3 | Separace proměnných, exponenciála, logaritmus |
 | 4 | Lineární rovnice 1. řádu a rovnováha |
 | 5 | Soustavy rovnic |
@@ -67,3 +67,8 @@ Doplňuje se postupně s každou lekcí.
 | směrové pole | krátké úsečky se sklonem $f(t, y)$ v mnoha bodech roviny; řešení se jich dotýkají (lekce 1) |
 | rovnovážný stav | konstantní řešení rovnice (lekce 1, podrobně lekce 4) |
 | autonomní rovnice | rovnice, jejíž pravá strana nezávisí na čase, např. $dy/dt = y(1-y)$ (lekce 1) |
+| Eulerova metoda | numerické řešení po krocích: $y_{n+1} = y_n + f(t_n, y_n)\,\Delta t$ (lekce 2) |
+| krok | délka $\Delta t$ jednoho kroku numerické metody (lekce 2) |
+| integrál | $\int_a^b f(t)\,dt$, součet nekonečně mnoha obdélníčků $f(t)\,dt$ (lekce 2) |
+| primitivní funkce | funkce $F$ se zadanou derivací $F' = f$; určená až na konstantu (lekce 2) |
+| hlavní věta | $\int_a^b f(t)\,dt = F(b) - F(a)$, je-li $F' = f$ (lekce 2) |

@@ -416,4 +416,4 @@ největší, $0{,}25$, a u jedničky klesá k nule. Proto tvar písmene S.)
 ---
 
 Předchozí lekce: [0. Kalkulový mikroskop](00-kalkulovy-mikroskop.md) ·
-Další lekce: **2. Eulerova metoda a integrál** *(připravuje se)*
+Další lekce: [2. Eulerova metoda a integrál](02-eulerova-metoda-a-integral.md)
