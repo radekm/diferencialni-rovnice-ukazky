@@ -6,6 +6,7 @@ pub mod integral;
 pub mod linear;
 pub mod microscope;
 pub mod ode;
+pub mod oscillator;
 pub mod phase_line;
 pub mod sir;
 pub mod slope_field;

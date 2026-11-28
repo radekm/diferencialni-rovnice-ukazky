@@ -489,4 +489,4 @@ po kterou je člověk nakažlivý.
 ---
 
 Předchozí lekce: [5. Soustavy rovnic](05-soustavy-rovnic.md) ·
-Další lekce: **7. Rovnice 2. řádu: kmitání** *(připravuje se)*
+Další lekce: [7. Rovnice 2. řádu: kmitání](07-kmitani.md)

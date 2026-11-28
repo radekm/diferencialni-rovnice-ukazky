@@ -18,7 +18,7 @@ máš vyzkoušet.
 | 4 | [Lineární rovnice 1. řádu a rovnováha](04-linearni-rovnice-a-rovnovaha.md) |
 | 5 | [Soustavy rovnic](05-soustavy-rovnic.md) |
 | 6 | [Šíření nemoci (model SIR)](06-sireni-nemoci.md) |
-| 7 | Rovnice 2. řádu: kmitání |
+| 7 | [Rovnice 2. řádu: kmitání](07-kmitani.md) |
 | 8 | Jak přesné jsou numerické metody |
 | 9 | Parciální derivace a rovnice vedení tepla |
 | 10 | Náhoda a Brownův pohyb |
@@ -110,3 +110,16 @@ Doplňuje se postupně s každou lekcí.
 | vrchol epidemie | okamžik, kdy je infekčních nejvíc; nastane při $s = 1/R_0$ (lekce 6) |
 | kolektivní imunita | imunní podíl populace nad $1 - 1/R_0$, při kterém se nemoc nešíří (lekce 6) |
 | zploštění křivky | snížení $\beta$ omezením kontaktů: nižší a pozdější vrchol (lekce 6) |
+| poloha, rychlost, zrychlení | $x(t)$; $v = dx/dt$ (m/s); $a = dv/dt = d^2x/dt^2$ (m/s²) (lekce 7) |
+| druhá derivace | derivace derivace, $d^2x/dt^2$ nebo $x''$; není to skutečný podíl (lekce 7) |
+| síla | tlak nebo tah; měří se v newtonech (N), 1 N ≈ tíha 100 g (lekce 7) |
+| hmotnost | jak těžké je těleso rozpohybovat; měří se v kilogramech (lekce 7) |
+| Newtonův zákon | $F = m\,a$: síla mění rychlost (lekce 7) |
+| Hookův zákon, tuhost | pružina natažená o $x$ působí silou $-k\,x$; $k$ je tuhost v N/m (lekce 7) |
+| rovnice druhého řádu | rovnice s druhou derivací; potřebuje dvě počáteční podmínky (polohu a rychlost) (lekce 7) |
+| harmonický oscilátor | $m\,x'' = -k\,x$; kmitá s úhlovou frekvencí $\omega = \sqrt{k/m}$ (lekce 7) |
+| úhlová frekvence, perioda | $\omega$ v rovnici $\cos(\omega t)$; perioda $T = 2\pi/\omega$ je doba jednoho kmitu (lekce 7) |
+| energie | pohybová $\tfrac12 m v^2$ a v pružině $\tfrac12 k x^2$; měří se v joulech (J) (lekce 7) |
+| tlumení | brzdná síla $-c\,v$; tlumený oscilátor $m x'' + c x' + k x = 0$ (lekce 7) |
+| charakteristická rovnice | $m\lambda^2 + c\lambda + k = 0$, vznikne dosazením $x = e^{\lambda t}$ (lekce 7) |
+| kritické tlumení | $c = 2\sqrt{km}$: nejslabší tlumení, při kterém závaží nepřekmitne (lekce 7) |

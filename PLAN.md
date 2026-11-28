@@ -100,7 +100,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 ### Fáze 2: Soustavy a fyzika (lekce 5–8)
 - [x] Lekce 5: Soustavy rovnic
 - [x] Lekce 6: Šíření nemoci (SIR)
-- [ ] Lekce 7: Rovnice 2. řádu: kmitání
+- [x] Lekce 7: Rovnice 2. řádu: kmitání
 - [ ] Lekce 8: Jak přesné jsou numerické metody
 
 ### Fáze 3: Parciální rovnice a náhoda (lekce 9–11)
@@ -122,9 +122,9 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Poznámky pro pokračování
 
-Praktické zkušenosti z lekcí 0–6, aby je další práce nemusela objevovat znovu.
+Praktické zkušenosti z lekcí 0–7, aby je další práce nemusela objevovat znovu.
 
-- **Vzor lekce:** hotové lekce 0–6 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+- **Vzor lekce:** hotové lekce 0–7 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
   vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
   7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
 - **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
@@ -152,7 +152,11 @@ Praktické zkušenosti z lekcí 0–6, aby je další práce nemusela objevovat 
   rovnováhy a jejich stabilita), soustavy: `ode::solve_system` / `rk4_step_system` (RK4 pro
   vektor `[f64; N]`), `euler::euler_system`, `math::systems` (kroužení, spirála, sedlo,
   Lotka–Volterra s oběhem, průměry a neměnnou veličinou), `math::sir` (model SIR, vrchol,
-  konečná velikost epidemie, kolektivní imunita).
+  konečná velikost epidemie, kolektivní imunita), `math::oscillator` (tlumený oscilátor:
+  přesná řešení všech režimů, energie, doba ustálení).
+- **Animace** (lekce 7): čas animace je stav lekce, posouvá se o `stable_dt` jen při
+  `playing`, scény nastavují `playing = false` a pevný čas, takže screenshoty jsou
+  deterministické. Šipka v egui_plot je tenká: tělo šipky kreslit zvlášť silnější čarou.
 - **Čísla v programu a v testech** musí počítat se stejným krokem (např. den vrcholu
   epidemie), jinak se v posledním desetinném místě rozejdou s textem.
 - **Autor má rád historické zmínky** (schváleno u lekce 5); patří do každé lekce, kde se hodí.
