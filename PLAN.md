@@ -56,7 +56,8 @@ pub trait Lesson {
 - `--log-level <trace|debug|info|warn|error>`
 
 Screenshot se pořizuje přes `ViewportCommand::Screenshot` v eframe. Okno má pevnou velikost
-a světlé téma. Na serveru bez monitoru se spouští pod Xvfb (softwarové OpenGL přes Mesa).
+a světlé téma. Na serveru bez monitoru se spouští pod Xvfb; wgpu tam použije OpenGL backend se softwarovým
+rendererem Mesa llvmpipe (ověřeno).
 
 ## Osnova učebnice
 
@@ -83,11 +84,11 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ### Fáze 0: Kostra
 - [x] Naplánovat projekt, sepsat `AGENTS.md` a `PLAN.md`
-- [ ] `Cargo.toml` s povolenými závislostmi, kostra `main.rs`, logování na stderr
-- [ ] Hlavní okno: postranní panel lekcí, světlé téma
-- [ ] Trait `Lesson` a registr lekcí a scén
-- [ ] Screenshoty: `--screenshot`, `--screenshot-all`, ověření pod Xvfb
-- [ ] `guide/README.md`: obsah, jak spustit program, slovníček (zatím prázdný)
+- [x] `Cargo.toml` s povolenými závislostmi, kostra `main.rs`, logování na stderr
+- [x] Hlavní okno: postranní panel lekcí, světlé téma
+- [x] Trait `Lesson` a registr lekcí a scén
+- [x] Screenshoty: `--screenshot`, `--screenshot-all`, ověření pod Xvfb
+- [x] `guide/README.md`: obsah, jak spustit program, slovníček (zatím prázdný)
 
 ### Fáze 1: Základy (lekce 0–4)
 - [ ] Lekce 0: Opakování infinitezimálů
@@ -121,8 +122,8 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Rizika a otevřené otázky
 
-- **Screenshoty bez monitoru:** eframe s backendem glow potřebuje OpenGL. Pod Xvfb s Mesa
-  (llvmpipe) by to mělo jít. Ověří se ve fázi 0. Kdyby to nešlo, je potřeba se domluvit na
-  jiném postupu.
+- **Webová verze (WASM):** eframe s wgpu umí běžet i v prohlížeči (WebGPU, případně WebGL).
+  Až na to dojde, bude potřeba doplnit vstupní bod pro web a pár závislostí (po domluvě);
+  režim screenshotů a příkazová řádka zůstanou jen na desktopu.
 - **Rozsah lekcí 9–13** je matematicky nejnáročnější. Pokud se ukáže, že některá lekce je
   na jeden soubor moc velká, rozdělí se (po domluvě s autorem).

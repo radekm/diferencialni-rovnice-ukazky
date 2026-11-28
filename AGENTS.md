@@ -43,7 +43,7 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
   tracing-appender = "=0.2.5"
   egui = "=0.37.0"
   egui_plot = "=0.38.0"
-  eframe = { version = "=0.37.0", default-features = false, features = ["glow"] }
+  eframe = { version = "=0.37.0", default-features = false, features = ["wgpu", "x11"] }
   png = "=0.18.1"
   ```
 
@@ -61,6 +61,14 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
   kde je zřejmé, že chyba nastat nemůže (s komentářem proč).
 - Determinismus: náhodné simulace používají generátor s explicitním semínkem (seed), aby šly
   screenshoty i testy zopakovat.
+
+## Písmo a čísla v aplikaci
+
+- Aplikace používá písmo **Inter** (`assets/fonts/Inter-Regular.ttf`, licence SIL OFL v
+  `assets/fonts/Inter-OFL.txt`). Má češtinu, řečtinu i matematické symboly. Jiné písmo se
+  nepřidává bez domluvy.
+- Desetinná čísla v rozhraní se píšou s **desetinnou čárkou** (`format_number`, popisky os
+  grafů přes `axis_label`).
 
 ## Logování
 
