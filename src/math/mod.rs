@@ -7,5 +7,6 @@ pub mod linear;
 pub mod microscope;
 pub mod ode;
 pub mod phase_line;
+pub mod sir;
 pub mod slope_field;
 pub mod systems;

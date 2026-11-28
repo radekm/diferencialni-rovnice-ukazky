@@ -613,4 +613,4 @@ V programu nastav *lov ε* na $0{,}5$: rovnováha v tabulce i průměry za cyklu
 ---
 
 Předchozí lekce: [4. Lineární rovnice 1. řádu a rovnováha](04-linearni-rovnice-a-rovnovaha.md) ·
-Další lekce: **6. Šíření nemoci (model SIR)** *(připravuje se)*
+Další lekce: [6. Šíření nemoci (model SIR)](06-sireni-nemoci.md)

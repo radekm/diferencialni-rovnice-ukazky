@@ -17,7 +17,7 @@ máš vyzkoušet.
 | 3 | [Separace proměnných, exponenciála, logaritmus](03-separace-promennych.md) |
 | 4 | [Lineární rovnice 1. řádu a rovnováha](04-linearni-rovnice-a-rovnovaha.md) |
 | 5 | [Soustavy rovnic](05-soustavy-rovnic.md) |
-| 6 | Šíření nemoci (model SIR) |
+| 6 | [Šíření nemoci (model SIR)](06-sireni-nemoci.md) |
 | 7 | Rovnice 2. řádu: kmitání |
 | 8 | Jak přesné jsou numerické metody |
 | 9 | Parciální derivace a rovnice vedení tepla |
@@ -103,3 +103,10 @@ Doplňuje se postupně s každou lekcí.
 | periodický pohyb, perioda | pohyb, který se po čase $T$ (perioda) přesně opakuje (lekce 5) |
 | model dravec–kořist (Lotka–Volterra) | $dx/dt = a\,x - b\,x\,y$, $dy/dt = c\,x\,y - d\,y$ (lekce 5) |
 | Volterrův princip | lov úměrný oběma populacím zvýší průměr kořisti a sníží průměr dravců (lekce 5) |
+| model SIR | $ds/dt = -\beta s i$, $di/dt = \beta s i - \gamma i$, $dr/dt = \gamma i$: vnímaví, infekční, odstranění (lekce 6) |
+| vnímaví, infekční, odstranění (S, I, R) | kdo se může nakazit; kdo je nemocný a nakazí; kdo je imunní (uzdravený, očkovaný) (lekce 6) |
+| základní reprodukční číslo $R_0$ | $\beta/\gamma$: kolik lidí nakazí jeden nemocný v plně vnímavé populaci (lekce 6) |
+| práh epidemie | nemocných přibývá, právě když $R_0\,s > 1$ (lekce 6) |
+| vrchol epidemie | okamžik, kdy je infekčních nejvíc; nastane při $s = 1/R_0$ (lekce 6) |
+| kolektivní imunita | imunní podíl populace nad $1 - 1/R_0$, při kterém se nemoc nešíří (lekce 6) |
+| zploštění křivky | snížení $\beta$ omezením kontaktů: nižší a pozdější vrchol (lekce 6) |
