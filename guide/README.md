@@ -16,7 +16,7 @@ máš vyzkoušet.
 | 2 | [Eulerova metoda a integrál](02-eulerova-metoda-a-integral.md) |
 | 3 | [Separace proměnných, exponenciála, logaritmus](03-separace-promennych.md) |
 | 4 | [Lineární rovnice 1. řádu a rovnováha](04-linearni-rovnice-a-rovnovaha.md) |
-| 5 | Soustavy rovnic |
+| 5 | [Soustavy rovnic](05-soustavy-rovnic.md) |
 | 6 | Šíření nemoci (model SIR) |
 | 7 | Rovnice 2. řádu: kmitání |
 | 8 | Jak přesné jsou numerické metody |
@@ -92,3 +92,14 @@ Doplňuje se postupně s každou lekcí.
 | kapacita prostředí | největší populace $K$, kterou prostředí dlouhodobě uživí (lekce 4) |
 | největší udržitelný odlov | $rK/4$; při větším odlovu logistická populace vymře (lekce 4) |
 | integrační faktor | funkce $\mu = e^{\int p\,dt}$, po jejímž přinásobení je z lineární rovnice $d(\mu y) = \mu q\,dt$ (lekce 4) |
+| soustava diferenciálních rovnic | několik rovnic pro několik neznámých funkcí, jejichž rychlosti změny závisí na sobě navzájem (lekce 5) |
+| stav | hodnoty všech veličin soustavy v jednom okamžiku, např. bod $(x, y)$ (lekce 5) |
+| fázová rovina | rovina stavů $(x, y)$ soustavy dvou rovnic (lekce 5) |
+| trajektorie | křivka, kterou stav kreslí ve fázové rovině, jak běží čas (lekce 5) |
+| časový průběh | grafy jednotlivých veličin v závislosti na čase, např. $x(t)$ a $y(t)$ (lekce 5) |
+| pole rychlostí | šipky ve fázové rovině ve směru $(f(x, y), g(x, y))$; trajektorie se jich dotýkají (lekce 5) |
+| fázový portrét | fázová rovina s polem rychlostí, rovnováhami a několika trajektoriemi (lekce 5) |
+| sedlo | rovnováha v rovině, ke které trajektorie z jednoho směru přicházejí a do jiného odcházejí; nestabilní (lekce 5) |
+| periodický pohyb, perioda | pohyb, který se po čase $T$ (perioda) přesně opakuje (lekce 5) |
+| model dravec–kořist (Lotka–Volterra) | $dx/dt = a\,x - b\,x\,y$, $dy/dt = c\,x\,y - d\,y$ (lekce 5) |
+| Volterrův princip | lov úměrný oběma populacím zvýší průměr kořisti a sníží průměr dravců (lekce 5) |

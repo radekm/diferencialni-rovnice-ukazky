@@ -98,7 +98,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [x] Lekce 4: Lineární rovnice 1. řádu a rovnováha
 
 ### Fáze 2: Soustavy a fyzika (lekce 5–8)
-- [ ] Lekce 5: Soustavy rovnic
+- [x] Lekce 5: Soustavy rovnic
 - [ ] Lekce 6: Šíření nemoci (SIR)
 - [ ] Lekce 7: Rovnice 2. řádu: kmitání
 - [ ] Lekce 8: Jak přesné jsou numerické metody
@@ -122,9 +122,9 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Poznámky pro pokračování
 
-Praktické zkušenosti z lekcí 0–4, aby je další práce nemusela objevovat znovu.
+Praktické zkušenosti z lekcí 0–5, aby je další práce nemusela objevovat znovu.
 
-- **Vzor lekce:** hotové lekce 0–4 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+- **Vzor lekce:** hotové lekce 0–5 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
   vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
   7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
 - **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
@@ -149,10 +149,14 @@ Praktické zkušenosti z lekcí 0–4, aby je další práce nemusela objevovat 
   `math::integral` (levé součty), `math::growth`, `math::slope_field::FieldEquation`
   (rovnice `k·y`, `t − y`, `y(1 − y)`, `t`), `math::linear` (`a·y + b`, ochlazování,
   logistické řešení, odezva na periodické okolí), `math::phase_line` (autonomní rovnice,
-  rovnováhy a jejich stabilita).
+  rovnováhy a jejich stabilita), soustavy: `ode::solve_system` / `rk4_step_system` (RK4 pro
+  vektor `[f64; N]`), `euler::euler_system`, `math::systems` (kroužení, spirála, sedlo,
+  Lotka–Volterra s oběhem, průměry a neměnnou veličinou).
 - **Popisky os v úzkých grafech:** egui_plot kreslí popisky osy x jen tehdy, jsou-li od sebe
   aspoň 60 px, a standardní mřížka jde po mocninách deseti. U úzkých grafů pak popisky chybí;
-  pomůže vlastní mřížka (`nice_spacer` v `l04_linear.rs`, kroky 1, 2, 5, 10…).
+  pomůže vlastní mřížka (`nice_spacer` v `src/lessons/mod.rs`, kroky 1, 2, 5, 10…).
+- **Fázová rovina se čtvercovým výřezem** musí mít i čtvercový graf v pixelech, jinak jsou
+  kružnice elipsy (viz šířka grafu v `l05_systems.rs`).
 - **Screenshoty starších lekcí se mění** s každou novou lekcí, protože postranní panel ukazuje
   seznam lekcí. Je to v pořádku, přegenerované obrázky se commitují s novou lekcí.
 - **Pozor na hromadné úpravy skriptem:** `cargo fmt` přeformátuje kód a pozdější textová náhrada

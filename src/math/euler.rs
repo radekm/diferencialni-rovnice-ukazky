@@ -27,6 +27,29 @@ pub fn step_count(t0: f64, t_end: f64, h: f64) -> usize {
     ((t_end - t0).abs() / h).round().max(1.0) as usize
 }
 
+/// Eulerova metoda pro soustavu dy/dt = f(t, y) s vektorem y: každá složka udělá krok
+/// ve směru své rychlosti, y ← y + f(t, y)·Δt (lekce 5). Krok se upraví jako u `euler`.
+pub fn euler_system<const N: usize>(
+    f: impl Fn(f64, [f64; N]) -> [f64; N],
+    t0: f64,
+    y0: [f64; N],
+    t_end: f64,
+    h: f64,
+) -> Vec<super::ode::SystemPoint<N>> {
+    let steps = step_count(t0, t_end, h);
+    let h = (t_end - t0) / steps as f64;
+    let mut points = Vec::with_capacity(steps + 1);
+    let mut y = y0;
+    points.push((t0, y));
+    for i in 0..steps {
+        let t = t0 + h * i as f64;
+        let rate = f(t, y);
+        y = std::array::from_fn(|j| y[j] + rate[j] * h);
+        points.push((t + h, y));
+    }
+    points
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -65,5 +88,28 @@ mod tests {
         };
         let ratio = error(0.01) / error(0.005);
         assert!((ratio - 2.0).abs() < 0.05, "{ratio}");
+    }
+
+    // Lekce 5: Eulerova metoda na kroužení dx/dt = −y, dy/dt = x zvětší každým krokem
+    // vzdálenost od středu √(1 + Δt²)-krát; za jednu otáčku (2π/Δt kroků) s Δt = 0,1
+    // (63 kroků) je to asi 1,368-krát, s Δt = 0,01 (628 kroků) asi 1,032-krát.
+    #[test]
+    fn euler_rotation_spirals_out() {
+        for (h, growth) in [(0.1, 1.368), (0.01, 1.032)] {
+            let steps = (2.0 * std::f64::consts::PI / h).round();
+            let points = euler_system(|_, [x, y]| [-y, x], 0.0, [1.0, 0.0], steps * h, h);
+            let (_, [x, y]) = *points.last().unwrap();
+            let radius = (x * x + y * y).sqrt();
+            assert!((radius - (1.0 + h * h).powf(steps / 2.0)).abs() < 1e-9);
+            assert!((radius - growth).abs() < 5e-4, "h = {h}: {radius}");
+        }
+    }
+
+    // Cvičení z lekce 5: dva Eulerovy kroky Δt = 0,5 z bodu (1, 0).
+    #[test]
+    fn euler_rotation_by_hand() {
+        let points = euler_system(|_, [x, y]| [-y, x], 0.0, [1.0, 0.0], 1.0, 0.5);
+        let states: Vec<[f64; 2]> = points.iter().map(|&(_, s)| s).collect();
+        assert_eq!(states, vec![[1.0, 0.0], [1.0, 0.5], [0.75, 1.0]]);
     }
 }

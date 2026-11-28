@@ -775,4 +775,4 @@ nulou jdou k jedničce, pod nulou k minus jedničce.
 ---
 
 Předchozí lekce: [3. Separace proměnných, exponenciála, logaritmus](03-separace-promennych.md) ·
-Další lekce: **5. Soustavy rovnic** *(připravuje se)*
+Další lekce: [5. Soustavy rovnic](05-soustavy-rovnic.md)

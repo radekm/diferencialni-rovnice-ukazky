@@ -6,6 +6,7 @@ mod l01_slope_field;
 mod l02_euler;
 mod l03_growth;
 mod l04_linear;
+mod l05_systems;
 
 use anyhow::bail;
 
@@ -97,6 +98,20 @@ pub fn axis_label(mark: egui_plot::GridMark, _range: &std::ops::RangeInclusive<f
     format_number(mark.value, decimals)
 }
 
+/// Mřížka s hlavními čarami zhruba po pětinách rozsahu (kroky 1, 2, 5, 10, 20, 50…) a do sebe
+/// zapadajícími jemnějšími čarami po desetinách a pětinách hlavního kroku. Úzké grafy
+/// by se standardní mřížkou po mocninách deseti zůstaly bez popisků osy x.
+pub fn nice_spacer(range: f64) -> Box<dyn Fn(egui_plot::GridInput) -> Vec<egui_plot::GridMark>> {
+    let target = range / 5.0;
+    let power = 10f64.powf(target.log10().floor());
+    let big = [1.0, 2.0, 5.0, 10.0]
+        .into_iter()
+        .map(|m| m * power)
+        .find(|&step| step >= target)
+        .unwrap_or(10.0 * power);
+    egui_plot::uniform_grid_spacer(move |_| [big / 10.0, big / 5.0, big])
+}
+
 /// Všechny lekce v pořadí, v jakém jsou v učebnici.
 pub fn all_lessons() -> Vec<Box<dyn Lesson>> {
     vec![
@@ -106,6 +121,7 @@ pub fn all_lessons() -> Vec<Box<dyn Lesson>> {
         Box::new(l02_euler::EulerLesson::default()),
         Box::new(l03_growth::GrowthLesson::default()),
         Box::new(l04_linear::LinearLesson::default()),
+        Box::new(l05_systems::SystemsLesson::default()),
     ]
 }
 

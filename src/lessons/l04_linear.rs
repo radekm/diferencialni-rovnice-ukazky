@@ -4,11 +4,10 @@
 use anyhow::bail;
 use egui::{Color32, RichText};
 use egui_plot::{
-    Arrows, Corner, GridInput, GridMark, HLine, Legend, Line, LineStyle, MarkerShape, Plot,
-    PlotBounds, Points, uniform_grid_spacer,
+    Arrows, Corner, HLine, Legend, Line, LineStyle, MarkerShape, Plot, PlotBounds, Points,
 };
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant};
+use super::{Lesson, Scene, axis_label, format_number, format_significant, nice_spacer};
 use crate::math::linear;
 use crate::math::ode;
 use crate::math::phase_line::{AutonomousEquation, Stability};
@@ -190,20 +189,6 @@ fn guide_line(x: f64, y: f64, x_axis_at: f64, y_axis_at: f64, color: Color32) ->
 fn clock_time(hours: f64) -> String {
     let minutes = (hours.rem_euclid(24.0) * 60.0).round() as u32 % (24 * 60);
     format!("{}:{:02}", minutes / 60, minutes % 60)
-}
-
-/// Mřížka s hlavními čarami zhruba po pětinách rozsahu (kroky 1, 2, 5, 10, 20, 50…) a do sebe
-/// zapadajícími jemnějšími čarami po desetinách a pětinách hlavního kroku. Úzké grafy
-/// by se standardní mřížkou po mocninách deseti zůstaly bez popisků osy x.
-fn nice_spacer(range: f64) -> Box<dyn Fn(GridInput) -> Vec<GridMark>> {
-    let target = range / 5.0;
-    let power = 10f64.powf(target.log10().floor());
-    let big = [1.0, 2.0, 5.0, 10.0]
-        .into_iter()
-        .map(|m| m * power)
-        .find(|&step| step >= target)
-        .unwrap_or(10.0 * power);
-    uniform_grid_spacer(move |_| [big / 10.0, big / 5.0, big])
 }
 
 fn stability_color(stability: Stability) -> Color32 {
