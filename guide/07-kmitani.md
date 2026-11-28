@@ -527,4 +527,4 @@ o desítky sekund za den místo o čtvrthodiny.
 ---
 
 Předchozí lekce: [6. Šíření nemoci (model SIR)](06-sireni-nemoci.md) ·
-Další lekce: **8. Jak přesné jsou numerické metody** *(připravuje se)*
+Další lekce: [8. Jak přesné jsou numerické metody](08-presnost-numerickych-metod.md)

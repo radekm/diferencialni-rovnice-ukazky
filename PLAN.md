@@ -101,7 +101,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [x] Lekce 5: Soustavy rovnic
 - [x] Lekce 6: Šíření nemoci (SIR)
 - [x] Lekce 7: Rovnice 2. řádu: kmitání
-- [ ] Lekce 8: Jak přesné jsou numerické metody
+- [x] Lekce 8: Jak přesné jsou numerické metody
 
 ### Fáze 3: Parciální rovnice a náhoda (lekce 9–11)
 - [ ] Lekce 9: Parciální derivace a rovnice vedení tepla
@@ -122,9 +122,9 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Poznámky pro pokračování
 
-Praktické zkušenosti z lekcí 0–7, aby je další práce nemusela objevovat znovu.
+Praktické zkušenosti z lekcí 0–8, aby je další práce nemusela objevovat znovu.
 
-- **Vzor lekce:** hotové lekce 0–7 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+- **Vzor lekce:** hotové lekce 0–8 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
   vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
   7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
 - **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
@@ -153,7 +153,11 @@ Praktické zkušenosti z lekcí 0–7, aby je další práce nemusela objevovat 
   vektor `[f64; N]`), `euler::euler_system`, `math::systems` (kroužení, spirála, sedlo,
   Lotka–Volterra s oběhem, průměry a neměnnou veličinou), `math::sir` (model SIR, vrchol,
   konečná velikost epidemie, kolektivní imunita), `math::oscillator` (tlumený oscilátor:
-  přesná řešení všech režimů, energie, doba ustálení).
+  přesná řešení všech režimů, energie, doba ustálení), `math::methods` (Euler, Heun, RK4
+  jednotným rozhraním, testovací rovnice s přesným řešením, odhad řádu).
+- **Logaritmické osy** (lekce 8): egui_plot je nemá, kreslí se hodnoty `log10` s popisky
+  `10ᵏ` (`log_label` v `l08_methods.rs`) a mřížkou po celých číslech. Drahé výpočty (graf
+  chyby až se 10⁵ kroky) se v lekci kešují podle vstupu.
 - **Animace** (lekce 7): čas animace je stav lekce, posouvá se o `stable_dt` jen při
   `playing`, scény nastavují `playing = false` a pevný čas, takže screenshoty jsou
   deterministické. Šipka v egui_plot je tenká: tělo šipky kreslit zvlášť silnější čarou.

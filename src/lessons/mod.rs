@@ -9,6 +9,7 @@ mod l04_linear;
 mod l05_systems;
 mod l06_sir;
 mod l07_oscillator;
+mod l08_methods;
 
 use anyhow::bail;
 
@@ -126,6 +127,7 @@ pub fn all_lessons() -> Vec<Box<dyn Lesson>> {
         Box::new(l05_systems::SystemsLesson::default()),
         Box::new(l06_sir::SirLesson::default()),
         Box::new(l07_oscillator::OscillatorLesson::default()),
+        Box::new(l08_methods::MethodsLesson::default()),
     ]
 }
 

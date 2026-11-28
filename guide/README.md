@@ -19,7 +19,7 @@ máš vyzkoušet.
 | 5 | [Soustavy rovnic](05-soustavy-rovnic.md) |
 | 6 | [Šíření nemoci (model SIR)](06-sireni-nemoci.md) |
 | 7 | [Rovnice 2. řádu: kmitání](07-kmitani.md) |
-| 8 | Jak přesné jsou numerické metody |
+| 8 | [Jak přesné jsou numerické metody](08-presnost-numerickych-metod.md) |
 | 9 | Parciální derivace a rovnice vedení tepla |
 | 10 | Náhoda a Brownův pohyb |
 | 11 | Stochastické diferenciální rovnice a Itôovo lemma |
@@ -123,3 +123,12 @@ Doplňuje se postupně s každou lekcí.
 | tlumení | brzdná síla $-c\,v$; tlumený oscilátor $m x'' + c x' + k x = 0$ (lekce 7) |
 | charakteristická rovnice | $m\lambda^2 + c\lambda + k = 0$, vznikne dosazením $x = e^{\lambda t}$ (lekce 7) |
 | kritické tlumení | $c = 2\sqrt{km}$: nejslabší tlumení, při kterém závaží nepřekmitne (lekce 7) |
+| lokální chyba | chyba jednoho kroku numerické metody; u Eulera asi $\tfrac12 y'' h^2$ (lekce 8) |
+| celková chyba | chyba na konci výpočtu, nasčítaná ze všech kroků (lekce 8) |
+| řád metody | číslo $p$, pro které je celková chyba $\approx C\,h^p$ (lekce 8) |
+| logaritmické měřítko | osa, na které je každý dílek desetinásobek; mocnina $C h^p$ je v něm přímka se sklonem $p$ (lekce 8) |
+| Heunova metoda | metoda 2. řádu: Eulerův odhad konce kroku a krok s průměrem sklonů (lekce 8) |
+| metoda Runge–Kutta 4. řádu (RK4) | metoda 4. řádu se čtyřmi sklony s vahami 1 : 2 : 2 : 1 (lekce 8) |
+| zaokrouhlovací chyba | chyba z toho, že počítač si pamatuje jen asi 16 platných číslic (lekce 8) |
+| stabilita metody | metoda je stabilní, když se chyby z kroku na krok nezvětšují; Euler na $dy/dt = -ky$ pro $h < 2/k$ (lekce 8) |
+| tuhá rovnice | rovnice s rychle odumírající složkou, která nutí k velmi krátkému kroku (lekce 8) |
