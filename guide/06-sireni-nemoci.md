@@ -233,7 +233,7 @@ v roce 1980.
 škola, práce), nemoc má inkubační dobu, imunita časem slábne a lidé mění chování. Pro každou
 z těch věcí existují rozšíření modelu (třeba model SEIR s inkubační dobou). Přesto základní
 SIR někdy funguje překvapivě dobře. Učebnicovým příkladem je chřipka, která v roce 1978
-propukla na jedné anglické internátní škole: ze 763 chlapců jich onemocnělo 512 a průběh
+propukla na jedné anglické internátní škole: ze 763 chlapců jich 512 muselo ulehnout a průběh
 epidemie model SIR popsal velmi věrně. Uzavřená škola, kde se potkávají všichni se všemi,
 je totiž skoro přesně „dobře promíchaná populace“.
 
