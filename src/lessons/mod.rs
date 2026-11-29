@@ -14,6 +14,7 @@ mod l09_heat;
 mod l10_chance;
 mod l11_brownian;
 mod l12_ito;
+mod l13_options;
 
 use anyhow::bail;
 
@@ -160,6 +161,7 @@ pub fn all_lessons() -> Vec<Box<dyn Lesson>> {
         Box::new(l10_chance::ChanceLesson::default()),
         Box::new(l11_brownian::BrownianLesson::default()),
         Box::new(l12_ito::ItoLesson::default()),
+        Box::new(l13_options::OptionsLesson::default()),
     ]
 }
 

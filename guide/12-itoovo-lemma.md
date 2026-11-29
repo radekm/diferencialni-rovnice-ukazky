@@ -749,4 +749,4 @@ $`T = 0\text{,}5`$. Se dvěma kroky má součet $`(\Delta W)^2`$ ještě daleko 
 ---
 
 Předchozí lekce: [11. Náhodná procházka a Brownův pohyb](11-brownuv-pohyb.md) ·
-Další lekce: **13. Opce** *(připravuje se)*
+Další lekce: [13. Opce](13-opce.md)

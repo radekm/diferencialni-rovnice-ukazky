@@ -2,6 +2,7 @@
 
 pub mod brownian;
 pub mod euler;
+pub mod finance;
 pub mod growth;
 pub mod integral;
 pub mod linear;

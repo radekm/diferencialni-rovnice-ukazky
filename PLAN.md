@@ -78,7 +78,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 | 10 | Náhoda | pravděpodobnost, náhodná veličina, střední hodnota, rozptyl, směrodatná odchylka; součet nezávislých náhod (rozptyly se sčítají, odchylka roste jako $`\sqrt{n}`$); zákon velkých čísel; centrální limitní věta; spojité veličiny a hustota (pravděpodobnost jako plocha pod křivkou); normální rozdělení; pseudonáhodná čísla | Histogram součtu kostek/mincí/rovnoměrných čísel vs. hustota normálního rozdělení; běžící průměr hodů; plocha pod normální křivkou |
 | 11 | Náhodná procházka a Brownův pohyb | náhodná procházka; zjemňování kroku → Brownův pohyb; proč $`dW \sim \sqrt{dt}`$; rozptyl roste s $`t`$; souvislost s rovnicí vedení tepla (Einstein) | Mnoho náhodných procházek; zjemňování kroku → Brownův pohyb; histogram polohy vs. hustota; rozptyl roste s $`t`$ |
 | 12 | Stochastické DR a Itôovo lemma | $`dS = \mu S\,dt + \sigma S\,dW`$; Taylorův rozvoj do 2. řádu; $`(dW)^2 = dt`$ („porušení“ pravidla o zanedbávání); Itôovo lemma; geometrický Brownův pohyb a jeho řešení; Eulerova–Maruyamova metoda | Simulace cest akcie; histogram $`S_T`$; experiment „součet $`(\Delta W)^2`$ → $`t`$“; Euler–Maruyama proti přesnému řešení |
-| 13 | Opce | co je akcie, úrok, bezriziková sazba; kupní/prodejní opce, výplata; arbitráž; replikace a zajištění (delta hedging) | Grafy výplat; simulace zajištění: chyba zajištění vs. četnost přenastavení |
+| 13 | Opce | co je akcie, úrok, bezriziková sazba; kupní/prodejní opce, výplata; arbitráž, parita; replikace v jednom kroku, rizikově neutrální pravděpodobnost; binomický strom; zajištění (delta hedging) | Grafy výplat; binomický strom a konvergence ceny; simulace zajištění: chyba zajištění vs. četnost přenastavení |
 | 14 | Black–Scholes | odvození PDE (Itô + zajištění + žádná arbitráž); převod na rovnici vedení tepla; vzorec; delta; srovnání s Monte Carlo | Cena opce v závislosti na $`S`$ a čase; Monte Carlo vs. vzorec; numerické řešení PDE vs. vzorec |
 
 ## Fáze a úkoly
@@ -111,7 +111,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [x] Lekce 12: Stochastické DR a Itôovo lemma
 
 ### Fáze 4: Finance (lekce 13–14)
-- [ ] Lekce 13: Opce
+- [x] Lekce 13: Opce
 - [ ] Lekce 14: Black–Scholes
 
 ### Každá lekce zahrnuje
@@ -124,9 +124,9 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Poznámky pro pokračování
 
-Praktické zkušenosti z lekcí 0–12, aby je další práce nemusela objevovat znovu.
+Praktické zkušenosti z lekcí 0–13, aby je další práce nemusela objevovat znovu.
 
-- **Vzor lekce:** hotové lekce 0–12 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+- **Vzor lekce:** hotové lekce 0–13 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
   vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
   7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
 - **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
@@ -214,6 +214,16 @@ Praktické zkušenosti z lekcí 0–12, aby je další práce nemusela objevovat
   z rovnice pro cenu opce příbuznou rovnice vedení tepla; investor „rozhoduje před hodem mincí“
   (Itô = hodnoty na začátku kroku), což se hodí u zajištění v lekci 13. Pojmy výnos, medián,
   logaritmicko-normální rozdělení a ztráta kolísáním jsou zavedené.
+- **Opce** (lekce 13, `math::finance`): `OptionKind` (výplaty), `one_step` (replikace v jednom
+  kroku: delta, peníze v bance, cena, q), `Contract`, `BinomialTree` (Cox–Ross–Rubinstein,
+  u = e^(σ√Δt), d = 1/u; hodnoty ve všech uzlech, `delta`, interpolace `value_at`/`delta_at`
+  v logaritmu ceny), `binomial_price`, `hedge` (zajištění po jedné cestě, delta z jemného stromu),
+  `stock_paths`, `hedge_results` (2000 cest, semínko 1, μ = 8 %). Standardní příklad: S₀ = 100,
+  K = 100, T = 1, r = 4 %, σ = 20 %: kupní 9,92 (strom 512), limita 9,924 (2048), prodejní 6,00.
+  Black–Scholesův vzorec je zatím jen v testech `finance.rs` (`black_scholes`) jako limita stromu;
+  lekce 14 ho odvodí a může ho přesunout do kódu. Text lekce 13 slibuje lekci 14: dokonalé
+  zajištění v limitě dt → portfolio „opce minus delta akcií“ je bez rizika → Black–Scholesova
+  rovnice; chyba zajištění pochází z členu ½·∂²V/∂S²·(ΔS)² (navazuje na Itô).
 - **Histogram vedle grafu cest** (lekce 11): `BarChart::horizontal()` a stejný svislý rozsah
   jako graf cest.
 - **Čas animace a krok:** `floor(t/Δt)` potřebuje malou rezervu (`+1e-9`), jinak 3/0,15
