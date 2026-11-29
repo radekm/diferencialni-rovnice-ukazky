@@ -154,6 +154,7 @@ Doplňuje se postupně s každou lekcí.
 | Fourierova řada | zápis profilu jako součtu vlnek $`\sin(k\pi x/L)`$; každá vlnka slábne svým tempem (lekce 9) |
 | mřížka, uzel | rozdělení tyče na kousky délky $`\Delta x`$; teplotu počítáme jen v uzlech $`x_i = i\,\Delta x`$ (lekce 9) |
 | explicitní schéma | $`u_i^{\text{nový}} = u_i + r\,(u_{i+1} - 2u_i + u_{i-1})`$, $`r = D\,\Delta t/(\Delta x)^2`$; stabilní pro $`r \le 1/2`$ (lekce 9) |
+| implicitní metoda | metoda, která novou teplotu počítá ze sousedů v novém čase; v každém kroku řeší soustavu rovnic, zato je stabilní pro libovolný krok (lekce 9) |
 | pokus, jev | pokus má nejistý výsledek; jev je tvrzení o výsledku, které nastane, nebo ne (lekce 10) |
 | pravděpodobnost | číslo mezi 0 a 1: jak často jev nastane při mnoha opakováních (lekce 10) |
 | nezávislé pokusy | výsledek jednoho neovlivňuje druhý; pravděpodobnosti se násobí (lekce 10) |

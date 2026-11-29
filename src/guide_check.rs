@@ -7,7 +7,8 @@
 //! odsazený v seznamu (GitHub ho ukáže jako kód). Desetinná čárka se píše
 //! `\text{,}`, protože u `{,}` přidá MathJax 3 na GitHubu za čárku mezeru. Části úloh
 //! „a) … b) …“ na po sobě jdoucích řádcích GitHub slije do jednoho odstavce, proto je mezi
-//! nimi prázdný řádek.
+//! nimi prázdný řádek. Uvnitř `\text{…}` v bloku ```math se nepíšou vnořené vzorce `$…$`
+//! (nespoléháme na to, že je MathJax na GitHubu zpracuje); vzorec se dá mimo `\text`.
 
 #[cfg(test)]
 mod tests {
@@ -29,6 +30,34 @@ mod tests {
             })
             .collect::<Vec<_>>()
             .join("\n")
+    }
+
+    /// Obsahuje některé `\text{…}` na řádku znak `$`?
+    fn text_contains_dollar(line: &str) -> bool {
+        let mut rest = line;
+        while let Some(start) = rest.find("\\text{") {
+            let after = &rest[start + "\\text{".len()..];
+            let mut depth = 1;
+            let mut end = after.len();
+            for (i, c) in after.char_indices() {
+                match c {
+                    '{' => depth += 1,
+                    '}' => {
+                        depth -= 1;
+                        if depth == 0 {
+                            end = i;
+                            break;
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            if after[..end].contains('$') {
+                return true;
+            }
+            rest = &after[end..];
+        }
+        false
     }
 
     /// Najde problémy v jednom souboru.
@@ -56,6 +85,18 @@ mod tests {
                 && chars.next() == Some(' ');
             if is_part && !previous.trim().is_empty() && !previous.ends_with("  ") {
                 found.push(format!("část úlohy bez prázdného řádku nad ní: {line}"));
+            }
+        }
+        // Vnořený vzorec $…$ uvnitř \text{…} v bloku ```math.
+        let mut in_fence = false;
+        for line in source.lines() {
+            let stripped = line.trim_start().trim_start_matches(['>', ' ']);
+            if stripped.starts_with("```") {
+                in_fence = !in_fence;
+                continue;
+            }
+            if in_fence && text_contains_dollar(line) {
+                found.push(format!("vzorec $…$ uvnitř \\text{{…}}: {}", line.trim()));
             }
         }
         if source.contains("\\operatorname") {
@@ -104,6 +145,8 @@ mod tests {
         assert_eq!(problems("- bod:\n  ```math\n  x\n  ```\n").len(), 1);
         assert_eq!(problems("a) první\nb) druhá\n").len(), 1);
         assert!(problems("a) první\n\nb) druhá\n").is_empty());
+        assert_eq!(problems("```math\nx \\text{(pro $x$)}\n```\n").len(), 1);
+        assert!(problems("```math\nx \\ (x\\ \\text{je kladné})\n```\n").is_empty());
     }
 
     #[test]

@@ -88,12 +88,12 @@ ale ujal se až o půl století později díky Carlu Jacobimu.
 
 ```math
 \frac{\partial u}{\partial x} = 2x\,e^{-t}
-\qquad\text{($e^{-t}$ je při derivování podle $x$ konstanta)},
+\qquad (e^{-t}\ \text{je při derivování podle}\ x\ \text{konstanta}),
 ```
 
 ```math
 \frac{\partial u}{\partial t} = -x^2\,e^{-t}
-\qquad\text{($x^2$ je při derivování podle $t$ konstanta)}.
+\qquad (x^2\ \text{je při derivování podle}\ t\ \text{konstanta}).
 ```
 
 **Příklad z tyče.** Za chvíli uvidíme, že funkce
@@ -122,7 +122,7 @@ u \approx 54\text{,}53\,^\circ\mathrm{C},
 \frac{\partial u}{\partial t} \approx -3\text{,}408\ \frac{^\circ\mathrm{C}}{\text{s}}.
 ```
 
-Čteno lidsky: o centimetr dál ke středu je tam teplota asi o $`11`$ stupňů vyšší a teploměr
+Čteno lidsky: o centimetr blíž ke středu je teplota asi o $`11`$ stupňů vyšší a teploměr
 v tom místě klesá o $`3\text{,}4`$ stupně za sekundu.
 
 **Když se mění obojí.** Co když se posuneš o $`dx`$ **a zároveň** počkáš $`dt`$? Rozdělíme to na dva
@@ -314,7 +314,8 @@ syn krejčího z Auxerre, za revoluce krátce vězněný, s Napoleonem na výpra
 prefekt v Grenoblu. Tam, vedle úředních povinností, zkoumal šíření tepla. Svou práci přečetl
 pařížské akademii 21. prosince 1807. Komise, ve které seděli Lagrange a Laplace, ji ale
 nepřijala, hlavně kvůli Fourierově metodě řešení, kterou si ukážeme v dalším oddílu. V roce
-1811 Fourier s rozšířenou prací vyhrál cenu akademie, posudek byl ale pořád chladný. Uznání se
+1811 Fourier poslal rozšířenou práci do soutěže akademie a v lednu 1812 cenu vyhrál, posudek byl
+ale pořád chladný. Uznání se
 dočkal až s knihou *Analytická teorie tepla* z roku 1822.
 
 ## 9.6 Fourierův nápad: rozložit na vlnky
@@ -373,12 +374,12 @@ skoro stejnou jako na začátku, kdežto malá jen $`20\,e^{-2\text{,}467} \appr
 Vlnky jsou za sekundu skoro pryč a zbyl hladký kopec.
 
 **Fourierovo tvrzení.** Fourier šel mnohem dál. Tvrdil, že **každý** počáteční profil (i se
-skoky, jako tyč, které jsi rozpálil jen střed) jde zapsat jako součet takových vlnek, třeba
+skoky, jako u tyče, které jsi rozpálil jen střed) jde zapsat jako součet takových vlnek, třeba
 nekonečně mnoha. Pak je řešení jednoduché: každá vlnka slábne svým tempem a stačí je sečíst.
 Právě tohle Lagrange a Laplace nechtěli přijmout. Jak by součet hladkých vlnek mohl dát profil
 se skokem? Fourier měl pravdu (pečlivě to dokázali až matematici po něm), a jeho nápad dnes
 najdeš všude: v rozkladu zvuku na tóny, v kompresi hudby i fotek, v analýze otřesů budov.
-Vlnkám se dnes říká **Fourierova řada**.
+Takovému součtu vlnek se dnes říká **Fourierova řada**.
 
 Hlavní poučení pro nás: **rovnice vedení tepla vyhlazuje**. Ostré skoky a jemné zoubky zmizí
 skoro okamžitě, hrubé kopce pomalu, a nakonec zbude ustálený stav.
@@ -416,7 +417,7 @@ s krokem $`\Delta t`$:
 > se stejnou teplotou, jako má soused, takže koncem nic neteče.)
 
 „Explicitní“ znamená, že novou teplotu spočítáš přímo ze starých, bez řešení dalších rovnic.
-Tvoje celá mřížka je pak jen opakované „podívej se na sousedy a trochu se k nim přibliž“.
+Celý výpočet na mřížce je pak jen opakované „podívej se na sousedy a trochu se k nim přibliž“.
 
 **Příklad.** Tyč $`10`$ cm, $`D = 1\ \mathrm{cm^2/s}`$, $`20`$ kousků po $`\Delta x = 0\text{,}5`$ cm,
 krok $`\Delta t = 0\text{,}1`$ s. Pak $`r = 1 \cdot 0\text{,}1/0\text{,}25 = 0\text{,}4`$. Pro profil s jednou vlnou
@@ -733,8 +734,8 @@ a) Dvakrát delší tyč: $`4 \cdot 7\text{,}02 \approx 28\text{,}1`$ s.
 b) Ocel: $`7\text{,}02/0\text{,}12 \approx 58\text{,}5`$ s (přesněji $`\ln 2 \cdot 100/(0\text{,}12\,\pi^2)`$).
 
 Doba vyrovnávání roste s **druhou mocninou** délky. Metrový pohrabáč je desetkrát delší než
-desetcentimetrová lžička, takže potřebuje stokrát víc času. U oceli to vychází na desítky minut,
-a mezitím teplo stihne utéct bokem do vzduchu (naše tyč byla izolovaná, pohrabáč ne).
+desetcentimetrová lžička, takže potřebuje stokrát víc času. U oceli to vychází na poločas asi $`5\,900`$ s,
+přes hodinu a půl, a mezitím teplo stihne utéct bokem do vzduchu (naše tyč byla izolovaná, pohrabáč ne).
 
 </details>
 
@@ -774,8 +775,9 @@ S krokem $`0\text{,}1`$ s je $`r = 0\text{,}1/0\text{,}0625 = 1\text{,}6`$, pila
 a výpočet vybuchne téměř okamžitě.
 
 Práce: $`20`$ kousků je $`21`$ uzlů a $`600`$ kroků, tedy $`12\,600`$ výpočtů. $`40`$ kousků je $`41`$ uzlů
-a s krokem $`0\text{,}03`$ s $`2000`$ kroků, tedy $`82\,000`$ výpočtů, asi $`6\text{,}5`$-krát víc. Při přesném
-dodržení hranice by to bylo dvakrát víc uzlů a čtyřikrát víc kroků, tedy zhruba osmkrát.
+a s krokem $`0\text{,}03`$ s $`2000`$ kroků, tedy $`82\,000`$ výpočtů, asi $`6\text{,}5`$-krát víc. Kdyby obě
+mřížky jely přesně na hranici stability ($`0\text{,}125`$ s a $`0\text{,}031\,25`$ s), bylo by to dvakrát víc
+uzlů a čtyřikrát víc kroků, tedy zhruba osmkrát víc práce.
 
 </details>
 
