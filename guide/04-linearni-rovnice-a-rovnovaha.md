@@ -382,7 +382,8 @@ $`t`$ a podle hlavní věty dostaneme celkovou změnu součinu $`\mu\,y`$ (a pro
 ```
 
 > **Postup (integrační faktor).** Rovnici $`\dfrac{dy}{dt} + p(t)\,y = q(t)`$ řešíme takto:
-> 1. Spočítej $`\mu(t) = e^{P(t)}`$, kde $`P`$ je primitivní funkce k $`p`$.
+> 1. Spočítej $`\mu(t) = e^{P(t)}`$, kde $`P(t) = \int_0^t p(s)\,ds`$ je primitivní funkce k $`p`$
+>    s $`P(0) = 0`$. Pak $`\mu(0) = 1`$, na čemž stojí krok 3.
 > 2. Rovnice se změní na $`d(\mu\,y) = \mu\,q\,dt`$.
 > 3. Zintegruj obě strany: $`\mu(t)\,y(t) = y(0) + \displaystyle\int_0^t \mu(s)\,q(s)\,ds`$.
 > 4. Vyděl $`\mu(t)`$.
