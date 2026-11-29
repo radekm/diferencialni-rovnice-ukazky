@@ -54,12 +54,16 @@ Doplňuje se postupně s každou lekcí.
 |-------|--------|
 | infinitezimál | nekonečně malé číslo: větší než nula, ale menší než jakékoli kladné reálné číslo (lekce 0) |
 | nekonečně blízká čísla | čísla, která se liší jen o infinitezimál; pouhé oko je nerozliší (lekce 0) |
+| kalkulový mikroskop | představa přístroje, pod kterým jsou vidět infinitezimály prvního řádu, ale ne vyšších; hladká křivka je pod ním přímka (lekce 0) |
 | řád infinitezimálu | $`dx`$ je prvního řádu, $`(dx)^2`$ nebo $`du\,dv`$ druhého; vyšší řády vedle prvního zahazujeme (lekce 0) |
 | diferenciál | nekonečně malá změna funkce: $`d(f(x)) = f(x+dx) - f(x)`$ (lekce 0) |
 | derivace | poměr $`dy/dx`$; když je proměnnou čas, rychlost změny (lekce 0) |
 | tečna | přímka, se kterou graf pod kalkulovým mikroskopem splývá; má sklon $`f'(x)`$ (lekce 0) |
 | sečna | přímka procházející dvěma body grafu; její sklon je $`\Delta y/\Delta x`$ (lekce 0) |
 | $`\Delta x`$ (delta x) | malá, ale obyčejná (reálná) změna; program ji používá místo $`dx`$ (lekce 0) |
+| druhá derivace | derivace derivace, $`d^2y/dx^2`$ nebo $`y''`$; měří zakřivení grafu; není to skutečný podíl (lekce 0, 7) |
+| číslo $`e`$ | základ exponenciály, jejíž graf má v nule sklon 1; $`e = (1 + dx)^{1/dx} \approx 2\text{,}718`$ (lekce 0) |
+| přirozený logaritmus | $`\ln x`$, funkce inverzní k $`e^x`$; $`d(\ln x)/dx = 1/x`$ (lekce 0, 3) |
 | diferenciální rovnice (DR) | rovnice pro neznámou funkci, ve které vystupuje její derivace (lekce 1) |
 | obyčejná DR | neznámá funkce závisí jen na jedné proměnné, např. na čase (lekce 1) |
 | řád rovnice | řád nejvyšší derivace, která se v rovnici objeví (lekce 1) |
@@ -75,10 +79,11 @@ Doplňuje se postupně s každou lekcí.
 | hlavní věta | $`\int_a^b f(t)\,dt = F(b) - F(a)`$, je-li $`F' = f`$ (lekce 2) |
 | separace proměnných | metoda pro $`dy/dt = g(t)\,h(y)`$: $`dy/h(y) = g(t)\,dt`$ a integrace obou stran (lekce 3) |
 | doba zdvojení, poločas | doba, za kterou se exponenciálně rostoucí hodnota zdvojí, resp. klesající sníží na polovinu: $`\ln 2 / \lvert k \rvert`$ (lekce 3) |
+| pravidlo 70 | co roste o $`p`$ % ročně, zdvojí se zhruba za $`70/p`$ let (lekce 3) |
 | úroková sazba | roční odměna za půjčené peníze v procentech vkladu, např. 5 % ročně (lekce 3) |
 | složené úročení | úrok se připisuje k vkladu a dál se z něj počítá úrok (lekce 3) |
 | spojité úročení | úrok připisovaný v každém okamžiku: $`dy/dt = r\,y`$, zůstatek $`P\,e^{rt}`$ (lekce 3) |
-| současná hodnota | kolik je dnes potřeba uložit, abychom za $`t`$ let měli $`K`$: $`K\,e^{-rt}`$ (lekce 3) |
+| současná hodnota, diskontování | kolik je dnes potřeba uložit, abychom za $`t`$ let měli $`K`$: $`K\,e^{-rt}`$ (lekce 3) |
 | teplota | jak je něco teplé nebo studené; měří se teploměrem, např. ve °C (lekce 4) |
 | teplo | energie, která samovolně teče z teplejší věci do studenější (lekce 4) |
 | tepelná kapacita | kolik tepla je potřeba na ohřátí věci o jeden stupeň (lekce 4) |
@@ -112,7 +117,6 @@ Doplňuje se postupně s každou lekcí.
 | kolektivní imunita | imunní podíl populace nad $`1 - 1/R_0`$, při kterém se nemoc nešíří (lekce 6) |
 | zploštění křivky | snížení $`\beta`$ omezením kontaktů: nižší a pozdější vrchol (lekce 6) |
 | poloha, rychlost, zrychlení | $`x(t)`$; $`v = dx/dt`$ (m/s); $`a = dv/dt = d^2x/dt^2`$ (m/s²) (lekce 7) |
-| druhá derivace | derivace derivace, $`d^2x/dt^2`$ nebo $`x''`$; není to skutečný podíl (lekce 7) |
 | síla | tlak nebo tah; měří se v newtonech (N), 1 N ≈ tíha 100 g (lekce 7) |
 | hmotnost | jak těžké je těleso rozpohybovat; měří se v kilogramech (lekce 7) |
 | Newtonův zákon | $`F = m\,a`$: síla mění rychlost (lekce 7) |
