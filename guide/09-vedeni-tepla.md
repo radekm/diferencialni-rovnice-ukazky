@@ -194,6 +194,24 @@ $\frac{\partial^2 u}{\partial x^2}\,\Delta x$. Levá strana je $u(x + \Delta x) 
 Ověř si to na $u = x^2$: pro libovolné $\Delta x$ je $(x + \Delta x)^2 - 2x^2 + (x - \Delta x)^2
 = 2(\Delta x)^2$, takže vzorec dá přesně $2$, což je opravdu druhá derivace $x^2$.
 
+**Pod silnějším mikroskopem.** Proč jsme tu počítali s obyčejným $\Delta x$, a ne s nekonečně
+malým $dx$? S $dx$ se v součtu $u(x + dx) - 2u(x) + u(x - dx)$ všechny členy prvního řádu
+odečtou a zbude jen veličina **druhého** řádu. Kdybychom pravidlo „druhý řád zahazujeme“
+použili mechanicky, zbyla by nula. Pravidlo ale ve skutečnosti zní: **zahazujeme řády vyšší
+než ten nejnižší, který ve výrazu zůstal.** Obvykle je to první řád, tady druhý. Musíme se
+tedy dívat silnějším mikroskopem, který ukáže $(dx)^2$ a zahodí až $(dx)^3$. Pak platí
+
+```math
+u(x + dx) - 2u(x) + u(x - dx) = \frac{\partial^2 u}{\partial x^2}\,(dx)^2.
+```
+
+Odtud pochází i zápis druhé derivace. Čitatel je rozdíl dvou sousedních přírůstků,
+$\big[u(x + dx) - u(x)\big] - \big[u(x) - u(x - dx)\big]$, tedy „diferenciál diferenciálu“
+$d(du)$, zkráceně $d^2u$. Jmenovatel je $(dx)^2$, zkráceně $dx^2$. (Ověř si to na $u = x^3$:
+roznásob $(x + dx)^3 - 2x^3 + (x - dx)^3$ a dostaneš přesně $6x\,(dx)^2$, kde $6x$ je druhá
+derivace $x^3$.) Na tohle zpřesnění pravidla si vzpomeň v lekci 11. Tam se nám jeden člen,
+který vypadá jako člen druhého řádu, zahodit nepodaří.
+
 V příkladu z tyče je $\frac{\partial^2 u}{\partial x^2} = -\left(\frac{\pi}{10}\right)^2
 \cdot 80\,e^{-0{,}0987\,t}\sin\!\left(\frac{\pi x}{10}\right)$, v bodě $(2{,}5;\ 5)$ asi
 $-3{,}408\ ^\circ\mathrm{C}/\mathrm{cm}^2$. Záporná, protože profil je kopec. A všimni si, že vyšla
