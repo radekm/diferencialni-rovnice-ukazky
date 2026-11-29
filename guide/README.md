@@ -22,7 +22,7 @@ máš vyzkoušet.
 | 8 | [Jak přesné jsou numerické metody](08-presnost-numerickych-metod.md) |
 | 9 | [Parciální derivace a rovnice vedení tepla](09-vedeni-tepla.md) |
 | 10 | [Náhoda](10-nahoda.md) |
-| 11 | Náhodná procházka a Brownův pohyb |
+| 11 | [Náhodná procházka a Brownův pohyb](11-brownuv-pohyb.md) |
 | 12 | Stochastické diferenciální rovnice a Itôovo lemma |
 | 13 | Opce |
 | 14 | Black–Scholes |
@@ -161,3 +161,9 @@ Doplňuje se postupně s každou lekcí.
 | normální (Gaussovo) rozdělení | hustota $\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$, zvonová křivka; pravidlo 68–95–99,7 (lekce 10) |
 | distribuční funkce $\Phi$ | $\Phi(z) = P(Z \le z)$ pro standardní normální $Z$; plocha nalevo od $z$ (lekce 10) |
 | pseudonáhodná čísla, semínko | čísla z deterministického generátoru, která vypadají náhodně; semínko určuje posloupnost (lekce 10) |
+| náhodná procházka | pohyb po krocích $\pm\Delta x$ podle hodu mincí; po $n$ krocích typicky $\sqrt{n}$ kroků od začátku (lekce 11) |
+| Brownův (Wienerův) pohyb | $W(t)$: $W(0) = 0$, nezávislé přírůstky, $W(t+s) - W(t)$ normální s rozptylem $s$ (lekce 11) |
+| $dW \sim \sqrt{dt}$ | přírůstek Brownova pohybu za okamžik $dt$ má rozptyl $dt$, je tedy řádu $\sqrt{dt}$; $(dW)^2$ má střední hodnotu $dt$ (lekce 11) |
+| soběpodobnost | zvětšený kousek vypadá jako celek; u Brownova pohybu čas $k$-krát, výška $\sqrt{k}$-krát (lekce 11) |
+| drift, volatilita | v $dX = \mu\,dt + \sigma\,dW$ je $\mu$ průměrná rychlost a $\sigma$ síla náhody (lekce 11) |
+| stochastická DR | diferenciální rovnice s náhodným členem $dW$, např. $dX = \mu\,dt + \sigma\,dW$ (lekce 11) |

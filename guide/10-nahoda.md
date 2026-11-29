@@ -681,4 +681,4 @@ výjimka.
 ---
 
 Předchozí lekce: [9. Parciální derivace a rovnice vedení tepla](09-vedeni-tepla.md) ·
-Další lekce: **11. Náhodná procházka a Brownův pohyb** *(připravuje se)*
+Další lekce: [11. Náhodná procházka a Brownův pohyb](11-brownuv-pohyb.md)

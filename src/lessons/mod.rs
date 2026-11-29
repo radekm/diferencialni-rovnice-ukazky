@@ -12,6 +12,7 @@ mod l07_oscillator;
 mod l08_methods;
 mod l09_heat;
 mod l10_chance;
+mod l11_brownian;
 
 use anyhow::bail;
 
@@ -127,6 +128,20 @@ pub fn nice_spacer(range: f64) -> Box<dyn Fn(egui_plot::GridInput) -> Vec<egui_p
     egui_plot::uniform_grid_spacer(move |_| [big / 10.0, big / 5.0, big])
 }
 
+/// Řidší mřížka pro vysoké grafy: hlavní čáry zhruba po čtvrtinách rozsahu, vedlejší po pětinách
+/// hlavního kroku. Standardní mřížka by u malých hodnot hustoty popsala každou setinu.
+pub fn coarse_spacer(range: f64) -> Box<dyn Fn(egui_plot::GridInput) -> Vec<egui_plot::GridMark>> {
+    let target = range / 4.0;
+    let power = 10f64.powf(target.log10().floor());
+    let big = [1.0, 2.0, 5.0, 10.0]
+        .into_iter()
+        .map(|m| m * power)
+        .find(|&step| step >= target)
+        .unwrap_or(10.0 * power);
+    // Vedlejší čáry po pětinách: kroky 1, 2, 5 dělené pěti jsou zase „hezká“ desetinná čísla.
+    egui_plot::uniform_grid_spacer(move |_| [big / 5.0, big, 10.0 * big])
+}
+
 /// Všechny lekce v pořadí, v jakém jsou v učebnici.
 pub fn all_lessons() -> Vec<Box<dyn Lesson>> {
     vec![
@@ -142,6 +157,7 @@ pub fn all_lessons() -> Vec<Box<dyn Lesson>> {
         Box::new(l08_methods::MethodsLesson::default()),
         Box::new(l09_heat::HeatLesson::default()),
         Box::new(l10_chance::ChanceLesson::default()),
+        Box::new(l11_brownian::BrownianLesson::default()),
     ]
 }
 

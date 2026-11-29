@@ -107,7 +107,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 ### Fáze 3: Parciální rovnice a náhoda (lekce 9–12)
 - [x] Lekce 9: Parciální derivace a rovnice vedení tepla
 - [x] Lekce 10: Náhoda
-- [ ] Lekce 11: Náhodná procházka a Brownův pohyb
+- [x] Lekce 11: Náhodná procházka a Brownův pohyb
 - [ ] Lekce 12: Stochastické DR a Itôovo lemma
 
 ### Fáze 4: Finance (lekce 13–14)
@@ -124,9 +124,9 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Poznámky pro pokračování
 
-Praktické zkušenosti z lekcí 0–10, aby je další práce nemusela objevovat znovu.
+Praktické zkušenosti z lekcí 0–11, aby je další práce nemusela objevovat znovu.
 
-- **Vzor lekce:** hotové lekce 0–10 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+- **Vzor lekce:** hotové lekce 0–11 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
   vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
   7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
 - **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
@@ -193,10 +193,19 @@ Praktické zkušenosti z lekcí 0–10, aby je další práce nemusela objevovat
   Čísla ze simulací v textu jsou vždy pro semínko 1 a 10 000 opakování a hlídá je test.
   Rozptyl dělí počtem hodnot n (ne n − 1), text o tom nemluví.
 - **Mřížka os ve vysokých grafech** (lekce 10): u hustot by standardní mřížka popsala každou
-  setinu; `coarse_spacer` v `l10_chance.rs` dělá hlavní čáry po čtvrtinách rozsahu a vedlejší po
+  setinu; `coarse_spacer` v `src/lessons/mod.rs` dělá hlavní čáry po čtvrtinách rozsahu a vedlejší po
   pětinách (polovina kroku 0,05 by dala popisek 0,025 zaokrouhlený na 0,03).
 - **Plocha pod křivkou** (lekce 10): `egui_plot::FilledArea` (přidává se `plot_ui.add`).
   Polygon by u nekonvexního tvaru nefungoval.
+- **Brownův pohyb** (lekce 11, `math::brownian`): `random_walks` (mince ±1), `Scaling`
+  a `scaled_walks` (stejné hody mincí, jen jiná délka kroku), `brownian_path` (přírůstky
+  √Δt·Z), `drift_paths` (μt + σW), `heat_kernel`, `quadratic_variation`. Pro lekci 12 jsou
+  připravené: Itôovo lemma má stavět na tom, že $(dW)^2 = dt$ a součet $(\Delta W)^2 \to t$
+  (v lekci 11 je to jen naznačené v oddílu 11.4 a v režimu *Mikroskop*). Model akcie v lekci 11
+  je zjednodušený aritmetický (změna v procentech μt + σW); text slibuje přesnější model
+  v lekci 12. Rozdělení procházky se vyvíjí přesně jako explicitní schéma s r = 1/2 (test).
+- **Histogram vedle grafu cest** (lekce 11): `BarChart::horizontal()` a stejný svislý rozsah
+  jako graf cest.
 - **Čas animace a krok:** `floor(t/Δt)` potřebuje malou rezervu (`+1e-9`), jinak 3/0,15
   vyjde jako 19 kroků.
 - **Pozor na hromadné úpravy skriptem:** `cargo fmt` přeformátuje kód a pozdější textová náhrada

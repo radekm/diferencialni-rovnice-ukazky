@@ -8,7 +8,10 @@ use egui_plot::{
     VLine, uniform_grid_spacer,
 };
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant, log_label, nice_spacer};
+use super::{
+    Lesson, Scene, axis_label, coarse_spacer, format_number, format_significant, log_label,
+    nice_spacer,
+};
 use crate::math::stats::{self, Experiment, Histogram};
 
 const SCENES: &[Scene] = &[
@@ -132,20 +135,6 @@ fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
         .allow_boxed_zoom(false)
         .allow_double_click_reset(false)
         .y_axis_formatter(axis_label)
-}
-
-/// Řidší mřížka pro vysoké grafy: hlavní čáry zhruba po čtvrtinách rozsahu, vedlejší po pětinách
-/// hlavního kroku. Standardní mřížka by u malých hodnot hustoty popsala každou setinu.
-fn coarse_spacer(range: f64) -> Box<dyn Fn(egui_plot::GridInput) -> Vec<egui_plot::GridMark>> {
-    let target = range / 4.0;
-    let power = 10f64.powf(target.log10().floor());
-    let big = [1.0, 2.0, 5.0, 10.0]
-        .into_iter()
-        .map(|m| m * power)
-        .find(|&step| step >= target)
-        .unwrap_or(10.0 * power);
-    // Vedlejší čáry po pětinách: kroky 1, 2, 5 dělené pěti jsou zase „hezká“ desetinná čísla.
-    uniform_grid_spacer(move |_| [big / 5.0, big, 10.0 * big])
 }
 
 /// Popisek počtu: 10 000 místo 10000.
