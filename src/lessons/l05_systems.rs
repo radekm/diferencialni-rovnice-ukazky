@@ -420,15 +420,24 @@ impl SystemsLesson {
         let ghost = (self.fishing > 0.0).then(|| split(&solve(base)).0);
         let equilibrium = model.equilibrium();
         // S lovem se rovnováha posune: konstanty a, d se změní na a − ε a d + ε.
-        let (equilibrium_name, x_formula, y_formula) = if self.fishing > 0.0 {
-            (
-                "rovnováha ((d+ε)/c, (a−ε)/b)",
-                "x* = (d+ε)/c",
-                "y* = (a−ε)/b",
-            )
-        } else {
-            ("rovnováha (d/c, a/b)", "x* = d/c", "y* = a/b")
-        };
+        let (equilibrium_name, x_formula, y_formula, period_formula, conserved_formula) =
+            if self.fishing > 0.0 {
+                (
+                    "rovnováha ((d+ε)/c, (a−ε)/b)",
+                    "x* = (d+ε)/c",
+                    "y* = (a−ε)/b",
+                    "2π/√((a−ε)·(d+ε))",
+                    "V = c·x − (d+ε)·ln x + b·y − (a−ε)·ln y",
+                )
+            } else {
+                (
+                    "rovnováha (d/c, a/b)",
+                    "x* = d/c",
+                    "y* = a/b",
+                    "2π/√(a·d)",
+                    "V = c·x − d·ln x + b·y − a·ln y",
+                )
+            };
         let cycle = systems::cycle(model, start);
 
         let max_of =
@@ -562,12 +571,14 @@ impl SystemsLesson {
                     }
                 }
                 ui.label(format!(
-                    "Malé kmity kolem rovnováhy: 2π/√(a·d) = {}",
+                    "Malé kmity kolem rovnováhy: {} = {}",
+                    period_formula,
                     format_number(model.small_period(), 2)
                 ));
                 ui.add_space(6.0);
                 ui.label(format!(
-                    "Neměnná veličina V = c·x − d·ln x + b·y − a·ln y = {}",
+                    "Neměnná veličina {} = {}",
+                    conserved_formula,
                     format_number(model.conserved(start), 4)
                 ));
             });
