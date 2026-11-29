@@ -18,7 +18,7 @@ Nejdůležitější taková rovnice je
 
 rychlost změny úměrná velikosti. Popisuje růst peněz na účtu, rozpad radioaktivních látek,
 odbourávání léku v krvi i (na začátku) šíření epidemie. Uvidíme, proč se v takových dějích
-objevuje *doba zdvojení* a *poločas*, a jak z ní vyrůstá spojité úročení. To budeme potřebovat
+objevuje *doba zdvojení* a *poločas*, a jak z této rovnice vyrůstá spojité úročení. To budeme potřebovat
 až u Black–Scholese.
 
 ## 3.1 Separace proměnných

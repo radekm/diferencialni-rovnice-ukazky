@@ -43,7 +43,8 @@ Každá lekce má stejnou stavbu:
 ## Program
 
 Po spuštění programu si v levém panelu vybereš lekci a v hlavní části okna je její
-vizualizace. Názvy lekcí v programu odpovídají kapitolám učebnice.
+vizualizace. Lekce v programu mají stejná čísla jako kapitoly učebnice, jen názvy jsou
+někdy zkrácené (například lekce 3 se v programu jmenuje „Růst, rozpad a úročení“).
 
 ## Slovníček
 

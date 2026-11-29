@@ -430,6 +430,7 @@ blíží k nule.
 **6.** Vyřeš rovnice:
 
 a) $`dy/dt = \cos t`$, $`y(0) = 1`$,
+
 b) $`dy/dt = e^{t}`$, $`y(0) = 0`$.
 
 <details><summary>Řešení</summary>

@@ -484,7 +484,9 @@ a přitom se vzdálenost zmenšuje jako u rozpadu z lekce 3.
 **2.** Soustava sedla $`dx/dt = x`$, $`dy/dt = -y`$.
 
 a) Vyřeš ji s počátečním stavem $`(x_0, y_0)`$. (Nápověď: rovnice spolu nesouvisí.)
+
 b) Ukaž, že součin $`x\,y`$ se podél trajektorie nemění. Jaké křivky jsou trajektorie?
+
 c) Které trajektorie dojdou do rovnováhy $`(0, 0)`$?
 
 <details><summary>Řešení</summary>
@@ -522,6 +524,7 @@ $`(\cos 1, \sin 1) \approx (0\text{,}54;\ 0\text{,}84)`$, stále ve vzdálenosti
 Označ odchylky od rovnováhy $`u = x - 25`$, $`v = y - 10`$.
 
 a) Ukaž, že pro malé odchylky je $`du/dt \approx -2\text{,}5\,v`$ a $`dv/dt \approx 0\text{,}2\,u`$.
+
 b) Ověř, že $`u = A\cos(\omega t)`$, $`v = B\sin(\omega t)`$ s $`\omega = \sqrt{0\text{,}5}`$
 a $`B = A\,\omega / 2\text{,}5`$ tyto přibližné rovnice splňuje. Jaká je perioda?
 

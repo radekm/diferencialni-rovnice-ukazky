@@ -357,7 +357,9 @@ ubývá. Jednotlivé případy se objeví, ale řetěz nákaz rychle vyhasne.
 za den.
 
 a) Spočítej $`R_0`$ a práh kolektivní imunity.
+
 b) Odhadni výšku vrcholu, když na začátku je skoro každý vnímavý.
+
 c) Za jak dlouho se zpočátku zdvojuje počet nemocných?
 
 <details><summary>Řešení</summary>
@@ -414,7 +416,9 @@ dV = (\beta s i - \gamma i - \beta s i)\,dt - \frac{\gamma}{\beta}\cdot\frac{-\b
 **4.** Nemoc má $`R_0 = 4`$ a očkovaných je $`60\,\%`$.
 
 a) Stačí to na kolektivní imunitu?
+
 b) Odhadni výšku vrcholu (počáteční nakažené zanedbej).
+
 c) Ověř v programu ($`\beta = 0\text{,}4`$, $`\gamma = 0\text{,}1`$, očkovaní $`60\,\%`$). Proč vyjde trochu víc?
 
 <details><summary>Řešení</summary>

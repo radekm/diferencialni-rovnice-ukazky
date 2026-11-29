@@ -292,7 +292,9 @@ y(2) = 3\,e^{0\text{,}5 \cdot 2} = 3e \approx 8\text{,}15.
 **2.** Ověř, že $`y = t - 1 + C\,e^{-t}`$ je řešením rovnice $`dy/dt = t - y`$ pro každé $`C`$.
 
 a) Najdi řešení s $`y(0) = 2`$.
+
 b) Které řešení je přímka? Proč se k ní ostatní řešení přimknou?
+
 c) Ve kterém bodě má řešení z části a) minimum?
 
 <details><summary>Řešení</summary>
@@ -340,6 +342,7 @@ a $`t`$ čas v letech.
 
 a) V jakých jednotkách je $`dy/dt`$? Jakou rychlostí roste účet se zůstatkem 1000 Kč a jakou se
 zůstatkem 2000 Kč?
+
 b) Na začátku je na účtu 1000 Kč. Kolik tam bude za 10 let?
 
 <details><summary>Řešení</summary>

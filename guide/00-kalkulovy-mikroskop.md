@@ -150,7 +150,7 @@ lekci:
 Proč je to motor celé učebnice? Představ si, že $`x`$ je čas a $`f`$ popisuje třeba množství peněz
 na účtu. Věta říká: *když víš, kolik máš teď ($`f(x)`$) a jak rychle to roste ($`f'(x)`$), víš,
 kolik budeš mít o okamžik později.* Diferenciální rovnice nám dá právě tu rychlost růstu. Když
-pak věta posuneme o okamžik, pak o další a o další, poskládáme celé řešení. Tomu se bude říkat
+pak větu použijeme znovu o okamžik později, pak zase a zase, poskládáme celé řešení. Tomu se bude říkat
 Eulerova metoda (lekce 2).
 
 ### Derivace jako rychlost

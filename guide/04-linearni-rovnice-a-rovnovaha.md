@@ -44,7 +44,7 @@ Potřebujeme dvě pozorování:
    ($`dQ < 0`$), teplota klesne.
 2. **Teplo teče tím rychleji, čím větší je rozdíl teplot.** Hrnek o $`90\,^\circ\mathrm{C}`$
    v pokoji o $`20\,^\circ\mathrm{C}`$ ztrácí teplo zhruba dvakrát rychleji než hrnek
-   o $`55\,^\circ\mathrm{C}`$ (rozdíl $`70`$ proti $`35`$ stupňům). Tohle si všiml už Isaac Newton
+   o $`55\,^\circ\mathrm{C}`$ (rozdíl $`70`$ proti $`35`$ stupňům). Toho si všiml už Isaac Newton
    a pro hrnek na stole to platí docela dobře.
 
 ## 4.2 Newtonův zákon ochlazování
@@ -509,7 +509,7 @@ $`r = 1`$ za rok a $`K = 1000`$.
 
 Modrá logistická křivka a oranžová exponenciála $`50\,e^t`$ jdou zpočátku skoro spolu, ale asi
 od druhého roku se logistická křivka začne brzdit. Červený bod je polovina kapacity v čase
-$`2\text{,}94`$: tady roste populace nejrychleji (křivka je nejstrmější) a mění se z „zrychlování“ na
+$`2\text{,}94`$: tady roste populace nejrychleji (křivka je nejstrmější) a mění se ze „zrychlování“ na
 „zpomalování“. V tabulce porovnej $`N(5) = 886\text{,}5`$ s $`7421`$ rybami bez omezení.
 
 **7. Proměnné okolí.** Přepni na režim *Proměnné okolí*. Dům má $`k = 0\text{,}2`$ za hodinu, na
@@ -637,7 +637,9 @@ pomaleji. Myšlenka je ale stejná.)
 rovnoměrně vybírat $`s`$ korun ročně.
 
 a) Napiš diferenciální rovnici a najdi rovnováhu.
+
 b) Kolik nejvíc můžeš vybírat, aby peníze nikdy nedošly?
+
 c) Za jak dlouho peníze dojdou, když vybíráš $`50\,000`$ Kč ročně?
 
 <details><summary>Řešení</summary>
@@ -704,7 +706,9 @@ $`y(1) = 1 - e^{-1} \approx 0\text{,}632`$.
 ročně.
 
 a) Najdi rovnováhy a urči jejich stabilitu.
+
 b) Co se stane, když v rybníce na začátku je $`250`$ ryb? A co když $`350`$?
+
 c) Ověř obojí v programu (režim *Fázová přímka*, logistická rovnice, $`h = 210`$).
 
 <details><summary>Řešení</summary>
@@ -730,7 +734,9 @@ začínají pod $`300`$, padají pod nulu; řešení nad $`300`$ míří k $`700
 **6. Přepínač.** Rovnice $`\dfrac{dy}{dt} = y - y^3`$.
 
 a) Najdi rovnovážné stavy a urči jejich stabilitu linearizací.
+
 b) Nakresli fázovou přímku. Kam dojde řešení s $`y(0) = 0\text{,}01`$ a kam s $`y(0) = -0\text{,}01`$?
+
 c) Ověř v programu (režim *Fázová přímka*, rovnice $`dy/dt = y - y^3`$).
 
 <details><summary>Řešení</summary>
