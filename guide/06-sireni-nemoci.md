@@ -46,7 +46,7 @@ a jak snadno se nemoc přenese, schováme do jedné konstanty $`\beta`$ (řecké
 $`dt`$ se nakazí podíl populace $`\beta\,s\,i\,dt`$.
 
 Co znamená $`\beta`$? Když je skoro celá populace vnímavá ($`s \approx 1`$), nakazí jeden infekční
-člověk za den asi $`\beta`$ dalších. Při $`\beta = 0\text{,}3`$ za den je to tři lidi za deset dní.
+člověk za den asi $`\beta`$ dalších. Při $`\beta = 0\text{,}3`$ za den jsou to tři lidé za deset dní.
 
 **Uzdravení.** Každý nemocný má v každém okamžiku stejnou malou šanci, že se uzdraví: během
 okamžiku $`dt`$ je to $`\gamma\,dt`$ (řecké gama). Přesně jako u radioaktivních atomů v lekci 3.
@@ -177,8 +177,8 @@ $`s_\infty`$ a půlí interval, ve kterém leží řešení). V našem příklad
 **Proč nevyhoří všichni?** Protože epidemie nekončí tím, že by zmizel vir, ale tím, že zmizí
 příležitosti. Když je vnímavých málo, nemocný se uzdraví dřív, než stihne někoho nakazit.
 Všimni si přitom, že epidemie „přestřelí“: vrchol nastal při $`s = 1/3`$, takže v tu chvíli už
-dvě třetiny populace byly mimo hru. Nemoc ale ještě dlouho doběhla setrvačností, protože
-nemocných bylo v tu chvíli hodně, a $`s`$ spadlo až na $`5\text{,}9\,\%`$.
+dvě třetiny populace nebyly vnímavé (a skoro třetina byla právě nemocná). Nemoc ale ještě dlouho
+dobíhala setrvačností, protože nemocných bylo v tu chvíli hodně, a $`s`$ spadlo až na $`5\text{,}9\,\%`$.
 
 **Zploštění křivky.** Co když lidé omezí kontakty (roušky, práce z domova, zavřené školy)?
 Tím klesne $`\beta`$. Při $`\beta = 0\text{,}2`$ je $`R_0 = 2`$ a:
@@ -188,6 +188,9 @@ Tím klesne $`\beta`$. Při $`\beta = 0\text{,}2`$ je $`R_0 = 2`$ a:
 | zdvojení na začátku | 3,47 dne | 6,95 dne |
 | vrchol | 30,08 % v den 38,4 | 15,39 % v den 67,6 |
 | nemoc prodělá | 94,1 % | 79,7 % |
+
+(Doby zdvojení počítá program s $`s_0 = 0\text{,}999`$, tedy jako $`\ln 2/(\beta s_0 - \gamma)`$. Proto je
+v druhém sloupci $`6\text{,}95`$, a ne $`\ln 2/0\text{,}1 \approx 6\text{,}93`$.)
 
 Vrchol je poloviční a přijde skoro o měsíc později. To je smysl „zploštění křivky“: nemocnice
 mají omezený počet lůžek, a když je najednou nemocná třetina země, nestačí. Navíc získaný čas
@@ -216,12 +219,13 @@ $`29\text{,}3\,\%`$ populace. Z neočkované poloviny je to $`58\text{,}5\,\%`$,
 **Očkování chrání i neočkované**, protože nemocný potkává méně lidí, které může nakazit.
 
 **A při 70 %?** Pak $`R_0\,s_0 \approx 0\text{,}9 < 1`$ a epidemie se vůbec nerozjede. Počet
-nemocných od začátku klesá a nemoc prodělá jen $`0\text{,}87\,\%`$ populace (včetně těch
-$`0\text{,}1\,\%`$, kteří byli nemocní na začátku).
+nemocných od začátku klesá a nemoc prodělá jen asi $`0\text{,}9\,\%`$ populace (přesněji $`0\text{,}87\,\%`$,
+včetně těch $`0\text{,}1\,\%`$, kteří byli nemocní na začátku).
 
-**Historická poznámka.** První očkování provedl v roce 1796 anglický lékař Edward Jenner
-proti pravým neštovicím: všiml si, že dojičky, které prodělaly neškodné kravské neštovice,
-pravými neštovicemi neonemocní. Slovo vakcína pochází z latinského *vacca*, kráva. Celosvětové
+**Historická poznámka.** Za otce očkování se považuje anglický lékař Edward Jenner. Všiml si,
+že dojičky, které prodělaly neškodné kravské neštovice, pravými neštovicemi neonemocní, a v roce
+1796 to vyzkoušel: chlapce nakazil kravskými neštovicemi a ukázal, že je pak proti pravým
+imunní. (Podobný nápad měli i jiní před ním, ale Jenner ho jako první pečlivě popsal a prosadil.) Slovo vakcína pochází z latinského *vacca*, kráva. Celosvětové
 očkování pak pravé neštovice úplně vymýtilo: Světová zdravotnická organizace to vyhlásila
 v roce 1980.
 
@@ -370,8 +374,9 @@ $`1 - 1/2\text{,}7 \approx 63\text{,}0\,\%`$.
 b) $`i_{\max} \approx 1 - \dfrac{1 + \ln 2\text{,}7}{2\text{,}7} \approx 1 - \dfrac{1\text{,}993}{2\text{,}7} \approx 26\text{,}2\,\%`$.
 
 c) $`\beta - \gamma = 0\text{,}9 - 0\text{,}333 = 0\text{,}567`$ za den, zdvojení za
-$`\ln 2 / 0\text{,}567 \approx 1\text{,}22`$ dne. Chřipka se šíří rychle, protože trvá krátce, ale nakazí
-hodně lidí za den.
+$`\ln 2 / 0\text{,}567 \approx 1\text{,}22`$ dne. Chřipka se šíří rychle, protože nemocný nakazí hodně
+lidí za den. Krátké trvání nemoci růst naopak brzdí (zvětšuje $`\gamma`$), ale na $`\beta = 0\text{,}9`$
+nestačí.
 
 </details>
 
@@ -432,8 +437,9 @@ i_{\max} = 0\text{,}4 - \frac{1 + \ln 1\text{,}6}{4} \approx 0\text{,}4 - \frac{
 ```
 
 c) Program ukáže $`3\text{,}31\,\%`$. Rozdíl je v tom, že program začíná s $`i_0 = 0\text{,}1\,\%`$
-nemocných, a ti se do vrcholu započítají ($`i_0 + s_0 = 0\text{,}4`$, ale $`s_0 = 0\text{,}399`$, takže
-$`\ln(R_0\,s_0)`$ je o kousek menší).
+nemocných. Součet $`i_0 + s_0 = 0\text{,}4`$ je stejný jako v odhadu, ale vnímavých je jen
+$`s_0 = 0\text{,}399`$. Člen $`\ln(R_0\,s_0) = \ln 1\text{,}596`$ je proto o kousek menší a vrchol o kousek
+vyšší: $`0\text{,}4 - (1 + \ln 1\text{,}596)/4 \approx 3\text{,}31\,\%`$.
 
 </details>
 
