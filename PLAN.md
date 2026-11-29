@@ -112,7 +112,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ### Fáze 4: Finance (lekce 13–14)
 - [x] Lekce 13: Opce
-- [ ] Lekce 14: Black–Scholes
+- [x] Lekce 14: Black–Scholes
 
 ### Každá lekce zahrnuje
 - [ ] numeriku v `src/math/` s testy (porovnání s přesným řešením, kde existuje)
@@ -124,9 +124,9 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Poznámky pro pokračování
 
-Praktické zkušenosti z lekcí 0–13, aby je další práce nemusela objevovat znovu.
+Praktické zkušenosti z lekcí 0–14, aby je další práce nemusela objevovat znovu.
 
-- **Vzor lekce:** hotové lekce 0–13 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+- **Vzor lekce:** hotové lekce 0–14 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
   vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
   7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
 - **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
@@ -220,10 +220,15 @@ Praktické zkušenosti z lekcí 0–13, aby je další práce nemusela objevovat
   v logaritmu ceny), `binomial_price`, `hedge` (zajištění po jedné cestě, delta z jemného stromu),
   `stock_paths`, `hedge_results` (2000 cest, semínko 1, μ = 8 %). Standardní příklad: S₀ = 100,
   K = 100, T = 1, r = 4 %, σ = 20 %: kupní 9,92 (strom 512), limita 9,924 (2048), prodejní 6,00.
-  Black–Scholesův vzorec je zatím jen v testech `finance.rs` (`black_scholes`) jako limita stromu;
-  lekce 14 ho odvodí a může ho přesunout do kódu. Text lekce 13 slibuje lekci 14: dokonalé
-  zajištění v limitě dt → portfolio „opce minus delta akcií“ je bez rizika → Black–Scholesova
-  rovnice; chyba zajištění pochází z členu ½·∂²V/∂S²·(ΔS)² (navazuje na Itô).
+  Testy `finance.rs` porovnávají strom s Black–Scholesovým vzorcem z `math::black_scholes`.
+  Lekce 13 vede k lekci 14: dokonalé zajištění v limitě dt → portfolio „opce minus delta akcií“
+  je bez rizika → Black–Scholesova rovnice; chyba zajištění pochází z členu ½·∂²V/∂S²·(ΔS)².
+- **Black–Scholes** (lekce 14, `math::black_scholes`): vzorec `price`, `delta`, `gamma`, `d1_d2`
+  (pro nulovou dobu do splatnosti výplata), Monte Carlo `simulate_prices` + `discounted_payoffs`
+  (100 000 cest, semínko 1), `HeatSolution` (rovnice vedení tepla v x = ln S + (r − σ²/2)τ
+  explicitním schématem z `math::pde`, mřížka ln K ± 5σ√T, okrajové podmínky z asymptotiky,
+  snímky pro τ = 0, T/4, …, T). Lekcí 14 učebnice končí podle osnovy; závěrečný oddíl
+  „Ohlédnutí a co dál“ shrnuje celou cestu a meze modelu.
 - **Histogram vedle grafu cest** (lekce 11): `BarChart::horizontal()` a stejný svislý rozsah
   jako graf cest.
 - **Čas animace a krok:** `floor(t/Δt)` potřebuje malou rezervu (`+1e-9`), jinak 3/0,15

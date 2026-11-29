@@ -595,4 +595,4 @@ v každém okamžiku $`dt`$, a pak je chyba nulová. To bude výchozí bod lekce
 ---
 
 Předchozí lekce: [12. Stochastické diferenciální rovnice a Itôovo lemma](12-itoovo-lemma.md) ·
-Další lekce: **14. Black–Scholes** *(připravuje se)*
+Další lekce: [14. Black–Scholes](14-black-scholes.md)

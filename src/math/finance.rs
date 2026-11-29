@@ -317,18 +317,12 @@ mod tests {
         (a - b).abs() <= tolerance
     }
 
-    /// Black–Scholesův vzorec (odvodí se v lekci 14); tady jen jako limita stromu.
+    /// Black–Scholesův vzorec z lekce 14 (cena a delta) jako limita stromu.
     fn black_scholes(c: &Contract) -> (f64, f64) {
-        let sqrt_t = c.maturity.sqrt();
-        let d1 = ((c.s0 / c.strike).ln() + (c.rate + 0.5 * c.sigma * c.sigma) * c.maturity)
-            / (c.sigma * sqrt_t);
-        let d2 = d1 - c.sigma * sqrt_t;
-        let discount = (-c.rate * c.maturity).exp();
-        let n = stats::standard_normal_cdf;
-        match c.kind {
-            OptionKind::Call => (c.s0 * n(d1) - c.strike * discount * n(d2), n(d1)),
-            OptionKind::Put => (c.strike * discount * n(-d2) - c.s0 * n(-d1), n(d1) - 1.0),
-        }
+        (
+            crate::math::black_scholes::price(c),
+            crate::math::black_scholes::delta(c),
+        )
     }
 
     const CALL: Contract = Contract {

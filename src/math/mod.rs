@@ -1,5 +1,6 @@
 //! Numerika bez závislosti na UI. Všechno tady je pokryté testy.
 
+pub mod black_scholes;
 pub mod brownian;
 pub mod euler;
 pub mod finance;
