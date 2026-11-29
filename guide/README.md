@@ -23,7 +23,7 @@ máš vyzkoušet.
 | 9 | [Parciální derivace a rovnice vedení tepla](09-vedeni-tepla.md) |
 | 10 | [Náhoda](10-nahoda.md) |
 | 11 | [Náhodná procházka a Brownův pohyb](11-brownuv-pohyb.md) |
-| 12 | Stochastické diferenciální rovnice a Itôovo lemma |
+| 12 | [Stochastické diferenciální rovnice a Itôovo lemma](12-itoovo-lemma.md) |
 | 13 | Opce |
 | 14 | Black–Scholes |
 
@@ -167,3 +167,13 @@ Doplňuje se postupně s každou lekcí.
 | soběpodobnost | zvětšený kousek vypadá jako celek; u Brownova pohybu čas $`k`$-krát, výška $`\sqrt{k}`$-krát (lekce 11) |
 | drift, volatilita | v $`dX = \mu\,dt + \sigma\,dW`$ je $`\mu`$ průměrná rychlost a $`\sigma`$ síla náhody (lekce 11) |
 | stochastická DR | diferenciální rovnice s náhodným členem $`dW`$, např. $`dX = \mu\,dt + \sigma\,dW`$ (lekce 11) |
+| Taylorův rozvoj do 2. řádu | $`f(x + dx) = f(x) + f'(x)\,dx + \tfrac12 f''(x)\,(dx)^2`$ pod silnějším mikroskopem (lekce 12) |
+| Itôova násobilka | $`(dt)^2 = 0`$, $`dt\,dW = 0`$, $`(dW)^2 = dt`$ (lekce 12) |
+| kvadratická variace | součet $`(\Delta W)^2`$ přes interval; u Brownova pohybu se blíží délce intervalu (lekce 12) |
+| Itôovo lemma | $`df(X) = f'(X)\,dX + \tfrac12 f''(X)\,(dX)^2`$; oproti řetízkovému pravidlu člen $`\tfrac12 b^2 f''\,dt`$ navíc (lekce 12) |
+| výnos | relativní změna ceny, $`dS/S`$ (lekce 12) |
+| geometrický Brownův pohyb | $`dS = \mu S\,dt + \sigma S\,dW`$, řešení $`S_0\,e^{(\mu - \sigma^2/2)t + \sigma W}`$; model ceny akcie (lekce 12) |
+| ztráta kolísáním | člen $`-\sigma^2/2`$: pohyb o $`+r`$ a pak $`-r`$ dá $`1 - r^2`$ (lekce 12) |
+| medián | hodnota, pod kterou skončí polovina výsledků (lekce 12) |
+| logaritmicko-normální rozdělení | rozdělení veličiny, jejíž logaritmus je normální; má ho cena v geometrickém Brownově pohybu (lekce 12) |
+| Eulerova–Maruyamova metoda | $`X_{k+1} = X_k + a\,\Delta t + b\,\Delta W_k`$, $`\Delta W_k = \sqrt{\Delta t}\,Z_k`$; řád $`\tfrac12`$ (lekce 12) |

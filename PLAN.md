@@ -77,7 +77,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 | 9 | Parciální derivace a rovnice vedení tepla | funkce dvou proměnných, $`\partial u/\partial t`$, $`\partial^2 u/\partial x^2`$; teplo a jeho tok od nuly; odvození rovnice vedení tepla; numerické řešení na mřížce a jeho stabilita | Animace teploty v tyči z volitelného počátečního profilu; ukázka „vybuchnutí“ při příliš dlouhém kroku |
 | 10 | Náhoda | pravděpodobnost, náhodná veličina, střední hodnota, rozptyl, směrodatná odchylka; součet nezávislých náhod (rozptyly se sčítají, odchylka roste jako $`\sqrt{n}`$); zákon velkých čísel; centrální limitní věta; spojité veličiny a hustota (pravděpodobnost jako plocha pod křivkou); normální rozdělení; pseudonáhodná čísla | Histogram součtu kostek/mincí/rovnoměrných čísel vs. hustota normálního rozdělení; běžící průměr hodů; plocha pod normální křivkou |
 | 11 | Náhodná procházka a Brownův pohyb | náhodná procházka; zjemňování kroku → Brownův pohyb; proč $`dW \sim \sqrt{dt}`$; rozptyl roste s $`t`$; souvislost s rovnicí vedení tepla (Einstein) | Mnoho náhodných procházek; zjemňování kroku → Brownův pohyb; histogram polohy vs. hustota; rozptyl roste s $`t`$ |
-| 12 | Stochastické DR a Itôovo lemma | $`dS = \mu S\,dt + \sigma S\,dW`$; Taylorův rozvoj do 2. řádu; $`(dW)^2 = dt`$ („porušení“ pravidla o zanedbávání); geometrický Brownův pohyb a jeho řešení | Simulace cest akcie; histogram $`S_T`$; experiment „součet $`(\Delta W)^2`$ → $`t`$“ |
+| 12 | Stochastické DR a Itôovo lemma | $`dS = \mu S\,dt + \sigma S\,dW`$; Taylorův rozvoj do 2. řádu; $`(dW)^2 = dt`$ („porušení“ pravidla o zanedbávání); Itôovo lemma; geometrický Brownův pohyb a jeho řešení; Eulerova–Maruyamova metoda | Simulace cest akcie; histogram $`S_T`$; experiment „součet $`(\Delta W)^2`$ → $`t`$“; Euler–Maruyama proti přesnému řešení |
 | 13 | Opce | co je akcie, úrok, bezriziková sazba; kupní/prodejní opce, výplata; arbitráž; replikace a zajištění (delta hedging) | Grafy výplat; simulace zajištění: chyba zajištění vs. četnost přenastavení |
 | 14 | Black–Scholes | odvození PDE (Itô + zajištění + žádná arbitráž); převod na rovnici vedení tepla; vzorec; delta; srovnání s Monte Carlo | Cena opce v závislosti na $`S`$ a čase; Monte Carlo vs. vzorec; numerické řešení PDE vs. vzorec |
 
@@ -108,7 +108,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [x] Lekce 9: Parciální derivace a rovnice vedení tepla
 - [x] Lekce 10: Náhoda
 - [x] Lekce 11: Náhodná procházka a Brownův pohyb
-- [ ] Lekce 12: Stochastické DR a Itôovo lemma
+- [x] Lekce 12: Stochastické DR a Itôovo lemma
 
 ### Fáze 4: Finance (lekce 13–14)
 - [ ] Lekce 13: Opce
@@ -124,9 +124,9 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Poznámky pro pokračování
 
-Praktické zkušenosti z lekcí 0–11, aby je další práce nemusela objevovat znovu.
+Praktické zkušenosti z lekcí 0–12, aby je další práce nemusela objevovat znovu.
 
-- **Vzor lekce:** hotové lekce 0–11 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+- **Vzor lekce:** hotové lekce 0–12 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
   vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
   7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
 - **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
@@ -204,6 +204,16 @@ Praktické zkušenosti z lekcí 0–11, aby je další práce nemusela objevovat
   (v lekci 11 je to jen naznačené v oddílu 11.4 a v režimu *Mikroskop*). Model akcie v lekci 11
   je zjednodušený aritmetický (změna v procentech μt + σW); text slibuje přesnější model
   v lekci 12. Rozdělení procházky se vyvíjí přesně jako explicitní schéma s r = 1/2 (test).
+- **Itôovo lemma** (lekce 12, `math::sde`): `Gbm` (přesné řešení `exact`, chybné `naive` bez
+  −σ²/2, `mean`, `median`, `quantile`, `std_dev`, `probability_below`, logaritmicko-normální
+  `density`, `simulate` s 10 000 cestami po 250 krocích, `euler_maruyama`), obecná
+  `euler_maruyama` pro dX = a(X)dt + b(X)dW, `coarsen` (hrubší cesta = každý k-tý bod jemné,
+  takže jde o tutéž cestu), `power_variation` (součty |ΔW|^p), `strong_errors` (průměrná chyba
+  Eulera–Maruyamy přes 1000 cest, řád ½). Model akcie v lekcích 12–14: $`S_0 = 100`$, $`\mu = 8\,\%`$,
+  $`\sigma = 20\,\%`$ ročně. Text lekce 12 slibuje lekci 14: druhá derivace v Itôově lemmatu udělá
+  z rovnice pro cenu opce příbuznou rovnice vedení tepla; investor „rozhoduje před hodem mincí“
+  (Itô = hodnoty na začátku kroku), což se hodí u zajištění v lekci 13. Pojmy výnos, medián,
+  logaritmicko-normální rozdělení a ztráta kolísáním jsou zavedené.
 - **Histogram vedle grafu cest** (lekce 11): `BarChart::horizontal()` a stejný svislý rozsah
   jako graf cest.
 - **Čas animace a krok:** `floor(t/Δt)` potřebuje malou rezervu (`+1e-9`), jinak 3/0,15

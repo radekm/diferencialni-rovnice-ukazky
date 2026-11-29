@@ -553,4 +553,4 @@ i inflace. Řád velikosti ale sedí.)
 ---
 
 Předchozí lekce: [10. Náhoda](10-nahoda.md) ·
-Další lekce: **12. Stochastické diferenciální rovnice a Itôovo lemma** *(připravuje se)*
+Další lekce: [12. Stochastické diferenciální rovnice a Itôovo lemma](12-itoovo-lemma.md)
