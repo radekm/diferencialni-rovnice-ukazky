@@ -116,6 +116,10 @@ S nekonečně malými kroky $`dt`$ máme nekonečně mnoho nekonečně tenkých 
 mikroskopem je graf funkce na intervalu délky $`dt`$ rovný, takže obdélníček vyplní plochu
 pod ním přesně (chyba je malý trojúhelníček o ploše řádu $`(dt)^2`$, a ten zahodíme).
 
+Nevadí, že takových zanedbaných trojúhelníčků je nekonečně mnoho? Nevadí. Mezi $`a`$ a $`b`$ se jich
+vejde $`(b - a)/dt`$, takže všechny dohromady mají plochu řádu $`\frac{b - a}{dt} \cdot (dt)^2 = (b - a)\,dt`$.
+To je pořád infinitezimál, pouhé oko ho nevidí.
+
 ## 2.4 Integrál
 
 Pro takový nekonečný součet zavedl Leibniz zvláštní značku:
@@ -355,9 +359,10 @@ je asi $`0\text{,}354`$.
 
 ![Eulerova metoda pro dy/dt = t − y](img/l02-euler-t-minus-y.png)
 
-I tady Euler výsledek podcenil, tentokrát z jiného důvodu: řešení na začátku prudce klesá,
-ale klesání se postupně zmírňuje, kdežto Euler celý první krok klesá s počátečním sklonem $`-2`$
-a dostane se příliš nízko. S krokem $`0\text{,}1`$ dá
+I tady Euler výsledek podcenil, a vlastně ze stejného důvodu jako v oddílu 2.1, i když to
+vypadá jinak. Řešení na začátku prudce klesá, ale klesání se postupně zmírňuje, takže sklon
+během kroku roste. Euler přitom celý krok počítá se sklonem ze začátku: v prvním kroku klesá
+se sklonem $`-2`$ a dostane se příliš nízko. S krokem $`0\text{,}1`$ dá
 program $`y(1) \approx 1\text{,}0460`$ a chyba klesne na $`0\text{,}058`$, zhruba šestkrát míň při pětkrát
 menším kroku.
 
