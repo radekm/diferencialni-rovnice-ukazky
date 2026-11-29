@@ -8,6 +8,7 @@ pub mod methods;
 pub mod microscope;
 pub mod ode;
 pub mod oscillator;
+pub mod pde;
 pub mod phase_line;
 pub mod sir;
 pub mod slope_field;

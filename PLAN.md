@@ -104,7 +104,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [x] Lekce 8: Jak přesné jsou numerické metody
 
 ### Fáze 3: Parciální rovnice a náhoda (lekce 9–11)
-- [ ] Lekce 9: Parciální derivace a rovnice vedení tepla
+- [x] Lekce 9: Parciální derivace a rovnice vedení tepla
 - [ ] Lekce 10: Náhoda a Brownův pohyb
 - [ ] Lekce 11: Stochastické DR a Itôovo lemma
 
@@ -122,9 +122,9 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Poznámky pro pokračování
 
-Praktické zkušenosti z lekcí 0–8, aby je další práce nemusela objevovat znovu.
+Praktické zkušenosti z lekcí 0–9, aby je další práce nemusela objevovat znovu.
 
-- **Vzor lekce:** hotové lekce 0–8 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+- **Vzor lekce:** hotové lekce 0–9 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
   vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
   7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
 - **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
@@ -171,6 +171,21 @@ Praktické zkušenosti z lekcí 0–8, aby je další práce nemusela objevovat 
   kružnice elipsy (viz šířka grafu v `l05_systems.rs`).
 - **Screenshoty starších lekcí se mění** s každou novou lekcí, protože postranní panel ukazuje
   seznam lekcí. Je to v pořádku, přegenerované obrázky se commitují s novou lekcí.
+- **Rovnice vedení tepla** (lekce 9, `math::pde`): tyč 10 cm, $D = 1$ cm²/s, 20 kousků
+  ($\Delta x = 0{,}5$), krok 0,1 s ($r = 0{,}4$), hranice stability 0,125 s. `Simulation`
+  ukládá všechny stavy, `mode_factor` a `mode_decay_rate` dávají zesílení vlnky za krok
+  numericky a přesně, `exact_sine_series` přesné řešení pro součet sinů. Lekce 13 může
+  explicitní schéma znovu použít pro Black–Scholes (po převodu na rovnici vedení tepla).
+  Profil „horký střed“ má na hranách skoku průměrnou hodnotu (60 °C), aby průměr na mřížce
+  vyšel přesně 36 °C.
+- **Mapa funkce dvou proměnných** (lekce 9): obrázek `ColorImage` jako textura v
+  `egui_plot::PlotImage`, kešovaný podle zadání (`SimKey`). Barevná stupnice teplot
+  `temperature_color` (0 °C modrá → 100 °C červená) a `color_bar` jsou v `l09_heat.rs`;
+  kdyby je potřebovala další lekce, přesunout do `lessons/mod.rs`.
+- **Kreslení myší do grafu** (lekce 9): uvnitř `show` vrátit `plot_ui.pointer_coordinate()`,
+  když `plot_ui.response().is_pointer_button_down_on()`; mezi body tahu doplnit úsečku.
+- **Čas animace a krok:** `floor(t/Δt)` potřebuje malou rezervu (`+1e-9`), jinak 3/0,15
+  vyjde jako 19 kroků.
 - **Pozor na hromadné úpravy skriptem:** `cargo fmt` přeformátuje kód a pozdější textová náhrada
   pak tiše nenajde cíl. Po úpravě vždy ověřit (`grep`), že se změna provedla.
 

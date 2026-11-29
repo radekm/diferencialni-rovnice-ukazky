@@ -20,7 +20,7 @@ máš vyzkoušet.
 | 6 | [Šíření nemoci (model SIR)](06-sireni-nemoci.md) |
 | 7 | [Rovnice 2. řádu: kmitání](07-kmitani.md) |
 | 8 | [Jak přesné jsou numerické metody](08-presnost-numerickych-metod.md) |
-| 9 | Parciální derivace a rovnice vedení tepla |
+| 9 | [Parciální derivace a rovnice vedení tepla](09-vedeni-tepla.md) |
 | 10 | Náhoda a Brownův pohyb |
 | 11 | Stochastické diferenciální rovnice a Itôovo lemma |
 | 12 | Opce |
@@ -132,3 +132,17 @@ Doplňuje se postupně s každou lekcí.
 | zaokrouhlovací chyba | chyba z toho, že počítač si pamatuje jen asi 16 platných číslic (lekce 8) |
 | stabilita metody | metoda je stabilní, když se chyby z kroku na krok nezvětšují; Euler na $dy/dt = -ky$ pro $h < 2/k$ (lekce 8) |
 | tuhá rovnice | rovnice s rychle odumírající složkou, která nutí k velmi krátkému kroku (lekce 8) |
+| funkce dvou proměnných | funkce, do které se dosazují dvě čísla, např. teplota $u(x, t)$ v místě $x$ a čase $t$ (lekce 9) |
+| parciální derivace | derivace podle jedné proměnné při pevných ostatních: $\partial u/\partial x$, $\partial u/\partial t$ (lekce 9) |
+| úplný diferenciál | $du = \frac{\partial u}{\partial x}\,dx + \frac{\partial u}{\partial t}\,dt$: změna, když se mění obě proměnné (lekce 9) |
+| profil | graf teploty podél tyče v jednom čase („fotka“) (lekce 9) |
+| tepelný tok | kolik tepla projde za sekundu průřezem tyče, počítáno zleva doprava (lekce 9) |
+| Fourierův zákon | $q = -K\,\partial u/\partial x$: teplo teče z teplejšího do studenějšího, úměrně sklonu teploty (lekce 9) |
+| rovnice vedení tepla | $\partial u/\partial t = D\,\partial^2 u/\partial x^2$: každé místo se přibližuje průměru sousedů (lekce 9) |
+| teplotní vodivost | konstanta $D$ v rovnici vedení tepla, v cm²/s; měď asi 1,1, ocel 0,12 (lekce 9) |
+| parciální DR | diferenciální rovnice pro funkci více proměnných s parciálními derivacemi (lekce 9) |
+| okrajová podmínka | co se děje na krajích, např. konec drží stálou teplotu nebo je izolovaný (lekce 9) |
+| ustálený stav | řešení, které se s časem nemění; u tyče s pevnými konci přímka (lekce 9) |
+| Fourierova řada | zápis profilu jako součtu vlnek $\sin(k\pi x/L)$; každá vlnka slábne svým tempem (lekce 9) |
+| mřížka, uzel | rozdělení tyče na kousky délky $\Delta x$; teplotu počítáme jen v uzlech $x_i = i\,\Delta x$ (lekce 9) |
+| explicitní schéma | $u_i^{\text{nový}} = u_i + r\,(u_{i+1} - 2u_i + u_{i-1})$, $r = D\,\Delta t/(\Delta x)^2$; stabilní pro $r \le 1/2$ (lekce 9) |

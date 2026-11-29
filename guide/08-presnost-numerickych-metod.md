@@ -424,4 +424,4 @@ jen asi $1{,}0008$-krát, proti $1{,}368$-krát u Eulera.
 ---
 
 Předchozí lekce: [7. Rovnice 2. řádu: kmitání](07-kmitani.md) ·
-Další lekce: **9. Parciální derivace a rovnice vedení tepla** *(připravuje se)*
+Další lekce: [9. Parciální derivace a rovnice vedení tepla](09-vedeni-tepla.md)
