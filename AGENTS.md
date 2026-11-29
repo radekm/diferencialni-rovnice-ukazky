@@ -101,6 +101,8 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 
 - Markdown pro GitHub. Vzorce v textu `$...$`, samostatné vzorce v bloku ` ```math `
   (spolehlivější než `$$` na GitHubu).
+- GitHub nepovoluje makro `\operatorname`. Názvy funkcí a operátorů se píšou přes `\mathrm`
+  (`\mathrm{Var}[X]`, `\mathrm{arctg}`).
 - Jeden soubor na lekci: `guide/NN-nazev-bez-diakritiky.md`. Obsah je v `guide/README.md`.
 - Řešení kontrolních otázek a cvičení jsou schovaná v `<details><summary>Řešení</summary> … </details>`,
   aby se čtenář mohl nejdřív otestovat sám. Uvnitř `<details>` musí být kolem markdownu

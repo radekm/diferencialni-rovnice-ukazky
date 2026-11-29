@@ -152,7 +152,7 @@ se stejně velkými výkyvy. Kde je hladká funkce pod mikroskopem nudná přím
 v každém měřítku stejně mnoho detailů. Takovým útvarům se říká **fraktály**.
 
 A ještě jedna věc, která bude za chvíli hlavní. Čtverec přírůstku $(dW)^2$ má střední hodnotu
-$\operatorname{Var}[dW] = dt$. Je tedy **prvního řádu**, stejně velký jako $dt$! V lekci 0 jsme
+$\mathrm{Var}[dW] = dt$. Je tedy **prvního řádu**, stejně velký jako $dt$! V lekci 0 jsme
 se naučili, že čtverec infinitezimálu (například $(dx)^2$) je druhého řádu a zahazuje se. Pro
 $dW$ to neplatí, protože $dW$ sám je řádu $\sqrt{dt}$. Navíc se náhodnost $(dW)^2$ při sčítání
 přes mnoho okamžiků vyruší: součet čtverců přírůstků Brownova pohybu přes interval délky $t$ je
@@ -377,7 +377,7 @@ $1/\sqrt{dt}$, tedy nekonečně velký. Graf se pod kalkulovým mikroskopem nena
 
 <details><summary>Řešení</summary>
 
-$E[(dW)^2] = \operatorname{Var}[dW] = dt$. Je to infinitezimál **prvního** řádu, stejného jako
+$E[(dW)^2] = \mathrm{Var}[dW] = dt$. Je to infinitezimál **prvního** řádu, stejného jako
 $dt$. Proto ho nesmíme zahodit, i když je to čtverec.
 
 </details>

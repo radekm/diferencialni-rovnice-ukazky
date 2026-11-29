@@ -448,7 +448,7 @@ se teplota v domě na kolísání $\pm 6{,}07\,^\circ\mathrm{C}$ kolem průměru
 a nejtepleji je v domě o $3{,}51$ hodiny později, kolem půl šesté večer. (Integrál, který to
 přesně spočítá, obsahuje goniometrické funkce a vynecháme ho. Pro zvídavé: při denní
 úhlové rychlosti $\omega = 2\pi/24$ je poměr kolísání $1/\sqrt{1 + (\omega/k)^2}$ a zpoždění
-$\operatorname{arctg}(\omega/k)/\omega$. Program obojí ověřuje numerickým řešením rovnice.)
+$\mathrm{arctg}(\omega/k)/\omega$. Program obojí ověřuje numerickým řešením rovnice.)
 
 ## Vyzkoušej v programu
 

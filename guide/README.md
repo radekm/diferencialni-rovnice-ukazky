@@ -152,8 +152,8 @@ Doplňuje se postupně s každou lekcí.
 | nezávislé pokusy | výsledek jednoho neovlivňuje druhý; pravděpodobnosti se násobí (lekce 10) |
 | náhodná veličina | číslo, které závisí na výsledku pokusu, např. číslo na kostce (lekce 10) |
 | střední hodnota | $E[X] = \sum x_k p_k$, dlouhodobý průměr; spravedlivá cena sázky (lekce 10) |
-| rozptyl | $\operatorname{Var}[X] = E[(X - \mu)^2]$; u nezávislých veličin se rozptyly sčítají (lekce 10) |
-| směrodatná odchylka | $\sigma = \sqrt{\operatorname{Var}[X]}$, typická velikost odchylky od střední hodnoty (lekce 10) |
+| rozptyl | $\mathrm{Var}[X] = E[(X - \mu)^2]$; u nezávislých veličin se rozptyly sčítají (lekce 10) |
+| směrodatná odchylka | $\sigma = \sqrt{\mathrm{Var}[X]}$, typická velikost odchylky od střední hodnoty (lekce 10) |
 | pravidlo odmocniny | součet $n$ nezávislých veličin kolísá o $\sigma\sqrt{n}$, jejich průměr o $\sigma/\sqrt{n}$ (lekce 10) |
 | zákon velkých čísel | průměr mnoha nezávislých opakování se blíží ke střední hodnotě (lekce 10) |
 | centrální limitní věta | součet mnoha nezávislých náhod má přibližně normální rozdělení (lekce 10) |

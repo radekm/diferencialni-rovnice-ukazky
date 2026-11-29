@@ -119,9 +119,9 @@ Kladné a záporné odchylky se vyruší. Proto odchylky umocníme na druhou, ab
 > **Definice (rozptyl a směrodatná odchylka).**
 >
 > ```math
-> \operatorname{Var}[X] = E\big[(X - \mu)^2\big],
+> \mathrm{Var}[X] = E\big[(X - \mu)^2\big],
 > \qquad
-> \sigma = \sqrt{\operatorname{Var}[X]}.
+> \sigma = \sqrt{\mathrm{Var}[X]}.
 > ```
 >
 > Rozptyl je střední hodnota čtverce odchylky. Směrodatná odchylka $\sigma$ (řecké „sigma“) je
@@ -132,7 +132,7 @@ $6{,}25;\ 2{,}25;\ 0{,}25;\ 0{,}25;\ 2{,}25;\ 6{,}25$. Součet je $17{,}5$, kaž
 $\tfrac16$:
 
 ```math
-\operatorname{Var}[X] = \frac{17{,}5}{6} = \frac{35}{12} \approx 2{,}917,
+\mathrm{Var}[X] = \frac{17{,}5}{6} = \frac{35}{12} \approx 2{,}917,
 \qquad
 \sigma \approx 1{,}708.
 ```
@@ -140,19 +140,19 @@ $\tfrac16$:
 Kostka se tedy od $3{,}5$ odchyluje typicky asi o $1{,}7$.
 
 **Zkratka.** Roznásob $(X - \mu)^2 = X^2 - 2\mu X + \mu^2$ a použij linearitu:
-$\operatorname{Var}[X] = E[X^2] - 2\mu\,E[X] + \mu^2 = E[X^2] - \mu^2$. Pro kostku je
+$\mathrm{Var}[X] = E[X^2] - 2\mu\,E[X] + \mu^2 = E[X^2] - \mu^2$. Pro kostku je
 $E[X^2] = (1 + 4 + 9 + 16 + 25 + 36)/6 = 91/6 \approx 15{,}17$ a rozptyl $91/6 - 12{,}25 = 35/12$.
 Sedí.
 
 **Mince.** Veličina $+1$ (panna) nebo $-1$ (orel), každé s pravděpodobností $\tfrac12$, má
-$\mu = 0$ a $\operatorname{Var} = \tfrac12 \cdot 1 + \tfrac12 \cdot 1 = 1$. Tuhle minci budeme
+$\mu = 0$ a $\mathrm{Var} = \tfrac12 \cdot 1 + \tfrac12 \cdot 1 = 1$. Tuhle minci budeme
 potkávat pořád.
 
 **Změna měřítka.** Vynásobíš-li veličinu číslem $a$, vynásobí se odchylky $a$ a jejich čtverce
 $a^2$. Přičtení konstanty kolísání nezmění:
 
 ```math
-\operatorname{Var}[a\,X + b] = a^2\,\operatorname{Var}[X],
+\mathrm{Var}[a\,X + b] = a^2\,\mathrm{Var}[X],
 \qquad
 \sigma_{aX + b} = |a|\,\sigma_X.
 ```
@@ -162,7 +162,7 @@ Teď to nejdůležitější. Hoď dvěma nezávislými kostkami. Jak kolísá so
 > **Věta (rozptyl součtu).** Pro **nezávislé** náhodné veličiny $X$ a $Y$ je
 >
 > ```math
-> \operatorname{Var}[X + Y] = \operatorname{Var}[X] + \operatorname{Var}[Y].
+> \mathrm{Var}[X + Y] = \mathrm{Var}[X] + \mathrm{Var}[Y].
 > ```
 
 **Proč.** Označ odchylky $A = X - \mu_X$ a $B = Y - \mu_Y$. Odchylka součtu je $A + B$ a
@@ -171,7 +171,7 @@ Teď to nejdůležitější. Hoď dvěma nezávislými kostkami. Jak kolísá so
 (A + B)^2 = A^2 + B^2 + 2AB.
 ```
 
-Střední hodnota $A^2$ je $\operatorname{Var}[X]$, střední hodnota $B^2$ je $\operatorname{Var}[Y]$.
+Střední hodnota $A^2$ je $\mathrm{Var}[X]$, střední hodnota $B^2$ je $\mathrm{Var}[Y]$.
 Zbývá $E[AB]$. U nezávislých veličin platí $E[AB] = E[A]\,E[B]$: pravděpodobnost každé dvojice
 hodnot je podle pravidla násobení součin, a součet součinů se rozloží na součin součtů (ověř si
 to na dvou mincích). A protože $E[A] = E[B] = 0$, smíšený člen zmizí.
@@ -281,7 +281,7 @@ Hodnota $x$ s „pravděpodobností“ $f(x)\,dx$:
 ```math
 E[X] = \int x\,f(x)\,dx,
 \qquad
-\operatorname{Var}[X] = \int (x - \mu)^2\,f(x)\,dx.
+\mathrm{Var}[X] = \int (x - \mu)^2\,f(x)\,dx.
 ```
 
 **Rovnoměrné rozdělení.** Náhodné číslo z intervalu $[0, 1]$ má hustotu $f(x) = 1$ na $[0, 1]$
@@ -292,7 +292,7 @@ E[X] = \int_0^1 x\,dx = \Big[\tfrac12 x^2\Big]_0^1 = \frac12,
 ```
 
 ```math
-\operatorname{Var}[X] = \int_0^1 \left(x - \tfrac12\right)^2 dx
+\mathrm{Var}[X] = \int_0^1 \left(x - \tfrac12\right)^2 dx
 = \left[\tfrac13\left(x - \tfrac12\right)^3\right]_0^1
 = \frac{1}{24} + \frac{1}{24} = \frac{1}{12} \approx 0{,}0833.
 ```
@@ -611,12 +611,12 @@ E[X] = \int_0^2 x \cdot \tfrac12\,dx = \Big[\tfrac14 x^2\Big]_0^2 = 1,
 ```
 
 ```math
-\operatorname{Var}[X] = \int_0^2 (x - 1)^2 \cdot \tfrac12\,dx
+\mathrm{Var}[X] = \int_0^2 (x - 1)^2 \cdot \tfrac12\,dx
 = \Big[\tfrac16 (x - 1)^3\Big]_0^2 = \frac16 + \frac16 = \frac13.
 ```
 
 Jinak: $X = 2U$, kde $U$ je rovnoměrné na $[0, 1]$, takže $E[X] = 2 \cdot \tfrac12 = 1$
-a $\operatorname{Var}[X] = 4 \cdot \tfrac{1}{12} = \tfrac13$. Sedí.
+a $\mathrm{Var}[X] = 4 \cdot \tfrac{1}{12} = \tfrac13$. Sedí.
 
 </details>
 
@@ -665,8 +665,8 @@ výjimka.
   sčítání. Nezávislé pokusy: násobení.
 - **Střední hodnota** $E[X] = \sum x_k p_k$ (spojitě $\int x f(x)\,dx$) je dlouhodobý průměr
   a spravedlivá cena sázky. Je **lineární**: $E[X + Y] = E[X] + E[Y]$.
-- **Rozptyl** $\operatorname{Var}[X] = E[(X - \mu)^2] = E[X^2] - \mu^2$, **směrodatná odchylka**
-  $\sigma = \sqrt{\operatorname{Var}}$. Platí $\operatorname{Var}[aX + b] = a^2 \operatorname{Var}[X]$.
+- **Rozptyl** $\mathrm{Var}[X] = E[(X - \mu)^2] = E[X^2] - \mu^2$, **směrodatná odchylka**
+  $\sigma = \sqrt{\mathrm{Var}}$. Platí $\mathrm{Var}[aX + b] = a^2 \mathrm{Var}[X]$.
 - U **nezávislých** veličin se **rozptyly sčítají**. Součet $n$ veličin kolísá o $\sigma\sqrt{n}$,
   jejich průměr o $\sigma/\sqrt{n}$ (**zákon velkých čísel**).
 - **Centrální limitní věta:** součet mnoha nezávislých náhod má přibližně **normální rozdělení**.
