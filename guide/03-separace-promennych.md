@@ -110,8 +110,8 @@ y = \frac{1}{1 - t}.
 V čase $`t = 0\text{,}5`$ je $`y = 2`$, v čase $`0\text{,}9`$ je $`y = 10`$, v čase $`0\text{,}99`$ je $`y = 100`$, a v čase
 $`t = 1`$ řešení **uteče do nekonečna**. Čím víc $`y`$, tím rychleji roste ($`y^2`$ roste rychleji než
 $`y`$), a to tak prudce, že nekonečna dosáhne za konečný čas. U $`dy/dt = k\,y`$ se to stát nemůže:
-exponenciála roste rychle, ale konečná je v každém čase. Diferenciální rovnice umí překvapit
-a dobrá metoda se vyplatí, i když se nám nic takového nestane.
+exponenciála roste rychle, ale konečná je v každém čase. Diferenciální rovnice umí překvapit,
+a proto se vyplatí řešení opravdu spočítat, ne ho jen odhadnout od oka.
 
 ## 3.3 Doba zdvojení a poločas
 
@@ -131,7 +131,10 @@ dlouho. To je podpis exponenciálního růstu. Pro rozpad ($`k < 0`$) vyjde stej
 za kterou klesne hodnota na polovinu: $`T = \ln 2 / |k|`$.
 
 Protože $`\ln 2 \approx 0\text{,}693`$, používá se v praxi **pravidlo 70**: když něco roste o $`p`$
-procent za rok, zdvojí se zhruba za $`70/p`$ let. Při 5 % je to asi 14 let (přesně $`13\text{,}86`$).
+procent za rok, zdvojí se zhruba za $`70/p`$ let. Při spojitém růstu 5 % ročně ($`k = 0\text{,}05`$)
+je to přesně $`\ln 2 / 0\text{,}05 \approx 13\text{,}86`$ roku, pravidlo dává 14. (Když se 5 % připisuje
+jednou ročně, jako v oddílu 3.4, trvá zdvojení o něco déle, $`\ln 2 / \ln 1\text{,}05 \approx 14\text{,}21`$
+roku.)
 
 ### Radioaktivní rozpad
 
@@ -210,8 +213,10 @@ Za jeden rok přinese spojité úročení s $`r = 5\,\%`$ přírůstek $`e^{0\te
 
 **Historická poznámka.** Přesně touhle otázkou se v roce 1683 zabýval Jacob Bernoulli: kolik
 získám za rok z jedné koruny (tehdy samozřejmě ne koruny) při úroku 100 %, když budu úrok
-připisovat čím dál častěji? Ročně dostane 2, měsíčně $`2\text{,}61`$, denně $`2\text{,}71`$… a spojitě
-$`e \approx 2\text{,}718`$. Tak bylo číslo $`e`$ objeveno.
+připisovat čím dál častěji? Ročně dostane 2, měsíčně $`2\text{,}61`$, denně $`2\text{,}71`$…
+Bernoulli ukázal, že výsledek s častějším připisováním roste, ale nikdy nepřekročí 3. Dnes víme,
+že se blíží k $`e \approx 2\text{,}718`$. Bývá to považováno za první objevení čísla $`e`$. Přesnou
+hodnotu a písmeno $`e`$ mu ale dal až Leonhard Euler o několik desetiletí později.
 
 **Pohled dozadu: diskontování.** Kolik musím uložit dnes, abych měl za $`t`$ let částku $`K`$? Při
 spojitém úročení $`P\,e^{rt} = K`$, takže $`P = K\,e^{-rt}`$. Tomu se říká **současná hodnota**

@@ -278,10 +278,13 @@ impl GrowthLesson {
             ui.add_space(12.0);
             ui.vertical(|ui| {
                 ui.set_width(SIDE_WIDTH);
-                ui.label(
-                    RichText::new(format!("Zůstatek po {} letech", format_number(years, 0)))
-                        .strong(),
-                );
+                // „po 1 roce“, ale „po 2 letech“, „po 10 letech“
+                let period = if years == 1.0 {
+                    "po 1 roce".to_owned()
+                } else {
+                    format!("po {} letech", format_number(years, 0))
+                };
+                ui.label(RichText::new(format!("Zůstatek {period}")).strong());
                 ui.add_space(4.0);
                 egui::Grid::new("l03_interest_table")
                     .num_columns(2)

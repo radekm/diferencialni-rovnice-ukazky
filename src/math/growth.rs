@@ -92,6 +92,8 @@ mod tests {
         // Doba zdvojení pro k = 0,1 a 7 %.
         assert!(close(doubling_time(0.1), 6.931, 1e-3));
         assert!(close(doubling_time(0.07), 9.902, 1e-3));
+        // Pravidlo 70: 5 % s ročním připisováním zdvojí vklad za ln 2 / ln 1,05 let.
+        assert!(close(2f64.ln() / 1.05f64.ln(), 14.21, 0.005));
         // Spojitě 4,9 % dá za rok víc než 5 % ročně.
         assert!(close(continuous(1.0, 0.049, 1.0) - 1.0, 0.050_22, 1e-5));
         // Dnešní hodnota 1000 Kč za 10 let při 5 % spojitě.
