@@ -65,21 +65,21 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 | # | Lekce | Hlavní obsah | Vizualizace v programu |
 |---|-------|--------------|------------------------|
-| 0 | Kalkulový mikroskop (opakování infinitezimálů) | $dx$, diferenciál, derivace jako $dy/dx$, zanedbávání vyšších řádů, číslo $e$, značení | „Mikroskop“: zoom na bod grafu, křivka se mění v přímku; $dx$, $dy$, tečna |
+| 0 | Kalkulový mikroskop (opakování infinitezimálů) | $`dx`$, diferenciál, derivace jako $`dy/dx`$, zanedbávání vyšších řádů, číslo $`e`$, značení | „Mikroskop“: zoom na bod grafu, křivka se mění v přímku; $`dx`$, $`dy`$, tečna |
 | 1 | Co je diferenciální rovnice | rovnice pro neznámou funkci, řešení, počáteční podmínka, směrové pole | Směrové pole několika rovnic, kliknutím se zadá počáteční bod a nakreslí řešení |
-| 2 | Eulerova metoda a integrál | skládání malých kroků; integrál od základu jako součet $`f(x)\,dx`$; hlavní věta; DR $dy/dt = f(t)$ jako integrál | Eulerovy kroky s volitelnou délkou vs. přesné řešení; obdélníčky pod křivkou a jejich součet |
-| 3 | Separace proměnných, exponenciála, logaritmus | $dy/dt = ky$, $\ln$ jako integrál $1/y$; růst, rozpad, poločas; úročení n-krát ročně vs. spojitě | Růst/rozpad s posuvníkem $k$; srovnání složeného a spojitého úročení |
-| 4 | Lineární rovnice 1. řádu a rovnováha | $dy/dt = a y + b$, Newtonovo ochlazování (teplota vysvětlena od nuly), rovnováha, stabilita, logistický růst, fázová přímka | Ochlazování hrnku; fázová přímka $dy/dt = f(y)$ s šipkami a rovnováhami; logistická křivka |
+| 2 | Eulerova metoda a integrál | skládání malých kroků; integrál od základu jako součet $`f(x)\,dx`$; hlavní věta; DR $`dy/dt = f(t)`$ jako integrál | Eulerovy kroky s volitelnou délkou vs. přesné řešení; obdélníčky pod křivkou a jejich součet |
+| 3 | Separace proměnných, exponenciála, logaritmus | $`dy/dt = ky`$, $`\ln`$ jako integrál $`1/y`$; růst, rozpad, poločas; úročení n-krát ročně vs. spojitě | Růst/rozpad s posuvníkem $`k`$; srovnání složeného a spojitého úročení |
+| 4 | Lineární rovnice 1. řádu a rovnováha | $`dy/dt = a y + b`$, Newtonovo ochlazování (teplota vysvětlena od nuly), rovnováha, stabilita, logistický růst, fázová přímka | Ochlazování hrnku; fázová přímka $`dy/dt = f(y)`$ s šipkami a rovnováhami; logistická křivka |
 | 5 | Soustavy rovnic | dvě provázané veličiny, dravec–kořist (Lotka–Volterra), fázová rovina, trajektorie | Časový průběh + fázový portrét, kliknutím počáteční stav |
-| 6 | Šíření nemoci (model SIR) | S, I, R; rychlost nakažení $\beta$ a uzdravení $\gamma$; reprodukční číslo $R_0$; práh epidemie; očkování | Křivky S/I/R s posuvníky $\beta$, $\gamma$, podíl očkovaných; zobrazení $R_0$ a vrcholu epidemie |
-| 7 | Rovnice 2. řádu: kmitání | fyzika od nuly (poloha, rychlost, zrychlení, síla, hmotnost, Newtonův zákon), pružina, harmonický oscilátor, tlumení, převod na soustavu 1. řádu | Animace závaží na pružině + graf polohy; posuvníky $m$, $k$, tlumení |
+| 6 | Šíření nemoci (model SIR) | S, I, R; rychlost nakažení $`\beta`$ a uzdravení $`\gamma`$; reprodukční číslo $`R_0`$; práh epidemie; očkování | Křivky S/I/R s posuvníky $`\beta`$, $`\gamma`$, podíl očkovaných; zobrazení $`R_0`$ a vrcholu epidemie |
+| 7 | Rovnice 2. řádu: kmitání | fyzika od nuly (poloha, rychlost, zrychlení, síla, hmotnost, Newtonův zákon), pružina, harmonický oscilátor, tlumení, převod na soustavu 1. řádu | Animace závaží na pružině + graf polohy; posuvníky $`m`$, $`k`$, tlumení |
 | 8 | Jak přesné jsou numerické metody | chyba Eulerovy metody, řád metody, Heunova metoda, Runge–Kutta 4 | Porovnání metod na stejné rovnici; graf chyby vs. délky kroku (log–log) |
-| 9 | Parciální derivace a rovnice vedení tepla | funkce dvou proměnných, $\partial u/\partial t$, $\partial^2 u/\partial x^2$; teplo a jeho tok od nuly; odvození rovnice vedení tepla; numerické řešení na mřížce a jeho stabilita | Animace teploty v tyči z volitelného počátečního profilu; ukázka „vybuchnutí“ při příliš dlouhém kroku |
-| 10 | Náhoda | pravděpodobnost, náhodná veličina, střední hodnota, rozptyl, směrodatná odchylka; součet nezávislých náhod (rozptyly se sčítají, odchylka roste jako $\sqrt{n}$); zákon velkých čísel; centrální limitní věta; spojité veličiny a hustota (pravděpodobnost jako plocha pod křivkou); normální rozdělení; pseudonáhodná čísla | Histogram součtu kostek/mincí/rovnoměrných čísel vs. hustota normálního rozdělení; běžící průměr hodů; plocha pod normální křivkou |
-| 11 | Náhodná procházka a Brownův pohyb | náhodná procházka; zjemňování kroku → Brownův pohyb; proč $dW \sim \sqrt{dt}$; rozptyl roste s $t$; souvislost s rovnicí vedení tepla (Einstein) | Mnoho náhodných procházek; zjemňování kroku → Brownův pohyb; histogram polohy vs. hustota; rozptyl roste s $t$ |
-| 12 | Stochastické DR a Itôovo lemma | $`dS = \mu S\,dt + \sigma S\,dW`$; Taylorův rozvoj do 2. řádu; $(dW)^2 = dt$ („porušení“ pravidla o zanedbávání); geometrický Brownův pohyb a jeho řešení | Simulace cest akcie; histogram $S_T$; experiment „součet $(\Delta W)^2$ → $t$“ |
+| 9 | Parciální derivace a rovnice vedení tepla | funkce dvou proměnných, $`\partial u/\partial t`$, $`\partial^2 u/\partial x^2`$; teplo a jeho tok od nuly; odvození rovnice vedení tepla; numerické řešení na mřížce a jeho stabilita | Animace teploty v tyči z volitelného počátečního profilu; ukázka „vybuchnutí“ při příliš dlouhém kroku |
+| 10 | Náhoda | pravděpodobnost, náhodná veličina, střední hodnota, rozptyl, směrodatná odchylka; součet nezávislých náhod (rozptyly se sčítají, odchylka roste jako $`\sqrt{n}`$); zákon velkých čísel; centrální limitní věta; spojité veličiny a hustota (pravděpodobnost jako plocha pod křivkou); normální rozdělení; pseudonáhodná čísla | Histogram součtu kostek/mincí/rovnoměrných čísel vs. hustota normálního rozdělení; běžící průměr hodů; plocha pod normální křivkou |
+| 11 | Náhodná procházka a Brownův pohyb | náhodná procházka; zjemňování kroku → Brownův pohyb; proč $`dW \sim \sqrt{dt}`$; rozptyl roste s $`t`$; souvislost s rovnicí vedení tepla (Einstein) | Mnoho náhodných procházek; zjemňování kroku → Brownův pohyb; histogram polohy vs. hustota; rozptyl roste s $`t`$ |
+| 12 | Stochastické DR a Itôovo lemma | $`dS = \mu S\,dt + \sigma S\,dW`$; Taylorův rozvoj do 2. řádu; $`(dW)^2 = dt`$ („porušení“ pravidla o zanedbávání); geometrický Brownův pohyb a jeho řešení | Simulace cest akcie; histogram $`S_T`$; experiment „součet $`(\Delta W)^2`$ → $`t`$“ |
 | 13 | Opce | co je akcie, úrok, bezriziková sazba; kupní/prodejní opce, výplata; arbitráž; replikace a zajištění (delta hedging) | Grafy výplat; simulace zajištění: chyba zajištění vs. četnost přenastavení |
-| 14 | Black–Scholes | odvození PDE (Itô + zajištění + žádná arbitráž); převod na rovnici vedení tepla; vzorec; delta; srovnání s Monte Carlo | Cena opce v závislosti na $S$ a čase; Monte Carlo vs. vzorec; numerické řešení PDE vs. vzorec |
+| 14 | Black–Scholes | odvození PDE (Itô + zajištění + žádná arbitráž); převod na rovnici vedení tepla; vzorec; delta; srovnání s Monte Carlo | Cena opce v závislosti na $`S`$ a čase; Monte Carlo vs. vzorec; numerické řešení PDE vs. vzorec |
 
 ## Fáze a úkoly
 
@@ -173,8 +173,8 @@ Praktické zkušenosti z lekcí 0–11, aby je další práce nemusela objevovat
   kružnice elipsy (viz šířka grafu v `l05_systems.rs`).
 - **Screenshoty starších lekcí se mění** s každou novou lekcí, protože postranní panel ukazuje
   seznam lekcí. Je to v pořádku, přegenerované obrázky se commitují s novou lekcí.
-- **Rovnice vedení tepla** (lekce 9, `math::pde`): tyč 10 cm, $D = 1$ cm²/s, 20 kousků
-  ($\Delta x = 0\text{,}5$), krok 0,1 s ($r = 0\text{,}4$), hranice stability 0,125 s. `Simulation`
+- **Rovnice vedení tepla** (lekce 9, `math::pde`): tyč 10 cm, $`D = 1`$ cm²/s, 20 kousků
+  ($`\Delta x = 0\text{,}5`$), krok 0,1 s ($`r = 0\text{,}4`$), hranice stability 0,125 s. `Simulation`
   ukládá všechny stavy, `mode_factor` a `mode_decay_rate` dávají zesílení vlnky za krok
   numericky a přesně, `exact_sine_series` přesné řešení pro součet sinů. Lekce 14 může
   explicitní schéma znovu použít pro Black–Scholes (po převodu na rovnici vedení tepla).
@@ -200,7 +200,7 @@ Praktické zkušenosti z lekcí 0–11, aby je další práce nemusela objevovat
 - **Brownův pohyb** (lekce 11, `math::brownian`): `random_walks` (mince ±1), `Scaling`
   a `scaled_walks` (stejné hody mincí, jen jiná délka kroku), `brownian_path` (přírůstky
   √Δt·Z), `drift_paths` (μt + σW), `heat_kernel`, `quadratic_variation`. Pro lekci 12 jsou
-  připravené: Itôovo lemma má stavět na tom, že $(dW)^2 = dt$ a součet $(\Delta W)^2 \to t$
+  připravené: Itôovo lemma má stavět na tom, že $`(dW)^2 = dt`$ a součet $`(\Delta W)^2 \to t`$
   (v lekci 11 je to jen naznačené v oddílu 11.4 a v režimu *Mikroskop*). Model akcie v lekci 11
   je zjednodušený aritmetický (změna v procentech μt + σW); text slibuje přesnější model
   v lekci 12. Rozdělení procházky se vyvíjí přesně jako explicitní schéma s r = 1/2 (test).

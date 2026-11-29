@@ -99,14 +99,13 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 
 ### Formát
 
-- Markdown pro GitHub. Vzorce v textu `$...$`, samostatné vzorce v bloku ` ```math `
-  (spolehlivější než `$$` na GitHubu).
-- Inline vzorec, který obsahuje backslash a za ním interpunkci (`\,`, `\;`, `\!`, `\{`, …),
-  se píše jako `` $`...`$ ``, celý na jednom řádku. Jinak GitHub tuto dvojici zpracuje jako
-  markdownovou escape sekvenci a místo úzké mezery `\,` zobrazí čárku. V blocích ` ```math `
-  se nic měnit nemusí. Hlídá to test `guide_check`.
+- Markdown pro GitHub. Vzorce v textu se píšou **vždy** jako `` $`...`$ ``, celé na jednom
+  řádku. Samostatné vzorce jsou v bloku ` ```math ` (spolehlivější než `$$` na GitHubu).
+  Obyčejný zápis `$...$` GitHub napřed zpracuje jako markdown: z `\,` udělá čárku, hvězdička
+  v `y^*` může zapnout kurzívu a vzorec uvnitř kurzívy se vůbec nevykreslí. Hlídá to test
+  `guide_check`.
 - Násobení se v učebnici zapisuje tak, že činitelé stojí vedle sebe, oddělení úzkou mezerou `\,`
-  ($`k\,y`$, $`f(x)\,dx`$). Středová tečka `\cdot` se dává mezi čísla ($2 \cdot 3\text{,}5$) a tam,
+  ($`k\,y`$, $`f(x)\,dx`$). Středová tečka `\cdot` se dává mezi čísla ($`2 \cdot 3\text{,}5`$) a tam,
   kde by bez ní zápis nebyl jasný.
 - Desetinná čárka ve vzorcích se píše `\text{,}` (`0\text{,}05`). Obvyklý trik `{,}` na GitHubu
   nefunguje: MathJax 3 za čárku i tak přidá mezeru a vypadá to jako „0, 05“. Hlídá to test
@@ -138,32 +137,32 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 Učebnice přebírá **přístup a značení** knihy Full Frontal Calculus, **ne její text**. Z knihy se
 nic necituje ani nepřekládá. Všechny výklady, příklady a cvičení jsou vlastní.
 
-- **Infinitezimály otevřeně.** $dx$ je nekonečně malé číslo: menší než jakékoli kladné reálné
+- **Infinitezimály otevřeně.** $`dx`$ je nekonečně malé číslo: menší než jakékoli kladné reálné
   číslo, ale větší než nula. Nepoužíváme limity jako hlavní nástroj. Když se hodí, zmíníme
   je jen jako „formální ekvivalent“.
 - **„Kalkulový mikroskop“.** Pracujeme s představou mikroskopu, který zvětší infinitezimály
   prvního řádu tak, že jsou vidět, ale infinitezimály vyšších řádů jsou pro něj neviditelné.
   Pod mikroskopem je hladká křivka rovná čára.
-- **Diferenciál jako rozdíl.** $d(f(x)) = f(x + dx) - f(x)$. Derivaci počítáme jako podíl
-  dvou infinitezimálních změn $dy/dx$.
-- **Zanedbávání vyšších řádů.** Infinitezimály druhého a vyššího řádu ($(dx)^2$, $`du\,dv`$) vedle
+- **Diferenciál jako rozdíl.** $`d(f(x)) = f(x + dx) - f(x)`$. Derivaci počítáme jako podíl
+  dvou infinitezimálních změn $`dy/dx`$.
+- **Zanedbávání vyšších řádů.** Infinitezimály druhého a vyššího řádu ($`(dx)^2`$, $`du\,dv`$) vedle
   infinitezimálů prvního řádu zahazujeme, jako by to byly nuly. Například
   $`(x+dx)^2 = x^2 + 2x\,dx`$. (Tohle pravidlo se v lekci o Itôově lemmatu záměrně a dramaticky
-  „poruší“: $dW$ je řádu $\sqrt{dt}$, takže $(dW)^2 = dt$ je prvního řádu a zahodit se nesmí.
+  „poruší“: $`dW`$ je řádu $`\sqrt{dt}`$, takže $`(dW)^2 = dt`$ je prvního řádu a zahodit se nesmí.
   Na tento rozdíl je třeba výslovně upozornit a dobře ho vysvětlit.)
-- **Leibnizova notace** ($dy/dx$, $dy/dt$) má přednost. Čárková notace ($y'$) se používá jako
-  zkratka. U druhé derivace upozornit, že $d^2y/dx^2$ není skutečný podíl.
+- **Leibnizova notace** ($`dy/dx`$, $`dy/dt`$) má přednost. Čárková notace ($`y'`$) se používá jako
+  zkratka. U druhé derivace upozornit, že $`d^2y/dx^2`$ není skutečný podíl.
 - **Integrál jako nekonečný součet.** $`\int_a^b f(x)\,dx`$ je součet nekonečně mnoha
-  nekonečně tenkých obdélníčků $`f(x)\,dx`$; znak $\int$ je protažené S („součet“). Myšlenka:
+  nekonečně tenkých obdélníčků $`f(x)\,dx`$; znak $`\int`$ je protažené S („součet“). Myšlenka:
   rozbít celek na infinitezimální kousky, na nich je všechno *lokálně konstantní*, a pak je
   zase sečíst (rozložit a znovu složit). Integrál neslouží jen k výpočtu plochy (dráha z rychlosti,
   celkový přírůstek z rychlosti růstu…).
-- **Hlavní věta** v podobě „změna akumulační funkce za okamžik $dx$ je obdélníček $`f(x)\,dx`$“,
-  tedy derivace akumulace je původní funkce, a odtud $\int_a^b dF = F(b) - F(a)$.
-- **Číslo $e$** je základ té exponenciály, jejíž sklon v nule je 1; odtud $e = (1 + dx)^{1/dx}$
-  a $(1 + x/r)^r \approx e^x$ pro velké $r$ (most ke spojitému úročení).
+- **Hlavní věta** v podobě „změna akumulační funkce za okamžik $`dx`$ je obdélníček $`f(x)\,dx`$“,
+  tedy derivace akumulace je původní funkce, a odtud $`\int_a^b dF = F(b) - F(a)`$.
+- **Číslo $`e`$** je základ té exponenciály, jejíž sklon v nule je 1; odtud $`e = (1 + dx)^{1/dx}`$
+  a $`(1 + x/r)^r \approx e^x`$ pro velké $`r`$ (most ke spojitému úročení).
 - **Dva pohledy:** „pouhým okem“ (reálná čísla, výsledky) a „pod mikroskopem“ (infinitezimály,
-  důvody). Rozlišujeme $=$ a $\approx$ (liší se o infinitezimál nebo jen přibližně v reálném světě).
+  důvody). Rozlišujeme $`=`$ a $`\approx`$ (liší se o infinitezimál nebo jen přibližně v reálném světě).
 - **Tón:** živý, osobní, s nadhledem a občasným humorem nebo historickou poznámkou. Text oslovuje
   čtenáře přímo („všimni si“, „ověř si sám“, tykání). „Ověř si“ není řečnický obrat: čtenář má
   vynechané algebraické kroky opravdu dopočítat.

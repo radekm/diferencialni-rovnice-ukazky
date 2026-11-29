@@ -1,8 +1,8 @@
 //! Kontrola zápisu vzorců v učebnici (`guide/*.md`), aby se na GitHubu zobrazovaly správně.
 //!
-//! GitHub u inline vzorců `$...$` napřed zpracuje markdown, takže z `\,` (a dalších sekvencí
-//! backslash + interpunkce, např. `\;`, `\!`, `\{`) udělá obyčejnou čárku. Takové vzorce se
-//! musí psát jako $`...`$. Bloky ```math se nezpracovávají, tam je všechno v pořádku.
+//! GitHub u inline vzorců `$...$` napřed zpracuje markdown: z `\,` udělá čárku, hvězdička může
+//! zapnout kurzívu a vzorec uvnitř kurzívy se nevykreslí. Inline vzorce se proto píšou vždy
+//! jako $`...`$. Bloky ```math se nezpracovávají, tam je všechno v pořádku.
 //! GitHub také nepovoluje makro `\operatorname`; používá se `\mathrm`. Desetinná čárka se píše
 //! `\text{,}`, protože u `{,}` přidá MathJax 3 na GitHubu za čárku mezeru.
 
@@ -26,14 +26,6 @@ mod tests {
             })
             .collect::<Vec<_>>()
             .join("\n")
-    }
-
-    /// Je to backslash následovaný ASCII interpunkcí (markdownová escape sekvence)?
-    fn has_markdown_escape(formula: &str) -> bool {
-        let bytes = formula.as_bytes();
-        bytes
-            .windows(2)
-            .any(|w| w[0] == b'\\' && w[1].is_ascii_punctuation())
     }
 
     /// Najde problémy v jednom souboru.
@@ -65,18 +57,12 @@ mod tests {
                 }
                 continue;
             }
+            // Obyčejný inline vzorec $...$: GitHub ho napřed zpracuje jako markdown.
+            let preview: String = after.chars().take(40).collect();
+            found.push(format!("${preview}… (piš vzorce jako $`...`$)"));
             match after.find('$') {
-                Some(end) => {
-                    let formula = &after[..end];
-                    if has_markdown_escape(formula) {
-                        found.push(format!("${formula}$ (použij $`...`$)"));
-                    }
-                    rest = &after[end + 1..];
-                }
-                None => {
-                    found.push("lichý počet znaků $".to_owned());
-                    break;
-                }
+                Some(end) => rest = &after[end + 1..],
+                None => break,
             }
         }
         found
@@ -85,11 +71,12 @@ mod tests {
     #[test]
     fn detects_problems() {
         assert_eq!(problems("a $k\\,y$ b").len(), 1);
-        assert!(problems("a $`k\\,y`$ b $x^2$").is_empty());
+        assert_eq!(problems("a $x^2$ b").len(), 1);
+        assert!(problems("a $`k\\,y`$ b $`x^2`$").is_empty());
         assert!(problems("> ```math\n> k\\,y\n> ```\n").is_empty());
-        assert_eq!(problems("$\\operatorname{Var}$").len(), 1);
-        assert_eq!(problems("$0{,}05$").len(), 1);
-        assert!(problems("$0\\text{,}05$").is_empty());
+        assert_eq!(problems("$`\\operatorname{Var}`$").len(), 1);
+        assert_eq!(problems("$`0{,}05`$").len(), 1);
+        assert!(problems("$`0\\text{,}05`$").is_empty());
     }
 
     #[test]
