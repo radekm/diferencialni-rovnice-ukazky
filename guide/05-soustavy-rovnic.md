@@ -93,7 +93,7 @@ Fázová rovina má stejné výhody jako směrové pole:
 U kroužení je jedinou rovnováhou počátek $(0, 0)$ a trajektorie kolem něj jsou kružnice.
 Rovnováha v rovině ale může vypadat i jinak:
 
-- **Spirála** (stabilní): soustava $`dx/dt = -0{,}2\,x - y`$, $`dy/dt = x - 0{,}2\,y`$ je kroužení
+- **Spirála** (stabilní): soustava $`dx/dt = -0\text{,}2\,x - y`$, $`dy/dt = x - 0\text{,}2\,y`$ je kroužení
   s malou brzdou. Trajektorie krouží a zároveň se stahují do počátku. (Tohle uvidíme v lekci 7
   u tlumeného kmitání.)
 - **Sedlo** (nestabilní): soustava $dx/dt = x$, $dy/dt = -y$. Ve směru $y$ trajektorie
@@ -124,9 +124,9 @@ kreslí všechny trajektorie v této lekci.
 krok tedy vzdálenost od středu zvětší $\sqrt{1 + \Delta t^2}$-krát. Euler jde po tečně
 a tečna se od kružnice vždycky trochu vzdálí. Místo kružnice vyjde spirála ven.
 
-S krokem $\Delta t = 0{,}1$ potřebuje jedna otáčka ($2\pi$ času) asi $63$ kroků a vzdálenost
-od středu vzroste za ni asi $1{,}368$-krát. S krokem $0{,}01$ je to $628$ kroků a jen asi
-$1{,}032$-krát. Pod mikroskopem, s krokem $dt$, je zvětšení $1 + (dt)^2$, tedy o infinitezimál
+S krokem $\Delta t = 0\text{,}1$ potřebuje jedna otáčka ($2\pi$ času) asi $63$ kroků a vzdálenost
+od středu vzroste za ni asi $1\text{,}368$-krát. S krokem $0\text{,}01$ je to $628$ kroků a jen asi
+$1\text{,}032$-krát. Pod mikroskopem, s krokem $dt$, je zvětšení $1 + (dt)^2$, tedy o infinitezimál
 druhého řádu, a ten zanedbáváme. Proto je přesné řešení opravdu kružnice. U reálného kroku
 se ale chyby sčítají a za dlouhou dobu narostou. Jak to dělat lépe, ukáže lekce 8.
 
@@ -172,7 +172,7 @@ Model nezávisle na sobě sestavili americký chemik Alfred Lotka (1925) a itals
 Volterra (1926). Volterru k tomu přivedl jeho budoucí zeť, biolog Umberto D'Ancona, který si
 všiml záhady v rybářských statistikách z Jadranu. K ní se vrátíme v oddílu 5.6.
 
-Celou lekci budeme počítat s $a = 1$, $b = 0{,}1$, $c = 0{,}02$, $d = 0{,}5$ (čas v letech).
+Celou lekci budeme počítat s $a = 1$, $b = 0\text{,}1$, $c = 0\text{,}02$, $d = 0\text{,}5$ (čas v letech).
 
 **Rovnováhy.** Hledáme body, kde jsou obě rychlosti nulové:
 
@@ -185,9 +185,9 @@ y\,(c\,x - d) = 0.
 Buď $x = 0$ a $y = 0$ (prázdný les), nebo
 
 ```math
-x^* = \frac{d}{c} = \frac{0{,}5}{0{,}02} = 25,
+x^* = \frac{d}{c} = \frac{0\text{,}5}{0\text{,}02} = 25,
 \qquad
-y^* = \frac{a}{b} = \frac{1}{0{,}1} = 10.
+y^* = \frac{a}{b} = \frac{1}{0\text{,}1} = 10.
 ```
 
 Při $25$ tisících zajících a $10$ tisících rysech se rysi přesně uživí a zajíci přesně
@@ -240,12 +240,12 @@ s pevnou **periodou**.
 
 Pro start $(40, 10)$ program spočítá:
 
-- perioda je $9{,}03$ roku (v přírodě asi deset let, takže model není úplně mimo),
-- zajíců je mezi $14{,}3$ a $40$ tisíci, rysů mezi $6{,}81$ a $14{,}05$ tisíci,
-- rysi mají maximum asi $1{,}86$ roku po maximu zajíců. Dravci se zpožďují za kořistí,
+- perioda je $9\text{,}03$ roku (v přírodě asi deset let, takže model není úplně mimo),
+- zajíců je mezi $14\text{,}3$ a $40$ tisíci, rysů mezi $6\text{,}81$ a $14\text{,}05$ tisíci,
+- rysi mají maximum asi $1\text{,}86$ roku po maximu zajíců. Dravci se zpožďují za kořistí,
   přesně jak to ukazují kožešinové záznamy.
 
-Smyčky blízko rovnováhy jsou skoro elipsy a jejich perioda je skoro $`2\pi/\sqrt{a\,d} \approx 8{,}89`$ roku (proč, uvidíš v cvičení 4). Větší smyčky trvají o něco déle.
+Smyčky blízko rovnováhy jsou skoro elipsy a jejich perioda je skoro $`2\pi/\sqrt{a\,d} \approx 8\text{,}89`$ roku (proč, uvidíš v cvičení 4). Větší smyčky trvají o něco déle.
 
 ## 5.6 Průměry a rybolov
 
@@ -299,7 +299,7 @@ jsou tedy
 > **Volterrův princip.** Rybolov, který bere stejný podíl z dravců i z kořisti, v průměru
 > **zvýší** počet kořisti a **sníží** počet dravců. Méně rybolovu naopak pomůže dravcům.
 
-S našimi čísly a $\varepsilon = 0{,}2$ stoupne průměr kořisti z $25$ na $35$ a průměr dravců
+S našimi čísly a $\varepsilon = 0\text{,}2$ stoupne průměr kořisti z $25$ na $35$ a průměr dravců
 klesne z $10$ na $8$. To je přesně D'Anconova válečná záhada: když se přestalo rybařit,
 dravců přibylo. Stejný princip má nepříjemnou podobu u postřiků proti hmyzu: postřik, který
 hubí škůdce i jejich přirozené nepřátele, může škůdcům v průměru pomoct.
@@ -325,7 +325,7 @@ kružnice kolem zeleného rovnovážného stavu. V časovém průběhu jsou $x(t
 a sinus, posunuté o čtvrt otáčky. Když najedeš myší do roviny, pod grafem uvidíš rychlosti
 v tom bodě.
 
-**2. Euler se ztrácí.** Smaž trajektorie, přepni metodu na *Eulerova metoda* (krok $0{,}1$)
+**2. Euler se ztrácí.** Smaž trajektorie, přepni metodu na *Eulerova metoda* (krok $0\text{,}1$)
 a klikni do bodu $(1, 0)$.
 
 ![Kroužení počítané Eulerovou metodou](img/l05-krouzeni-euler.png)
@@ -359,18 +359,18 @@ V časovém průběhu poslední trajektorie vidíš ostré vrcholy zajíců a po
 vrcholy rysů.
 
 **6. Dravec a kořist podrobně.** Přepni na režim *Dravec a kořist*. Je nastaveno $a = 1$,
-$b = 0{,}1$, $c = 0{,}02$, $d = 0{,}5$ a start $(40, 10)$.
+$b = 0\text{,}1$, $c = 0\text{,}02$, $d = 0\text{,}5$ a start $(40, 10)$.
 
 ![Zajíci a rysi: časový průběh a trajektorie](img/l05-dravec-korist.png)
 
-V tabulce vpravo najdeš čísla z oddílu 5.5: perioda $9{,}03$ roku, zajíci mezi $14{,}32$
-a $40$, rysi mezi $6{,}81$ a $14{,}05$. Průměry za cyklus jsou přesně $25$ a $10$.
+V tabulce vpravo najdeš čísla z oddílu 5.5: perioda $9\text{,}03$ roku, zajíci mezi $14\text{,}32$
+a $40$, rysi mezi $6\text{,}81$ a $14\text{,}05$. Průměry za cyklus jsou přesně $25$ a $10$.
 Čárkované čáry v časovém průběhu jsou rovnovážné hodnoty: křivky se kolem nich vlní. Zkus měnit
 počáteční stav: smyčka se zvětší nebo zmenší, ale průměry zůstanou. Hodnota neměnné veličiny
 $V$ dole je spočítaná z počátečního stavu; podle oddílu 5.5 má stejnou hodnotu v každém bodě
 smyčky.
 
-**7. Rybolov.** Posuň *lov ε* na $0{,}2$.
+**7. Rybolov.** Posuň *lov ε* na $0\text{,}2$.
 
 ![Dravec a kořist s rybolovem ε = 0,2](img/l05-rybolov.png)
 
@@ -409,12 +409,12 @@ znamenal, že zajíci mizí i v lese bez rysů ($y = 0$), což nedává smysl.
 
 </details>
 
-**4.** V modelu s $a = 1$, $b = 0{,}1$, $c = 0{,}02$, $d = 0{,}5$ je stav $(25, 5)$. Kterým
+**4.** V modelu s $a = 1$, $b = 0\text{,}1$, $c = 0\text{,}02$, $d = 0\text{,}5$ je stav $(25, 5)$. Kterým
 směrem se pohne?
 
 <details><summary>Řešení</summary>
 
-$dx/dt = 25 \cdot (1 - 0{,}1 \cdot 5) = 12{,}5$, $dy/dt = 5 \cdot (0{,}02 \cdot 25 - 0{,}5) = 0$.
+$dx/dt = 25 \cdot (1 - 0\text{,}1 \cdot 5) = 12\text{,}5$, $dy/dt = 5 \cdot (0\text{,}02 \cdot 25 - 0\text{,}5) = 0$.
 Pohne se vodorovně doprava: zajíců přibývá (rysů je málo), počet rysů se právě v tuhle chvíli
 nemění (zajíců je přesně tolik, kolik rysi potřebují).
 
@@ -459,8 +459,8 @@ $(d + \varepsilon)/c$.
 
 ## Cvičení
 
-**1.** Ověř, že $x = e^{-0{,}2t}\cos t$, $y = e^{-0{,}2t}\sin t$ je řešením spirály
-$`dx/dt = -0{,}2\,x - y`$, $`dy/dt = x - 0{,}2\,y`$ s počátečním stavem $(1, 0)$. Kolik zbude
+**1.** Ověř, že $x = e^{-0\text{,}2t}\cos t$, $y = e^{-0\text{,}2t}\sin t$ je řešením spirály
+$`dx/dt = -0\text{,}2\,x - y`$, $`dy/dt = x - 0\text{,}2\,y`$ s počátečním stavem $(1, 0)$. Kolik zbude
 ze vzdálenosti od středu po dvou otáčkách ($t = 4\pi$)?
 
 <details><summary>Řešení</summary>
@@ -468,16 +468,16 @@ ze vzdálenosti od středu po dvou otáčkách ($t = 4\pi$)?
 Podle pravidla pro součin:
 
 ```math
-\frac{dx}{dt} = -0{,}2\,e^{-0{,}2t}\cos t - e^{-0{,}2t}\sin t = -0{,}2\,x - y,
+\frac{dx}{dt} = -0\text{,}2\,e^{-0\text{,}2t}\cos t - e^{-0\text{,}2t}\sin t = -0\text{,}2\,x - y,
 ```
 
 ```math
-\frac{dy}{dt} = -0{,}2\,e^{-0{,}2t}\sin t + e^{-0{,}2t}\cos t = -0{,}2\,y + x.
+\frac{dy}{dt} = -0\text{,}2\,e^{-0\text{,}2t}\sin t + e^{-0\text{,}2t}\cos t = -0\text{,}2\,y + x.
 ```
 
 V čase $0$ je $x = 1$, $y = 0$. Vzdálenost od středu je
-$\sqrt{x^2 + y^2} = e^{-0{,}2t}\sqrt{\cos^2 t + \sin^2 t} = e^{-0{,}2t}$. Po dvou otáčkách
-$e^{-0{,}8\pi} \approx 0{,}081$, tedy asi 8 % původní vzdálenosti. Bod obíhá jako u kroužení,
+$\sqrt{x^2 + y^2} = e^{-0\text{,}2t}\sqrt{\cos^2 t + \sin^2 t} = e^{-0\text{,}2t}$. Po dvou otáčkách
+$e^{-0\text{,}8\pi} \approx 0\text{,}081$, tedy asi 8 % původní vzdálenosti. Bod obíhá jako u kroužení,
 a přitom se vzdálenost zmenšuje jako u rozpadu z lekce 3.
 
 </details>
@@ -504,50 +504,50 @@ trajektorie do něj vedou.
 </details>
 
 **3.** Spočítej ručně dva kroky Eulerovy metody pro kroužení $dx/dt = -y$, $dy/dt = x$ z bodu
-$(1, 0)$ s krokem $\Delta t = 0{,}5$. Ověř, že druhá mocnina vzdálenosti od středu roste
+$(1, 0)$ s krokem $\Delta t = 0\text{,}5$. Ověř, že druhá mocnina vzdálenosti od středu roste
 s každým krokem $(1 + \Delta t^2)$-krát.
 
 <details><summary>Řešení</summary>
 
-Krok 1: z $(1, 0)$ je rychlost $(-0,\ 1) = (0, 1)$, nový bod $(1 + 0 \cdot 0{,}5,\ 0 + 1 \cdot
-0{,}5) = (1;\ 0{,}5)$.
+Krok 1: z $(1, 0)$ je rychlost $(-0,\ 1) = (0, 1)$, nový bod $(1 + 0 \cdot 0\text{,}5,\ 0 + 1 \cdot
+0\text{,}5) = (1;\ 0\text{,}5)$.
 
-Krok 2: z $(1;\ 0{,}5)$ je rychlost $(-0{,}5;\ 1)$, nový bod $(1 - 0{,}25;\ 0{,}5 + 0{,}5) =
-(0{,}75;\ 1)$.
+Krok 2: z $(1;\ 0\text{,}5)$ je rychlost $(-0\text{,}5;\ 1)$, nový bod $(1 - 0\text{,}25;\ 0\text{,}5 + 0\text{,}5) =
+(0\text{,}75;\ 1)$.
 
-Druhé mocniny vzdáleností: $1$, $1 + 0{,}25 = 1{,}25$, $0{,}5625 + 1 = 1{,}5625 = 1{,}25^2$.
-Každým krokem se násobí $1 + 0{,}5^2 = 1{,}25$. Přesné řešení by po čase $1$ bylo v bodě
-$(\cos 1, \sin 1) \approx (0{,}54;\ 0{,}84)$, stále ve vzdálenosti $1$.
+Druhé mocniny vzdáleností: $1$, $1 + 0\text{,}25 = 1\text{,}25$, $0\text{,}5625 + 1 = 1\text{,}5625 = 1\text{,}25^2$.
+Každým krokem se násobí $1 + 0\text{,}5^2 = 1\text{,}25$. Přesné řešení by po čase $1$ bylo v bodě
+$(\cos 1, \sin 1) \approx (0\text{,}54;\ 0\text{,}84)$, stále ve vzdálenosti $1$.
 
 </details>
 
-**4. Malé kmity.** Model dravec–kořist s $a = 1$, $b = 0{,}1$, $c = 0{,}02$, $d = 0{,}5$.
+**4. Malé kmity.** Model dravec–kořist s $a = 1$, $b = 0\text{,}1$, $c = 0\text{,}02$, $d = 0\text{,}5$.
 Označ odchylky od rovnováhy $u = x - 25$, $v = y - 10$.
 
-a) Ukaž, že pro malé odchylky je $`du/dt \approx -2{,}5\,v`$ a $`dv/dt \approx 0{,}2\,u`$.
-b) Ověř, že $u = A\cos(\omega t)$, $v = B\sin(\omega t)$ s $\omega = \sqrt{0{,}5}$
-a $`B = A\,\omega / 2{,}5`$ tyto přibližné rovnice splňuje. Jaká je perioda?
+a) Ukaž, že pro malé odchylky je $`du/dt \approx -2\text{,}5\,v`$ a $`dv/dt \approx 0\text{,}2\,u`$.
+b) Ověř, že $u = A\cos(\omega t)$, $v = B\sin(\omega t)$ s $\omega = \sqrt{0\text{,}5}$
+a $`B = A\,\omega / 2\text{,}5`$ tyto přibližné rovnice splňuje. Jaká je perioda?
 
 <details><summary>Řešení</summary>
 
 a) Dosadíme $x = 25 + u$, $y = 10 + v$:
 
 ```math
-\frac{du}{dt} = (25 + u)\,\big(1 - 0{,}1\,(10 + v)\big) = (25 + u)(-0{,}1\,v) = -2{,}5\,v - 0{,}1\,u\,v,
+\frac{du}{dt} = (25 + u)\,\big(1 - 0\text{,}1\,(10 + v)\big) = (25 + u)(-0\text{,}1\,v) = -2\text{,}5\,v - 0\text{,}1\,u\,v,
 ```
 
 ```math
-\frac{dv}{dt} = (10 + v)\,\big(0{,}02\,(25 + u) - 0{,}5\big) = (10 + v)(0{,}02\,u) = 0{,}2\,u + 0{,}02\,u\,v.
+\frac{dv}{dt} = (10 + v)\,\big(0\text{,}02\,(25 + u) - 0\text{,}5\big) = (10 + v)(0\text{,}02\,u) = 0\text{,}2\,u + 0\text{,}02\,u\,v.
 ```
 
 Pro malé odchylky je součin $`u\,v`$ malý vedle $u$ a $v$ samotných (jako $`du\,dv`$ vedle $du$
 pod mikroskopem), takže ho zanedbáme. To je linearizace z lekce 4, jen pro dvě veličiny.
 
-b) $`\dfrac{du}{dt} = -A\,\omega\sin(\omega t)`$ a $`-2{,}5\,v = -2{,}5\,B\sin(\omega t) = -A\,\omega\sin(\omega t)`$. Sedí. $`\dfrac{dv}{dt} = B\,\omega\cos(\omega t) = \dfrac{A\,\omega^2}{2{,}5}\cos(\omega t) = \dfrac{0{,}5}{2{,}5}\,A\cos(\omega t) = 0{,}2\,u`$.
+b) $`\dfrac{du}{dt} = -A\,\omega\sin(\omega t)`$ a $`-2\text{,}5\,v = -2\text{,}5\,B\sin(\omega t) = -A\,\omega\sin(\omega t)`$. Sedí. $`\dfrac{dv}{dt} = B\,\omega\cos(\omega t) = \dfrac{A\,\omega^2}{2\text{,}5}\cos(\omega t) = \dfrac{0\text{,}5}{2\text{,}5}\,A\cos(\omega t) = 0\text{,}2\,u`$.
 Sedí taky.
 
 Funkce $\cos(\omega t)$ se opakuje, když $\omega t$ vzroste o $2\pi$, takže perioda je
-$2\pi/\omega = 2\pi/\sqrt{0{,}5} \approx 8{,}89$ roku. Obecně $`\omega^2 = b\,x^* \cdot c\,y^* = b\,\frac{d}{c} \cdot c\,\frac{a}{b} = a\,d`$, odtud vzorec $`2\pi/\sqrt{a\,d}`$ z oddílu 5.5.
+$2\pi/\omega = 2\pi/\sqrt{0\text{,}5} \approx 8\text{,}89$ roku. Obecně $`\omega^2 = b\,x^* \cdot c\,y^* = b\,\frac{d}{c} \cdot c\,\frac{a}{b} = a\,d`$, odtud vzorec $`2\pi/\sqrt{a\,d}`$ z oddílu 5.5.
 
 </details>
 
@@ -579,11 +579,11 @@ tedy na $5$? Kolik bude průměrně zajíců? Ověř v programu.
 
 <details><summary>Řešení</summary>
 
-Průměr rysů je $(a - \varepsilon)/b = (1 - \varepsilon)/0{,}1 = 5$, takže $\varepsilon = 0{,}5$.
-Průměr zajíců je pak $(d + \varepsilon)/c = (0{,}5 + 0{,}5)/0{,}02 = 50$. Tak silný lov sníží
+Průměr rysů je $(a - \varepsilon)/b = (1 - \varepsilon)/0\text{,}1 = 5$, takže $\varepsilon = 0\text{,}5$.
+Průměr zajíců je pak $(d + \varepsilon)/c = (0\text{,}5 + 0\text{,}5)/0\text{,}02 = 50$. Tak silný lov sníží
 průměr rysů na polovinu a průměr zajíců zdvojnásobí.
 
-V programu nastav *lov ε* na $0{,}5$: rovnováha v tabulce i průměry za cyklus vyjdou $50$ a $5$.
+V programu nastav *lov ε* na $0\text{,}5$: rovnováha v tabulce i průměry za cyklus vyjdou $50$ a $5$.
 
 </details>
 

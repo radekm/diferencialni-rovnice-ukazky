@@ -46,7 +46,7 @@ a jak snadno se nemoc přenese, schováme do jedné konstanty $\beta$ (řecké b
 $dt$ se nakazí podíl populace $`\beta\,s\,i\,dt`$.
 
 Co znamená $\beta$? Když je skoro celá populace vnímavá ($s \approx 1$), nakazí jeden infekční
-člověk za den asi $\beta$ dalších. Při $\beta = 0{,}3$ za den je to tři lidi za deset dní.
+člověk za den asi $\beta$ dalších. Při $\beta = 0\text{,}3$ za den je to tři lidi za deset dní.
 
 **Uzdravení.** Každý nemocný má v každém okamžiku stejnou malou šanci, že se uzdraví: během
 okamžiku $dt$ je to $`\gamma\,dt`$ (řecké gama). Přesně jako u radioaktivních atomů v lekci 3.
@@ -81,10 +81,10 @@ přibude $`i(t)\,dt`$ člověkodnů nemoci. Sečteme přes celou dobu (integrál
 
 (Horní mez $\infty$ znamená „po dostatečně dlouhé době“: $e^{-\gamma t}$ se tam blíží k nule.)
 Celkem $i_0/\gamma$ člověkodnů na $i_0$ lidí, tedy průměrně $1/\gamma$ dne na člověka. Nemoc,
-která trvá v průměru deset dní, má $\gamma = 0{,}1$ za den.
+která trvá v průměru deset dní, má $\gamma = 0\text{,}1$ za den.
 
-V celé lekci budeme počítat s $\beta = 0{,}3$ a $\gamma = 0{,}1$ za den a na začátku bude
-nakažená jedna tisícina populace ($i_0 = 0{,}001$, tedy $`0{,}1\,\%`$), ostatní budou vnímaví.
+V celé lekci budeme počítat s $\beta = 0\text{,}3$ a $\gamma = 0\text{,}1$ za den a na začátku bude
+nakažená jedna tisícina populace ($i_0 = 0\text{,}001$, tedy $`0\text{,}1\,\%`$), ostatní budou vnímaví.
 
 ## 6.3 Reprodukční číslo a práh epidemie
 
@@ -106,7 +106,7 @@ k nejslavnějšímu číslu epidemiologie:
 > Je to počet lidí, které nakazí jeden nemocný v populaci, kde jsou všichni vnímaví.
 
 Význam je vidět přímo: nemocný nakazí za den $\beta$ lidí a je nemocný $1/\gamma$ dní, celkem
-tedy $\beta \cdot \frac{1}{\gamma}$ lidí. V našem příkladu $R_0 = 0{,}3/0{,}1 = 3$.
+tedy $\beta \cdot \frac{1}{\gamma}$ lidí. V našem příkladu $R_0 = 0\text{,}3/0\text{,}1 = 3$.
 
 Když je vnímavá jen část populace, nakazí každý nemocný jen $`R_0\,s`$ lidí (zbytek setkání
 připadne na imunní). Podmínka $s > \gamma/\beta$ je totéž co $`R_0\,s > 1`$:
@@ -118,8 +118,8 @@ Je to jako řetězový dopis: když každý pošle dopis dál víc než jednomu 
 když méně než jednomu, řetěz vymře.
 
 **Začátek epidemie.** Na začátku je skoro každý vnímavý, $s \approx 1$, a rovnice je skoro
-$`di/dt = (\beta - \gamma)\,i`$: exponenciální růst z lekce 3 s $k = \beta - \gamma = 0{,}2$.
-Počet nemocných se zpočátku zdvojuje každých $\ln 2 / 0{,}2 \approx 3{,}47$ dne. Proto epidemie
+$`di/dt = (\beta - \gamma)\,i`$: exponenciální růst z lekce 3 s $k = \beta - \gamma = 0\text{,}2$.
+Počet nemocných se zpočátku zdvojuje každých $\ln 2 / 0\text{,}2 \approx 3\text{,}47$ dne. Proto epidemie
 dlouho vypadá nevinně a pak „najednou“ exploduje.
 
 ## 6.4 Vrchol epidemie
@@ -154,13 +154,13 @@ $C = i_0 + s_0 - \frac{1}{R_0}\ln s_0$. Ve vrcholu je $s = 1/R_0$ a $\ln(1/R_0) 
 i_{\max} = i_0 + s_0 - \frac{1 + \ln(R_0\,s_0)}{R_0}.
 ```
 
-V našem příkladu ($R_0 = 3$, $s_0 = 0{,}999$, $i_0 = 0{,}001$) vyjde $`i_{\max} \approx 30{,}08\,\%`$:
+V našem příkladu ($R_0 = 3$, $s_0 = 0\text{,}999$, $i_0 = 0\text{,}001$) vyjde $`i_{\max} \approx 30\text{,}08\,\%`$:
 v nejhorší chvíli je nemocná skoro třetina populace. Když je na začátku nakažených zanedbatelně
 málo ($i_0 \to 0$, $s_0 \to 1$), zjednoduší se vzorec na $1 - (1 + \ln R_0)/R_0$, pro $R_0 = 3$
-asi $`30{,}05\,\%`$.
+asi $`30\text{,}05\,\%`$.
 
 Vzorec dává výšku vrcholu, ne jeho čas. Ten spočítá program numericky: vrchol nastane
-$38{,}4$. den.
+$38\text{,}4$. den.
 
 ## 6.5 Konec epidemie
 
@@ -172,18 +172,18 @@ s_\infty - \frac{\ln s_\infty}{R_0} = i_0 + s_0 - \frac{\ln s_0}{R_0}.
 ```
 
 Tuhle rovnici nejde vyřešit vzorcem, ale program ji snadno vyřeší numericky (zkouší čísla
-$s_\infty$ a půlí interval, ve kterém leží řešení). V našem příkladu zbude $`s_\infty \approx 5{,}9\,\%`$ vnímavých: nemoc prodělá $`94{,}1\,\%`$ populace, ale ne všichni.
+$s_\infty$ a půlí interval, ve kterém leží řešení). V našem příkladu zbude $`s_\infty \approx 5\text{,}9\,\%`$ vnímavých: nemoc prodělá $`94\text{,}1\,\%`$ populace, ale ne všichni.
 
 **Proč nevyhoří všichni?** Protože epidemie nekončí tím, že by zmizel vir, ale tím, že zmizí
 příležitosti. Když je vnímavých málo, nemocný se uzdraví dřív, než stihne někoho nakazit.
 Všimni si přitom, že epidemie „přestřelí“: vrchol nastal při $s = 1/3$, takže v tu chvíli už
 dvě třetiny populace byly mimo hru. Nemoc ale ještě dlouho doběhla setrvačností, protože
-nemocných bylo v tu chvíli hodně, a $s$ spadlo až na $`5{,}9\,\%`$.
+nemocných bylo v tu chvíli hodně, a $s$ spadlo až na $`5\text{,}9\,\%`$.
 
 **Zploštění křivky.** Co když lidé omezí kontakty (roušky, práce z domova, zavřené školy)?
-Tím klesne $\beta$. Při $\beta = 0{,}2$ je $R_0 = 2$ a:
+Tím klesne $\beta$. Při $\beta = 0\text{,}2$ je $R_0 = 2$ a:
 
-| | $\beta = 0{,}3$ ($R_0 = 3$) | $\beta = 0{,}2$ ($R_0 = 2$) |
+| | $\beta = 0\text{,}3$ ($R_0 = 3$) | $\beta = 0\text{,}2$ ($R_0 = 2$) |
 |---|---|---|
 | zdvojení na začátku | 3,47 dne | 6,95 dne |
 | vrchol | 30,08 % v den 38,4 | 15,39 % v den 67,6 |
@@ -205,19 +205,19 @@ z oddílu 6.3 se rozjede, jen když $`R_0\,(1 - p) > 1`$. Jinak řečeno:
 > p > 1 - \frac{1}{R_0}.
 > ```
 
-Pro $R_0 = 3$ je potřeba $`1 - 1/3 \approx 66{,}7\,\%`$ imunních. Spalničky jsou mnohem
+Pro $R_0 = 3$ je potřeba $`1 - 1/3 \approx 66\text{,}7\,\%`$ imunních. Spalničky jsou mnohem
 nakažlivější, uvádí se u nich $R_0$ mezi 12 a 18, takže potřebují $92$ až $`94\,\%`$ očkovaných.
 Proto lékaři tolik dbají na očkování dětí proti spalničkám: stačí, když klesne pár procent,
 a nemoc se může znovu šířit.
 
-**Co se stane při 50 % očkovaných?** S $R_0 = 3$ je $`R_0\,s_0 \approx 1{,}5 > 1`$, takže
-epidemie se rozjede, ale mnohem mírněji: vrchol $`3{,}22\,\%`$ až v den $99{,}6$ a nemoc prodělá
-$`29{,}3\,\%`$ populace. Z neočkované poloviny je to $`58{,}5\,\%`$, ne $`94\,\%`$ jako bez očkování.
+**Co se stane při 50 % očkovaných?** S $R_0 = 3$ je $`R_0\,s_0 \approx 1\text{,}5 > 1`$, takže
+epidemie se rozjede, ale mnohem mírněji: vrchol $`3\text{,}22\,\%`$ až v den $99\text{,}6$ a nemoc prodělá
+$`29\text{,}3\,\%`$ populace. Z neočkované poloviny je to $`58\text{,}5\,\%`$, ne $`94\,\%`$ jako bez očkování.
 **Očkování chrání i neočkované**, protože nemocný potkává méně lidí, které může nakazit.
 
-**A při 70 %?** Pak $`R_0\,s_0 \approx 0{,}9 < 1`$ a epidemie se vůbec nerozjede. Počet
-nemocných od začátku klesá a nemoc prodělá jen $`0{,}87\,\%`$ populace (včetně těch
-$`0{,}1\,\%`$, kteří byli nemocní na začátku).
+**A při 70 %?** Pak $`R_0\,s_0 \approx 0\text{,}9 < 1`$ a epidemie se vůbec nerozjede. Počet
+nemocných od začátku klesá a nemoc prodělá jen $`0\text{,}87\,\%`$ populace (včetně těch
+$`0\text{,}1\,\%`$, kteří byli nemocní na začátku).
 
 **Historická poznámka.** První očkování provedl v roce 1796 anglický lékař Edward Jenner
 proti pravým neštovicím: všiml si, že dojičky, které prodělaly neškodné kravské neštovice,
@@ -239,37 +239,37 @@ V programu vyber lekci **6. Šíření nemoci (SIR)**. Vlevo je časový průbě
 v procentech populace, uprostřed trajektorie ve fázové rovině $(s, i)$, vpravo spočítané
 údaje.
 
-**1. Epidemie bez opatření.** Je nastaveno $\beta = 0{,}3$, $\gamma = 0{,}1$, nikdo
-neočkovaný a na začátku nakažených $`0{,}1\,\%`$.
+**1. Epidemie bez opatření.** Je nastaveno $\beta = 0\text{,}3$, $\gamma = 0\text{,}1$, nikdo
+neočkovaný a na začátku nakažených $`0\text{,}1\,\%`$.
 
 ![Epidemie s R₀ = 3 bez opatření](img/l06-epidemie.png)
 
-Vlevo: modrá křivka vnímavých padá, červená křivka infekčních vyroste do vrcholu $`30{,}08\,\%`$
-v den $38{,}4$ a zelená křivka uzdravených se ustálí na $`94{,}1\,\%`$. Šedá čárkovaná čára je
-práh $`s = 1/R_0 = 33{,}3\,\%`$: modrá křivka ji protne přesně v den vrcholu. Uprostřed je totéž
+Vlevo: modrá křivka vnímavých padá, červená křivka infekčních vyroste do vrcholu $`30\text{,}08\,\%`$
+v den $38\text{,}4$ a zelená křivka uzdravených se ustálí na $`94\text{,}1\,\%`$. Šedá čárkovaná čára je
+práh $`s = 1/R_0 = 33\text{,}3\,\%`$: modrá křivka ji protne přesně v den vrcholu. Uprostřed je totéž
 ve fázové rovině: trajektorie začíná vpravo dole (všichni vnímaví) a jde doleva; vrchol je
 přesně nad prahem. V tabulce je výška vrcholu spočítaná numericky i vzorcem z oddílu 6.4.
 
-**2. Zploštění křivky.** Posuň $\beta$ na $0{,}2$.
+**2. Zploštění křivky.** Posuň $\beta$ na $0\text{,}2$.
 
 ![Zploštění křivky: β = 0,2](img/l06-zplosteni.png)
 
-Vrchol klesl na $`15{,}39\,\%`$ a posunul se na den $67{,}6$. Práh je teď v $`50\,\%`$. Zkus
-posunout $\beta$ na $0{,}1$: $R_0 = 1$ a epidemie se nerozjede.
+Vrchol klesl na $`15\text{,}39\,\%`$ a posunul se na den $67\text{,}6$. Práh je teď v $`50\,\%`$. Zkus
+posunout $\beta$ na $0\text{,}1$: $R_0 = 1$ a epidemie se nerozjede.
 
-**3. Polovina očkovaná.** Vrať $\beta$ na $0{,}3$ a posuň *očkovaní* na $`50\,\%`$.
+**3. Polovina očkovaná.** Vrať $\beta$ na $0\text{,}3$ a posuň *očkovaní* na $`50\,\%`$.
 
 ![R₀ = 3 a polovina populace očkovaná](img/l06-ockovani-50.png)
 
-Zelená křivka teď začíná na $`50\,\%`$ (očkovaní). Epidemie je pomalá (zdvojení za $13{,}95$ dne)
-a vrchol jen $`3{,}22\,\%`$ v den $99{,}6$. Ve fázové rovině začíná trajektorie v $`s = 50\,\%`$,
+Zelená křivka teď začíná na $`50\,\%`$ (očkovaní). Epidemie je pomalá (zdvojení za $13\text{,}95$ dne)
+a vrchol jen $`3\text{,}22\,\%`$ v den $99\text{,}6$. Ve fázové rovině začíná trajektorie v $`s = 50\,\%`$,
 kousek vpravo od prahu, a nad prahem udělá malý oblouček.
 
 **4. Kolektivní imunita.** Posuň očkování na $`70\,\%`$.
 
 ![R₀ = 3 a 70 % očkovaných](img/l06-ockovani-70.png)
 
-$`R_0\,s_0 = 0{,}9 < 1`$: červená křivka od začátku jen klesá. Ve fázové rovině začíná
+$`R_0\,s_0 = 0\text{,}9 < 1`$: červená křivka od začátku jen klesá. Ve fázové rovině začíná
 trajektorie vlevo od prahu a jde rovnou dolů. Najdi posuvníkem, při kolika procentech se
 epidemie právě přestane rozjíždět: mezi 66 a 67 %.
 
@@ -303,16 +303,16 @@ nikdo vnímavý nezbyl. Pak by epidemie nikdy nedosáhla vrcholu.
 
 <details><summary>Řešení</summary>
 
-$1/\gamma = 5$, takže $\gamma = 0{,}2$ za den.
+$1/\gamma = 5$, takže $\gamma = 0\text{,}2$ za den.
 
 </details>
 
-**4.** Nemoc má $\beta = 0{,}5$ a $\gamma = 0{,}25$ za den. Jaké je $R_0$ a kolik procent lidí
+**4.** Nemoc má $\beta = 0\text{,}5$ a $\gamma = 0\text{,}25$ za den. Jaké je $R_0$ a kolik procent lidí
 musí být imunních, aby se nešířila?
 
 <details><summary>Řešení</summary>
 
-$R_0 = 0{,}5/0{,}25 = 2$. Kolektivní imunita: $`1 - 1/2 = 50\,\%`$.
+$R_0 = 0\text{,}5/0\text{,}25 = 2$. Kolektivní imunita: $`1 - 1/2 = 50\,\%`$.
 
 </details>
 
@@ -342,18 +342,18 @@ začátku je pomalejší, $\beta - \gamma$ je menší). Nemoc navíc celkem prod
 
 </details>
 
-**8.** Nemoc má $R_0 = 0{,}8$. Může vyvolat epidemii?
+**8.** Nemoc má $R_0 = 0\text{,}8$. Může vyvolat epidemii?
 
 <details><summary>Řešení</summary>
 
-Nemůže. I v úplně vnímavé populaci je $`R_0\,s \leq 0{,}8 < 1`$, takže nemocných od začátku
+Nemůže. I v úplně vnímavé populaci je $`R_0\,s \leq 0\text{,}8 < 1`$, takže nemocných od začátku
 ubývá. Jednotlivé případy se objeví, ale řetěz nákaz rychle vyhasne.
 
 </details>
 
 ## Cvičení
 
-**1.** Chřipka trvá v průměru 3 dny a jeden nemocný nakazí ve vnímavé populaci $0{,}9$ člověka
+**1.** Chřipka trvá v průměru 3 dny a jeden nemocný nakazí ve vnímavé populaci $0\text{,}9$ člověka
 za den.
 
 a) Spočítej $R_0$ a práh kolektivní imunity.
@@ -362,13 +362,13 @@ c) Za jak dlouho se zpočátku zdvojuje počet nemocných?
 
 <details><summary>Řešení</summary>
 
-a) $\gamma = 1/3$, $\beta = 0{,}9$, takže $R_0 = 0{,}9 \cdot 3 = 2{,}7$. Práh:
-$`1 - 1/2{,}7 \approx 63{,}0\,\%`$.
+a) $\gamma = 1/3$, $\beta = 0\text{,}9$, takže $R_0 = 0\text{,}9 \cdot 3 = 2\text{,}7$. Práh:
+$`1 - 1/2\text{,}7 \approx 63\text{,}0\,\%`$.
 
-b) $`i_{\max} \approx 1 - \dfrac{1 + \ln 2{,}7}{2{,}7} \approx 1 - \dfrac{1{,}993}{2{,}7} \approx 26{,}2\,\%`$.
+b) $`i_{\max} \approx 1 - \dfrac{1 + \ln 2\text{,}7}{2\text{,}7} \approx 1 - \dfrac{1\text{,}993}{2\text{,}7} \approx 26\text{,}2\,\%`$.
 
-c) $\beta - \gamma = 0{,}9 - 0{,}333 = 0{,}567$ za den, zdvojení za
-$\ln 2 / 0{,}567 \approx 1{,}22$ dne. Chřipka se šíří rychle, protože trvá krátce, ale nakazí
+c) $\beta - \gamma = 0\text{,}9 - 0\text{,}333 = 0\text{,}567$ za den, zdvojení za
+$\ln 2 / 0\text{,}567 \approx 1\text{,}22$ dne. Chřipka se šíří rychle, protože trvá krátce, ale nakazí
 hodně lidí za den.
 
 </details>
@@ -376,7 +376,7 @@ hodně lidí za den.
 **2. Kolik lidí onemocní.** Když je na začátku nakažených zanedbatelně málo ($s_0 = 1$,
 $i_0 = 0$), ukaž, že podíl vnímavých na konci splňuje rovnici
 $`\ln s_\infty = R_0\,(s_\infty - 1)`$. Ověř dosazením, že pro $R_0 = 2$ je
-$s_\infty \approx 0{,}2032$.
+$s_\infty \approx 0\text{,}2032$.
 
 <details><summary>Řešení</summary>
 
@@ -388,9 +388,9 @@ s_\infty - \frac{\ln s_\infty}{R_0} = 1
 \ln s_\infty = R_0\,(s_\infty - 1).
 ```
 
-Dosazení: $\ln 0{,}2032 \approx -1{,}5936$ a $2 \cdot (0{,}2032 - 1) = -1{,}5936$. Sedí.
-Nemoc tedy prodělá asi $`79{,}7\,\%`$ populace, stejně jako v tabulce v oddílu 6.5 (tam bylo
-na začátku nakažených $`0{,}1\,\%`$, což výsledek skoro nezmění).
+Dosazení: $\ln 0\text{,}2032 \approx -1\text{,}5936$ a $2 \cdot (0\text{,}2032 - 1) = -1\text{,}5936$. Sedí.
+Nemoc tedy prodělá asi $`79\text{,}7\,\%`$ populace, stejně jako v tabulce v oddílu 6.5 (tam bylo
+na začátku nakažených $`0\text{,}1\,\%`$, což výsledek skoro nezmění).
 
 </details>
 
@@ -415,33 +415,33 @@ dV = (\beta s i - \gamma i - \beta s i)\,dt - \frac{\gamma}{\beta}\cdot\frac{-\b
 
 a) Stačí to na kolektivní imunitu?
 b) Odhadni výšku vrcholu (počáteční nakažené zanedbej).
-c) Ověř v programu ($\beta = 0{,}4$, $\gamma = 0{,}1$, očkovaní $`60\,\%`$). Proč vyjde trochu víc?
+c) Ověř v programu ($\beta = 0\text{,}4$, $\gamma = 0\text{,}1$, očkovaní $`60\,\%`$). Proč vyjde trochu víc?
 
 <details><summary>Řešení</summary>
 
-a) Práh je $`1 - 1/4 = 75\,\%`$, takže $`60\,\%`$ nestačí. $`R_0\,s_0 = 4 \cdot 0{,}4 = 1{,}6 > 1`$.
+a) Práh je $`1 - 1/4 = 75\,\%`$, takže $`60\,\%`$ nestačí. $`R_0\,s_0 = 4 \cdot 0\text{,}4 = 1\text{,}6 > 1`$.
 
-b) Se $s_0 = 0{,}4$ a $i_0 = 0$:
+b) Se $s_0 = 0\text{,}4$ a $i_0 = 0$:
 
 ```math
-i_{\max} = 0{,}4 - \frac{1 + \ln 1{,}6}{4} \approx 0{,}4 - \frac{1{,}470}{4} \approx 3{,}25\,\%.
+i_{\max} = 0\text{,}4 - \frac{1 + \ln 1\text{,}6}{4} \approx 0\text{,}4 - \frac{1\text{,}470}{4} \approx 3\text{,}25\,\%.
 ```
 
-c) Program ukáže $`3{,}31\,\%`$. Rozdíl je v tom, že program začíná s $`i_0 = 0{,}1\,\%`$
-nemocných, a ti se do vrcholu započítají ($i_0 + s_0 = 0{,}4$, ale $s_0 = 0{,}399$, takže
+c) Program ukáže $`3\text{,}31\,\%`$. Rozdíl je v tom, že program začíná s $`i_0 = 0\text{,}1\,\%`$
+nemocných, a ti se do vrcholu započítají ($i_0 + s_0 = 0\text{,}4$, ale $s_0 = 0\text{,}399$, takže
 $`\ln(R_0\,s_0)`$ je o kousek menší).
 
 </details>
 
-**5. Stejné R₀, jiná rychlost.** V programu nastav $\beta = 0{,}6$ a $\gamma = 0{,}2$ (nemoc
-trvá 5 dní a je dvakrát nakažlivější za den). Porovnej s výchozím nastavením $\beta = 0{,}3$,
-$\gamma = 0{,}1$. Co se změnilo a co ne? Proč?
+**5. Stejné R₀, jiná rychlost.** V programu nastav $\beta = 0\text{,}6$ a $\gamma = 0\text{,}2$ (nemoc
+trvá 5 dní a je dvakrát nakažlivější za den). Porovnej s výchozím nastavením $\beta = 0\text{,}3$,
+$\gamma = 0\text{,}1$. Co se změnilo a co ne? Proč?
 
 <details><summary>Řešení</summary>
 
-$R_0 = 0{,}6/0{,}2 = 3$ je stejné. Výška vrcholu ($`30{,}08\,\%`$) i podíl lidí, kteří nemoc
-prodělají ($`94{,}1\,\%`$), jsou stejné, protože vzorce z oddílů 6.4 a 6.5 závisejí jen na $R_0$
-(a na začátku). Vrchol ale přijde dvakrát dřív, v den $19{,}2$ místo $38{,}4$. Obě rychlosti
+$R_0 = 0\text{,}6/0\text{,}2 = 3$ je stejné. Výška vrcholu ($`30\text{,}08\,\%`$) i podíl lidí, kteří nemoc
+prodělají ($`94\text{,}1\,\%`$), jsou stejné, protože vzorce z oddílů 6.4 a 6.5 závisejí jen na $R_0$
+(a na začátku). Vrchol ale přijde dvakrát dřív, v den $19\text{,}2$ místo $38\text{,}4$. Obě rychlosti
 jsou dvojnásobné, takže se celá epidemie odehraje dvakrát rychleji: je to jako pustit stejný
 film zrychleně. Ve fázové rovině $(s, i)$ jsou obě trajektorie totožné, protože $di/ds$ závisí
 jen na $R_0$.
@@ -454,11 +454,11 @@ trvá v průměru 7 dní. Odhadni $\beta$ a $R_0$.
 <details><summary>Řešení</summary>
 
 Na začátku roste $i$ jako $e^{(\beta - \gamma)t}$ s dobou zdvojení $\ln 2/(\beta - \gamma) = 3$,
-takže $\beta - \gamma = \ln 2 / 3 \approx 0{,}231$ za den. Dále $\gamma = 1/7 \approx 0{,}143$.
-Tedy $\beta \approx 0{,}374$ a
+takže $\beta - \gamma = \ln 2 / 3 \approx 0\text{,}231$ za den. Dále $\gamma = 1/7 \approx 0\text{,}143$.
+Tedy $\beta \approx 0\text{,}374$ a
 
 ```math
-R_0 = \frac{\beta}{\gamma} \approx 0{,}374 \cdot 7 \approx 2{,}62.
+R_0 = \frac{\beta}{\gamma} \approx 0\text{,}374 \cdot 7 \approx 2\text{,}62.
 ```
 
 Přesně takhle se $R_0$ odhaduje na začátku skutečných epidemií: z rychlosti růstu a z doby,

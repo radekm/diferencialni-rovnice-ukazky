@@ -3,7 +3,8 @@
 //! GitHub u inline vzorců `$...$` napřed zpracuje markdown, takže z `\,` (a dalších sekvencí
 //! backslash + interpunkce, např. `\;`, `\!`, `\{`) udělá obyčejnou čárku. Takové vzorce se
 //! musí psát jako $`...`$. Bloky ```math se nezpracovávají, tam je všechno v pořádku.
-//! GitHub také nepovoluje makro `\operatorname`; používá se `\mathrm`.
+//! GitHub také nepovoluje makro `\operatorname`; používá se `\mathrm`. Desetinná čárka se píše
+//! `\text{,}`, protože u `{,}` přidá MathJax 3 na GitHubu za čárku mezeru.
 
 #[cfg(test)]
 mod tests {
@@ -38,6 +39,9 @@ mod tests {
     /// Najde problémy v jednom souboru.
     fn problems(source: &str) -> Vec<String> {
         let mut found = Vec::new();
+        if source.replace("\\text{,}", "").contains("{,}") {
+            found.push("desetinná čárka {,} (použij \\text{,})".to_owned());
+        }
         if source.contains("\\operatorname") {
             found.push("\\operatorname (použij \\mathrm)".to_owned());
         }
@@ -84,6 +88,8 @@ mod tests {
         assert!(problems("a $`k\\,y`$ b $x^2$").is_empty());
         assert!(problems("> ```math\n> k\\,y\n> ```\n").is_empty());
         assert_eq!(problems("$\\operatorname{Var}$").len(), 1);
+        assert_eq!(problems("$0{,}05$").len(), 1);
+        assert!(problems("$0\\text{,}05$").is_empty());
     }
 
     #[test]

@@ -107,7 +107,7 @@ Z $y(0) = 1$ je $C = -1$, takže $-1/y = t - 1$, tedy
 y = \frac{1}{1 - t}.
 ```
 
-V čase $t = 0{,}5$ je $y = 2$, v čase $0{,}9$ je $y = 10$, v čase $0{,}99$ je $y = 100$, a v čase
+V čase $t = 0\text{,}5$ je $y = 2$, v čase $0\text{,}9$ je $y = 10$, v čase $0\text{,}99$ je $y = 100$, a v čase
 $t = 1$ řešení **uteče do nekonečna**. Čím víc $y$, tím rychleji roste ($y^2$ roste rychleji než
 $y$), a to tak prudce, že nekonečna dosáhne za konečný čas. U $`dy/dt = k\,y`$ se to stát nemůže:
 exponenciála roste rychle, ale konečná je v každém čase. Diferenciální rovnice umí překvapit
@@ -130,8 +130,8 @@ $T$ **nezávisí na $t$ ani na $y_0$**. Ať je na účtu tisíc nebo milion, zdv
 dlouho. To je podpis exponenciálního růstu. Pro rozpad ($k < 0$) vyjde stejně **poločas**, doba,
 za kterou klesne hodnota na polovinu: $T = \ln 2 / |k|$.
 
-Protože $\ln 2 \approx 0{,}693$, používá se v praxi **pravidlo 70**: když něco roste o $p$
-procent za rok, zdvojí se zhruba za $70/p$ let. Při 5 % je to asi 14 let (přesně $13{,}86$).
+Protože $\ln 2 \approx 0\text{,}693$, používá se v praxi **pravidlo 70**: když něco roste o $p$
+procent za rok, zdvojí se zhruba za $70/p$ let. Při 5 % je to asi 14 let (přesně $13\text{,}86$).
 
 ### Radioaktivní rozpad
 
@@ -170,12 +170,12 @@ půjčuje a platí ti za to úrok. Výše úroku se udává jako **roční úrok
 5 % ročně: kdo uloží 1000 Kč na rok, dostane na konci roku 50 Kč navíc.
 
 Co když peníze necháš v bance déle? Po prvním roce máš 1050 Kč a ve druhém roce se úrok počítá
-z 1050 Kč, ne z 1000. Dostaneš $52{,}50$ Kč, tedy i úrok z loňského úroku. Tomu se říká
-**složené úročení**. Za $t$ let máš $1000 \cdot 1{,}05^t$ Kč.
+z 1050 Kč, ne z 1000. Dostaneš $52\text{,}50$ Kč, tedy i úrok z loňského úroku. Tomu se říká
+**složené úročení**. Za $t$ let máš $1000 \cdot 1\text{,}05^t$ Kč.
 
 **Častější připisování.** Banka může úrok připisovat i častěji, třeba měsíčně. Pak každý měsíc
 přidá dvanáctinu sazby, $`5\,\% / 12`$, ale úrok z úroku začne vydělávat dřív. Při připisování
-$n$-krát ročně a sazbě $r$ (jako desetinné číslo, $`5\,\% = 0{,}05`$) je zůstatek po $t$ letech
+$n$-krát ročně a sazbě $r$ (jako desetinné číslo, $`5\,\% = 0\text{,}05`$) je zůstatek po $t$ letech
 
 ```math
 P \left(1 + \frac{r}{n}\right)^{n t},
@@ -206,12 +206,12 @@ Pro 1000 Kč při 5 % na 10 let:
 | spojitě | 1648,72 Kč |
 
 Častější připisování pomáhá, ale čím dál méně. Spojité úročení je strop, přes který se nedostaneš.
-Za jeden rok přinese spojité úročení s $`r = 5\,\%`$ přírůstek $`e^{0{,}05} - 1 \approx 5{,}127\,\%`$.
+Za jeden rok přinese spojité úročení s $`r = 5\,\%`$ přírůstek $`e^{0\text{,}05} - 1 \approx 5\text{,}127\,\%`$.
 
 **Historická poznámka.** Přesně touhle otázkou se v roce 1683 zabýval Jacob Bernoulli: kolik
 získám za rok z jedné koruny (tehdy samozřejmě ne koruny) při úroku 100 %, když budu úrok
-připisovat čím dál častěji? Ročně dostane 2, měsíčně $2{,}61$, denně $2{,}71$… a spojitě
-$e \approx 2{,}718$. Tak bylo číslo $e$ objeveno.
+připisovat čím dál častěji? Ročně dostane 2, měsíčně $2\text{,}61$, denně $2\text{,}71$… a spojitě
+$e \approx 2\text{,}718$. Tak bylo číslo $e$ objeveno.
 
 **Pohled dozadu: diskontování.** Kolik musím uložit dnes, abych měl za $t$ let částku $K$? Při
 spojitém úročení $`P\,e^{rt} = K`$, takže $`P = K\,e^{-rt}`$. Tomu se říká **současná hodnota**
@@ -221,19 +221,19 @@ budoucí částky a v lekcích 13 a 14 o opcích ji budeme potřebovat pořád.
 
 V programu vyber lekci **3. Růst, rozpad a úročení**.
 
-**1. Růst.** V režimu *Růst a rozpad* je nastaveno $k = 0{,}3$ a $y(0) = 1$. Červené body ukazují
+**1. Růst.** V režimu *Růst a rozpad* je nastaveno $k = 0\text{,}3$ a $y(0) = 1$. Červené body ukazují
 hodnotu po každé době zdvojení.
 
 ![Exponenciální růst s k = 0,3](img/l03-rust.png)
 
-Doba zdvojení je $\ln 2 / 0{,}3 \approx 2{,}31$. Body leží ve výškách $2, 4, 8, 16$ a jsou od sebe
+Doba zdvojení je $\ln 2 / 0\text{,}3 \approx 2\text{,}31$. Body leží ve výškách $2, 4, 8, 16$ a jsou od sebe
 vodorovně stejně daleko. Změň $y(0)$: všechno se přeškáluje, ale doba zdvojení zůstane.
 
-**2. Rozpad.** Posuň $k$ na $-0{,}5$ a $y(0)$ na $4$.
+**2. Rozpad.** Posuň $k$ na $-0\text{,}5$ a $y(0)$ na $4$.
 
 ![Exponenciální rozpad s k = −0,5](img/l03-rozpad.png)
 
-Poločas je $\ln 2 / 0{,}5 \approx 1{,}386$. Po každém poločasu je hodnota poloviční: $2, 1, 0{,}5$…
+Poločas je $\ln 2 / 0\text{,}5 \approx 1\text{,}386$. Po každém poločasu je hodnota poloviční: $2, 1, 0\text{,}5$…
 
 **3. Úročení.** Přepni na režim *Úročení*. Vklad 1000 Kč, 5 % ročně, 10 let.
 
@@ -247,7 +247,7 @@ jako v oddílu 3.4.
 
 ![Úročení 100 % po dobu jednoho roku](img/l03-uroceni-100.png)
 
-Ročně $2$, čtvrtletně $2{,}44$, měsíčně $2{,}61$, denně $2{,}71$, spojitě $e \approx 2{,}72$.
+Ročně $2$, čtvrtletně $2\text{,}44$, měsíčně $2\text{,}61$, denně $2\text{,}71$, spojitě $e \approx 2\text{,}72$.
 
 ## Kontrolní otázky
 
@@ -265,11 +265,11 @@ c) Ano: $e^{t + y} = e^t \cdot e^y$.
 
 </details>
 
-**2.** Jaká je doba zdvojení pro $k = 0{,}1$?
+**2.** Jaká je doba zdvojení pro $k = 0\text{,}1$?
 
 <details><summary>Řešení</summary>
 
-$T = \ln 2 / 0{,}1 \approx 6{,}93$.
+$T = \ln 2 / 0\text{,}1 \approx 6\text{,}93$.
 
 </details>
 
@@ -295,7 +295,7 @@ $y_0$ i $t$.
 
 <details><summary>Řešení</summary>
 
-Spojité úročení se sazbou $`4{,}9\,\%`$ dá za rok $`e^{0{,}049} - 1 \approx 5{,}022\,\%`$, což je
+Spojité úročení se sazbou $`4\text{,}9\,\%`$ dá za rok $`e^{0\text{,}049} - 1 \approx 5\text{,}022\,\%`$, což je
 víc než $`5\,\%`$. Výhodnější je tedy spojité úročení se sazbou 4,9 %.
 
 </details>
@@ -330,7 +330,7 @@ $`y = A\,e^{t^2/2}`$. Z $y(0) = A = 2$:
 ```math
 y = 2\,e^{t^2/2},
 \qquad
-y(2) = 2\,e^{2} \approx 14{,}78.
+y(2) = 2\,e^{2} \approx 14\text{,}78.
 ```
 
 Ověř dosazením: $`\dfrac{dy}{dt} = 2\,e^{t^2/2} \cdot t = t\,y`$.
@@ -355,10 +355,10 @@ máme na začátku, tím dřív to „vybuchne“.
 
 <details><summary>Řešení</summary>
 
-$\lambda = \ln 2 / 5730$. Hledáme $t$, pro které $e^{-\lambda t} = 0{,}3$:
+$\lambda = \ln 2 / 5730$. Hledáme $t$, pro které $e^{-\lambda t} = 0\text{,}3$:
 
 ```math
-t = \frac{\ln(1/0{,}3)}{\lambda} = 5730 \cdot \frac{\ln(1/0{,}3)}{\ln 2} \approx 9953\ \text{let}.
+t = \frac{\ln(1/0\text{,}3)}{\lambda} = 5730 \cdot \frac{\ln(1/0\text{,}3)}{\ln 2} \approx 9953\ \text{let}.
 ```
 
 Kontrola rozumnosti: 30 % je trochu víc než čtvrtina (dva poločasy, 11 460 let), takže kost je
@@ -371,7 +371,7 @@ s pravidlem 70.
 
 <details><summary>Řešení</summary>
 
-$T = \ln 2 / 0{,}07 \approx 9{,}90$ let. Pravidlo 70 dává $70 / 7 = 10$ let, což je velmi
+$T = \ln 2 / 0\text{,}07 \approx 9\text{,}90$ let. Pravidlo 70 dává $70 / 7 = 10$ let, což je velmi
 blízko.
 
 </details>
@@ -384,11 +384,11 @@ blízko.
 Současná hodnota:
 
 ```math
-P = 1000\,e^{-0{,}05 \cdot 10} = 1000\,e^{-0{,}5} \approx 606{,}53\ \text{Kč}.
+P = 1000\,e^{-0\text{,}05 \cdot 10} = 1000\,e^{-0\text{,}5} \approx 606\text{,}53\ \text{Kč}.
 ```
 
-Kontrola: $606{,}53 \cdot e^{0{,}5} \approx 1000$. (A podle tabulky v oddílu 3.4 se z 1000 Kč
-stane 1648,72 Kč, a $1000 / 1648{,}72 \approx 0{,}6065$.)
+Kontrola: $606\text{,}53 \cdot e^{0\text{,}5} \approx 1000$. (A podle tabulky v oddílu 3.4 se z 1000 Kč
+stane 1648,72 Kč, a $1000 / 1648\text{,}72 \approx 0\text{,}6065$.)
 
 </details>
 
@@ -397,7 +397,7 @@ množství léku $L(t)$ v krvi a vyřeš ji. Kolik léku zbude po 10 hodinách?
 
 <details><summary>Řešení</summary>
 
-Rovnice: $dL/dt = -\lambda L$, kde $\lambda = \ln 2 / 4 \approx 0{,}173$ za hodinu. Řešení
+Rovnice: $dL/dt = -\lambda L$, kde $\lambda = \ln 2 / 4 \approx 0\text{,}173$ za hodinu. Řešení
 $`L(t) = 200\,e^{-\lambda t}`$, nebo hezčeji pomocí poločasu:
 
 ```math
@@ -405,7 +405,7 @@ L(t) = 200 \cdot \left(\tfrac12\right)^{t/4}.
 ```
 
 (Oba zápisy jsou stejné, protože $e^{-\lambda t} = e^{-\ln 2 \cdot t/4} = 2^{-t/4}$.)
-Po 10 hodinách: $200 \cdot 2^{-2{,}5} \approx 35{,}4$ mg.
+Po 10 hodinách: $200 \cdot 2^{-2\text{,}5} \approx 35\text{,}4$ mg.
 
 </details>
 

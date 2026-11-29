@@ -35,7 +35,7 @@ Poloha po $n$ krocích je součet $n$ nezávislých hodů mincí $\pm 1$. To př
 > deseti tisících asi $100$.
 
 Chodec tedy nikam „nesměřuje“, a přesto se vzdaluje. Ne ale úměrně času jako auto, nýbrž jako
-odmocnina z času. Desetkrát delší procházka, jen asi třikrát ($\sqrt{10} \approx 3{,}16$-krát)
+odmocnina z času. Desetkrát delší procházka, jen asi třikrát ($\sqrt{10} \approx 3\text{,}16$-krát)
 větší vzdálenost.
 
 Pustíš-li najednou tisíce chodců, rozlézají se z jednoho bodu do tvaru zvonu, který je čím dál
@@ -44,7 +44,7 @@ proti času tvoří ležatou parabolu.
 
 Často se tomu říká „procházka opilce“. Jak daleko dojde opilý námořník, který na každém rohu
 zapomene, odkud šel? Mimochodem, šance, že se po sto krocích ocitne přesně tam, kde začal, je
-$`7{,}96\,\%`$. Je to stejné číslo jako u součtu sta mincí v lekci 10, protože je to tentýž
+$`7\text{,}96\,\%`$. Je to stejné číslo jako u součtu sta mincí v lekci 10, protože je to tentýž
 součet.
 
 ## 11.2 Zjemňování kroku
@@ -83,7 +83,7 @@ Zkusme tři volby:
 To je ta nejdůležitější a nejpodivnější věc celé lekce. U všech pohybů, které jsme dosud
 potkali, byla změna polohy za krátký čas úměrná času: $`dx = v\,dt`$. U náhodného pohybu je
 úměrná **odmocnině** z času. Pro krátké časy je odmocnina **mnohem větší** než čas sám:
-$\sqrt{0{,}0001} = 0{,}01$, stokrát víc.
+$\sqrt{0\text{,}0001} = 0\text{,}01$, stokrát víc.
 
 ## 11.3 Brownův pohyb
 
@@ -193,13 +193,13 @@ v procentech budeme pro jednoduchost brát jako $X(t)$. (Je to přiblížení; p
 přijde v lekci 12.) Burza je otevřená asi $250$ dní v roce, takže jeden obchodní den je
 $T = 1/250$ roku.
 
-- **Za den:** drift $`8/250 = 0{,}032\,\%`$, šum $`20/\sqrt{250} \approx 1{,}26\,\%`$. Šum je
-  čtyřicetkrát větší. Pravděpodobnost, že akcie za den klesne, je $`49{,}0\,\%`$: skoro hod
+- **Za den:** drift $`8/250 = 0\text{,}032\,\%`$, šum $`20/\sqrt{250} \approx 1\text{,}26\,\%`$. Šum je
+  čtyřicetkrát větší. Pravděpodobnost, že akcie za den klesne, je $`49\text{,}0\,\%`$: skoro hod
   mincí.
-- **Za rok:** drift $`8\,\%`$, šum $`20\,\%`$, pravděpodobnost ztráty $`34{,}5\,\%`$.
-- **Za 25 let:** drift $`200\,\%`$, šum $`100\,\%`$, pravděpodobnost ztráty $`2{,}3\,\%`$.
+- **Za rok:** drift $`8\,\%`$, šum $`20\,\%`$, pravděpodobnost ztráty $`34\text{,}5\,\%`$.
+- **Za 25 let:** drift $`200\,\%`$, šum $`100\,\%`$, pravděpodobnost ztráty $`2\text{,}3\,\%`$.
 
-Drift se vyrovná šumu za $(20/8)^2 = 6{,}25$ roku. Proto má smysl sledovat akcie po letech,
+Drift se vyrovná šumu za $(20/8)^2 = 6\text{,}25$ roku. Proto má smysl sledovat akcie po letech,
 a ne po dnech. Denní pohyby jsou skoro čistý šum. (Pravděpodobnosti jsme spočítali z normálního
 rozdělení: ztráta je $X(T) < 0$, tedy $Z < -\mu T/(\sigma\sqrt{T})$, a to je plocha
 $\Phi(-\mu\sqrt{T}/\sigma)$ z lekce 10.)
@@ -246,7 +246,7 @@ Tohle je Einsteinův objev z roku 1905 z druhé strany: **teplo je náhodný poh
 vedení tepla popisuje, jak se rozlézá dav náhodně se strkajících částic, ať jsou to kapky inkoustu
 ve vodě, cukr v neumíchaném čaji, nebo „kousky tepla“ v kovové tyči. Proto se horký střed tyče
 v lekci 9 rozléval do tvaru zvonu. Šířka zvonu (směrodatná odchylka) roste jako $\sqrt{2Dt}$:
-v hliníkové tyči z lekce 9 je to po jedné sekundě asi $1{,}4$ cm a po sto sekundách $14$ cm.
+v hliníkové tyči z lekce 9 je to po jedné sekundě asi $1\text{,}4$ cm a po sto sekundách $14$ cm.
 
 A pro nás nejdůležitější: rovnice pro cenu opce, ke které se dopracujeme v lekci 14, se dá
 převést právě na rovnici vedení tepla. Náhoda, teplo a peníze se potkají v jedné rovnici.
@@ -263,8 +263,8 @@ V programu vyber lekci **11. Brownův pohyb**. Nahoře přepínáš mezi režimy
 Barevné lomené čáry je prvních třicet chodců. Červené čárkované čáry jsou $\pm\sqrt{n}$,
 tečkované $\pm 2\sqrt{n}$: ležaté paraboly, mezi kterými je většina chodců. Vpravo je otočený
 histogram poloh po stém kroku a normální hustota s rozptylem $100$. Simulace dala průměrnou
-polohu $-0{,}054$, rozptyl $103{,}1$ a $`7{,}20\,\%`$ chodců skončilo přesně v nule (teorie $0$,
-$100$ a $`7{,}96\,\%`$). Zkus $1000$ kroků: dav se roztáhne na asi $\pm 32$, jen třikrát víc.
+polohu $-0\text{,}054$, rozptyl $103\text{,}1$ a $`7\text{,}20\,\%`$ chodců skončilo přesně v nule (teorie $0$,
+$100$ a $`7\text{,}96\,\%`$). Zkus $1000$ kroků: dav se roztáhne na asi $\pm 32$, jen třikrát víc.
 
 **2. Zjemňování kroku.** Přepni na *Zjemňování kroku*. Je zvoleno $\Delta x = \sqrt{\Delta t}$
 a $1000$ kroků do času $1$.
@@ -272,7 +272,7 @@ a $1000$ kroků do času $1$.
 ![1000 kroků s Δx = √Δt](img/l11-zjemnovani.png)
 
 Cesty už nevypadají jako lomené čáry, ale jako roztřesené křivky. Rozptyl v čase $1$ je
-$`n\,(\Delta x)^2 = 1`$, simulace s tisícem chodců dala $0{,}9872$. Vpravo je graf rozptylu
+$`n\,(\Delta x)^2 = 1`$, simulace s tisícem chodců dala $0\text{,}9872$. Vpravo je graf rozptylu
 v čase $1$ proti počtu kroků (obě osy logaritmicky). Modrá přímka pro $\Delta x = \sqrt{\Delta t}$
 je vodorovná. Posouvej počet kroků od $1$ do $4096$: cesty jsou čím dál jemněji rozeklané,
 ale rozsah zůstává stejný.
@@ -281,14 +281,14 @@ ale rozsah zůstává stejný.
 
 ![1000 kroků s Δx = Δt](img/l11-zjemnovani-dt.png)
 
-Všechny cesty jsou nalepené na nule. Rozptyl je $1/n = 0{,}001$ (simulace $0{,}0009872$)
+Všechny cesty jsou nalepené na nule. Rozptyl je $1/n = 0\text{,}001$ (simulace $0\text{,}0009872$)
 a s jemnějším krokem dál klesá: oranžová přímka vpravo má sklon $-1$.
 
 **4. Příliš velký krok.** Vyber $\Delta x = \sqrt[4]{\Delta t}$.
 
 ![1000 kroků s Δx = ⁴√Δt](img/l11-zjemnovani-ctvrta.png)
 
-Teď cesty uletí do $\pm 10$ a dál. Rozptyl je $\sqrt{1000} \approx 31{,}62$ (simulace $31{,}22$)
+Teď cesty uletí do $\pm 10$ a dál. Rozptyl je $\sqrt{1000} \approx 31\text{,}62$ (simulace $31\text{,}22$)
 a s jemnějším krokem roste. Všimni si, že ve všech třech obrázcích mají cesty **stejný tvar**:
 program používá stejné hody mincí, jen je pokaždé násobí jinou délkou kroku.
 
@@ -305,9 +305,9 @@ V tabulce je součet čtverců přírůstků přes celou cestu: $1$, přesně d�
 ![Zvětšení 256× v čase a 16× svisle](img/l11-mikroskop-256.png)
 
 Brownův pohyb vypadá pořád stejně rozeklaně, i když je okno $256$-krát užší. Rozpětí cesty
-v okně je $0{,}0888$, tedy řádově $\sqrt{0{,}0039} = 0{,}0625$. Hladká funkce se mezitím
-narovnala do skoro vodorovné čáry. Součet $(\Delta W)^2$ v okně je $0{,}00347$, zhruba šířka okna
-$0{,}0039$.
+v okně je $0\text{,}0888$, tedy řádově $\sqrt{0\text{,}0039} = 0\text{,}0625$. Hladká funkce se mezitím
+narovnala do skoro vodorovné čáry. Součet $(\Delta W)^2$ v okně je $0\text{,}00347$, zhruba šířka okna
+$0\text{,}0039$.
 
 **7. Kalkulový mikroskop.** Zruš zaškrtnutí, takže obě osy se zvětšují stejně ($256\times$), jako
 v lekci 0.
@@ -323,15 +323,15 @@ $`20\,\%`$ ročně. Posuň dobu $T$ na nejkratší hodnotu, jeden obchodní den.
 
 ![Drift 8 % a volatilita 20 % během jednoho dne](img/l11-drift-den.png)
 
-Černá čára driftu je skoro vodorovná ($`0{,}032\,\%`$), cesty se rozlézají o $`\pm 1{,}26\,\%`$
-a nahoru i dolů jich jde zhruba stejně. Pravděpodobnost ztráty $`49{,}0\,\%`$.
+Černá čára driftu je skoro vodorovná ($`0\text{,}032\,\%`$), cesty se rozlézají o $`\pm 1\text{,}26\,\%`$
+a nahoru i dolů jich jde zhruba stejně. Pravděpodobnost ztráty $`49\text{,}0\,\%`$.
 
 **9. Drift a šum za 25 let.** Posuň dobu na $25$ let.
 
 ![Drift 8 % a volatilita 20 % během 25 let](img/l11-drift-25.png)
 
 Teď jasně vede drift: černá čára stoupá na $`200\,\%`$, pás $\pm 2\sigma\sqrt{t}$ se rozevírá jen jako
-odmocnina a skoro všechny cesty skončily v plusu. Pravděpodobnost ztráty $`2{,}3\,\%`$. Zkus
+odmocnina a skoro všechny cesty skončily v plusu. Pravděpodobnost ztráty $`2\text{,}3\,\%`$. Zkus
 volatilitu $`40\,\%`$: drift se vyrovná šumu až za $25$ let.
 
 ## Kontrolní otázky
@@ -387,8 +387,8 @@ nebo šum?
 
 <details><summary>Řešení</summary>
 
-Šum. Drift a šum se vyrovnají až za $(20/8)^2 = 6{,}25$ roku. Za týden ($1/52$ roku) je drift
-asi $`0{,}15\,\%`$ a šum $`20/\sqrt{52} \approx 2{,}8\,\%`$.
+Šum. Drift a šum se vyrovnají až za $(20/8)^2 = 6\text{,}25$ roku. Za týden ($1/52$ roku) je drift
+asi $`0\text{,}15\,\%`$ a šum $`20/\sqrt{52} \approx 2\text{,}8\,\%`$.
 
 </details>
 
@@ -431,7 +431,7 @@ Střední hodnota je $0$ (tabulka je souměrná). Rozptyl:
 \frac{16 \cdot 1 + 4 \cdot 4 + 0 \cdot 6 + 4 \cdot 4 + 16 \cdot 1}{16} = \frac{64}{16} = 4.
 ```
 
-Přesně $n = 4$, jak říká pravidlo. Návrat do nuly má pravděpodobnost $`6/16 = 37{,}5\,\%`$.
+Přesně $n = 4$, jak říká pravidlo. Návrat do nuly má pravděpodobnost $`6/16 = 37\text{,}5\,\%`$.
 
 </details>
 
@@ -460,7 +460,7 @@ $390$ minut)?
 
 Podíl je $\sqrt{\Delta t}/\Delta t = 1/\sqrt{\Delta t}$.
 
-Den: $\sqrt{250} \approx 15{,}8$.
+Den: $\sqrt{250} \approx 15\text{,}8$.
 
 Minuta: $`\Delta t = 1/(250 \cdot 390) = 1/97\,500`$, podíl $`\sqrt{97\,500} \approx 312`$.
 
@@ -496,7 +496,7 @@ přesně polovina $\partial^2 p/\partial x^2$.
 
 </details>
 
-**5. Cukr v čaji.** Molekuly cukru se ve vodě pohybují náhodně s $D \approx 5{,}2 \cdot 10^{-6}\
+**5. Cukr v čaji.** Molekuly cukru se ve vodě pohybují náhodně s $D \approx 5\text{,}2 \cdot 10^{-6}\
 \mathrm{cm^2/s}$. Typická vzdálenost, kam se dostanou za čas $t$, je $\sqrt{2Dt}$. Jak dlouho
 trvá, než se cukr bez míchání rozšíří o $1$ cm?
 
@@ -505,7 +505,7 @@ trvá, než se cukr bez míchání rozšíří o $1$ cm?
 Z $\sqrt{2Dt} = 1$ cm je
 
 ```math
-t = \frac{1}{2D} = \frac{1}{2 \cdot 5{,}2 \cdot 10^{-6}} \approx 96\,000\ \text{s} \approx 27\ \text{hodin}.
+t = \frac{1}{2D} = \frac{1}{2 \cdot 5\text{,}2 \cdot 10^{-6}} \approx 96\,000\ \text{s} \approx 27\ \text{hodin}.
 ```
 
 Na $2$ cm by to bylo čtyřikrát déle, skoro pět dní. Náhodný pohyb je na velké vzdálenosti
@@ -516,20 +516,20 @@ skutečnosti trochu pomáhá i proudění teplé vody, takže to neumíchaný č
 
 **6. Jak dlouho držet akcie.** Akcie má drift $`\mu = 8\,\%`$ a volatilitu $`\sigma = 20\,\%`$
 ročně a změnu ceny bereme jako $X(T) = \mu T + \sigma W(T)$. Jak dlouho ji musíš držet, aby
-pravděpodobnost ztráty klesla pod $`5\,\%`$? (Z tabulek: $\Phi(-1{,}645) = 0{,}05$.)
+pravděpodobnost ztráty klesla pod $`5\,\%`$? (Z tabulek: $\Phi(-1\text{,}645) = 0\text{,}05$.)
 
 <details><summary>Řešení</summary>
 
 Ztráta je $X(T) < 0$, tedy $Z < -\mu\sqrt{T}/\sigma$. Pravděpodobnost je $\Phi(-\mu\sqrt{T}/\sigma)$
-a ta je pod $`5\,\%`$, když $\mu\sqrt{T}/\sigma \ge 1{,}645$:
+a ta je pod $`5\,\%`$, když $\mu\sqrt{T}/\sigma \ge 1\text{,}645$:
 
 ```math
-\sqrt{T} \ge \frac{1{,}645 \cdot 20}{8} = 4{,}11,
+\sqrt{T} \ge \frac{1\text{,}645 \cdot 20}{8} = 4\text{,}11,
 \qquad
-T \ge 16{,}9\ \text{roku}.
+T \ge 16\text{,}9\ \text{roku}.
 ```
 
-V programu nastav dobu $16{,}9$ roku a ověř, že pravděpodobnost ztráty je $`5{,}0\,\%`$. (Ve
+V programu nastav dobu $16\text{,}9$ roku a ověř, že pravděpodobnost ztráty je $`5\text{,}0\,\%`$. (Ve
 skutečném světě je to složitější: volatilita se mění, drift nikdo nezná přesně a vliv má
 i inflace. Řád velikosti ale sedí.)
 

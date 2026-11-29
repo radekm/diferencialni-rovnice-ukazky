@@ -33,7 +33,7 @@ P(\text{šestka}) = \frac16.
 ```
 
 Jev, který nastane vždycky, má pravděpodobnost $1$, jev, který nenastane nikdy, $0$. Často se
-pravděpodobnost píše v procentech: $`\tfrac16 \approx 16{,}7\,\%`$.
+pravděpodobnost píše v procentech: $`\tfrac16 \approx 16\text{,}7\,\%`$.
 
 Dvě pravidla zvládnou skoro všechno:
 
@@ -73,7 +73,7 @@ součet dvou kostek, zisk ze sázky, cena akcie za rok. Značíme je velkými p�
 
 Ptejme se: kolik v průměru padne na kostce? Při $6000$ hodech padne každé číslo zhruba
 $1000$-krát, takže součet všech hodů je asi $`1000 \cdot (1 + 2 + \cdots + 6) = 21\,000`$
-a průměr na hod $`21\,000/6000 = 3{,}5`$. Obecně:
+a průměr na hod $`21\,000/6000 = 3\text{,}5`$. Obecně:
 
 > **Definice (střední hodnota).** Nabývá-li $X$ hodnot $x_1, x_2, \ldots$ s pravděpodobnostmi
 > $p_1, p_2, \ldots$, je její střední hodnota
@@ -86,11 +86,11 @@ a průměr na hod $`21\,000/6000 = 3{,}5`$. Obecně:
 
 ($E$ je z anglického *expected value*, „očekávaná hodnota“. Střední hodnotu značíme taky $\mu$,
 řecké „mí“.) Pro kostku $E[X] = 1 \cdot \tfrac16 + 2 \cdot \tfrac16 + \cdots + 6 \cdot \tfrac16
-= 3{,}5$. Všimni si, že $3{,}5$ na kostce padnout nemůže. Střední hodnota není „nejčastější
+= 3\text{,}5$. Všimni si, že $3\text{,}5$ na kostce padnout nemůže. Střední hodnota není „nejčastější
 výsledek“, je to těžiště.
 
 **Spravedlivá cena.** Hra: hodíš kostkou a dostaneš tolik korun, kolik padlo. Kolik je
-rozumné za jednu hru zaplatit? Hraješ-li mnohokrát, dostaneš v průměru $3{,}5$ Kč na hru.
+rozumné za jednu hru zaplatit? Hraješ-li mnohokrát, dostaneš v průměru $3\text{,}5$ Kč na hru.
 Kdo platí $4$ Kč, v dlouhém běhu prodělává $50$ haléřů na hru, a kdo nabízí hru za $3$ Kč,
 prodělává on. **Spravedlivá cena** sázky je její střední hodnota. Kasino si vždy nastaví cenu
 o kousek výš, a proto při milionech her vydělá jistě, i když jednotlivé hry prohrává. K této
@@ -104,12 +104,12 @@ myšlence se vrátíme u opcí.
 > ```
 
 Je to jen přerovnání součtu, platí to vždy, i když $X$ a $Y$ spolu souvisí. Součet dvou kostek
-má střední hodnotu $3{,}5 + 3{,}5 = 7$, součet deseti kostek $35$. Výhra „dvojnásobek hodu
-mínus jedna koruna“ má střední hodnotu $2 \cdot 3{,}5 - 1 = 6$ Kč.
+má střední hodnotu $3\text{,}5 + 3\text{,}5 = 7$, součet deseti kostek $35$. Výhra „dvojnásobek hodu
+mínus jedna koruna“ má střední hodnotu $2 \cdot 3\text{,}5 - 1 = 6$ Kč.
 
 ## 10.3 Rozptyl a směrodatná odchylka
 
-Střední hodnota neříká všechno. Hra „dostaneš $3{,}5$ Kč“ a hra „dostaneš $0$ nebo $7$ Kč podle
+Střední hodnota neříká všechno. Hra „dostaneš $3\text{,}5$ Kč“ a hra „dostaneš $0$ nebo $7$ Kč podle
 mince“ mají stejnou střední hodnotu, ale ta druhá je mnohem **rizikovější**. Potřebujeme měřit,
 jak moc výsledek kolísá kolem střední hodnoty $\mu$.
 
@@ -127,21 +127,21 @@ Kladné a záporné odchylky se vyruší. Proto odchylky umocníme na druhou, ab
 > Rozptyl je střední hodnota čtverce odchylky. Směrodatná odchylka $\sigma$ (řecké „sigma“) je
 > jeho odmocnina a má stejné jednotky jako $X$.
 
-**Kostka.** Odchylky od $3{,}5$ jsou $-2{,}5;\ -1{,}5;\ -0{,}5;\ 0{,}5;\ 1{,}5;\ 2{,}5$, jejich čtverce
-$6{,}25;\ 2{,}25;\ 0{,}25;\ 0{,}25;\ 2{,}25;\ 6{,}25$. Součet je $17{,}5$, každý má pravděpodobnost
+**Kostka.** Odchylky od $3\text{,}5$ jsou $-2\text{,}5;\ -1\text{,}5;\ -0\text{,}5;\ 0\text{,}5;\ 1\text{,}5;\ 2\text{,}5$, jejich čtverce
+$6\text{,}25;\ 2\text{,}25;\ 0\text{,}25;\ 0\text{,}25;\ 2\text{,}25;\ 6\text{,}25$. Součet je $17\text{,}5$, každý má pravděpodobnost
 $\tfrac16$:
 
 ```math
-\mathrm{Var}[X] = \frac{17{,}5}{6} = \frac{35}{12} \approx 2{,}917,
+\mathrm{Var}[X] = \frac{17\text{,}5}{6} = \frac{35}{12} \approx 2\text{,}917,
 \qquad
-\sigma \approx 1{,}708.
+\sigma \approx 1\text{,}708.
 ```
 
-Kostka se tedy od $3{,}5$ odchyluje typicky asi o $1{,}7$.
+Kostka se tedy od $3\text{,}5$ odchyluje typicky asi o $1\text{,}7$.
 
 **Zkratka.** Roznásob $(X - \mu)^2 = X^2 - 2\mu X + \mu^2$ a použij linearitu:
 $`\mathrm{Var}[X] = E[X^2] - 2\mu\,E[X] + \mu^2 = E[X^2] - \mu^2`$. Pro kostku je
-$E[X^2] = (1 + 4 + 9 + 16 + 25 + 36)/6 = 91/6 \approx 15{,}17$ a rozptyl $91/6 - 12{,}25 = 35/12$.
+$E[X^2] = (1 + 4 + 9 + 16 + 25 + 36)/6 = 91/6 \approx 15\text{,}17$ a rozptyl $91/6 - 12\text{,}25 = 35/12$.
 Sedí.
 
 **Mince.** Veličina $+1$ (panna) nebo $-1$ (orel), každé s pravděpodobností $\tfrac12$, má
@@ -188,7 +188,7 @@ odchylky ne**.
 > ```
 
 Sto hodů mincí $\pm 1$: součet má střední hodnotu $0$ a odchylku $\sqrt{100} = 10$, ne $100$.
-Deset kostek: rozptyl $10 \cdot 35/12 \approx 29{,}17$, odchylka $\approx 5{,}40$. Celkový součet
+Deset kostek: rozptyl $10 \cdot 35/12 \approx 29\text{,}17$, odchylka $\approx 5\text{,}40$. Celkový součet
 roste jako $n$, ale jeho kolísání jen jako $\sqrt{n}$. Tohle pravidlo je klíč ke zbytku učebnice.
 
 ## 10.4 Zákon velkých čísel
@@ -201,7 +201,7 @@ $\tfrac1n \cdot n\mu = \mu$ a směrodatnou odchylku
 ```
 
 Čím víc hodů, tím těsněji se průměr drží střední hodnoty. Pro kostku je po $100$ hodech
-odchylka průměru $1{,}708/10 \approx 0{,}17$, po $`10\,000`$ hodech $0{,}017$.
+odchylka průměru $1\text{,}708/10 \approx 0\text{,}17$, po $`10\,000`$ hodech $0\text{,}017$.
 
 > **Zákon velkých čísel.** Průměr mnoha nezávislých opakování se blíží ke střední hodnotě.
 > Odchylka klesá jako $\sigma/\sqrt{n}$: stokrát víc pokusů dá desetkrát přesnější průměr.
@@ -249,9 +249,9 @@ doprava, tedy hodí mincí. Na dně se nahromadí do tvaru zvonu.
 
 Kostka má šest možných výsledků. Co ale „náhodné číslo mezi $0$ a $1$“, kde každá hodnota je
 stejně možná? Takové **spojité** veličiny mají nekonečně mnoho hodnot a pravděpodobnost každé
-jednotlivé hodnoty je nula. Šance, že padne přesně $0{,}5$ (a ne třeba $`0{,}500\,000\,1`$), je
-nulová. Smysl mají jen otázky na **intervaly**: s jakou pravděpodobností padne číslo mezi $0{,}2$
-a $0{,}5$? Zjevně $0{,}3$, protože je to $`30\,\%`$ délky.
+jednotlivé hodnoty je nula. Šance, že padne přesně $0\text{,}5$ (a ne třeba $`0\text{,}500\,000\,1`$), je
+nulová. Smysl mají jen otázky na **intervaly**: s jakou pravděpodobností padne číslo mezi $0\text{,}2$
+a $0\text{,}5$? Zjevně $0\text{,}3$, protože je to $`30\,\%`$ délky.
 
 Tady přichází infinitezimální pohled. Rozložíme osu na nekonečně krátké úseky $[x, x + dx]$.
 Pravděpodobnost, že veličina padne do takového úseku, je nekonečně malá a úměrná $dx$:
@@ -294,11 +294,11 @@ E[X] = \int_0^1 x\,dx = \Big[\tfrac12 x^2\Big]_0^1 = \frac12,
 ```math
 \mathrm{Var}[X] = \int_0^1 \left(x - \tfrac12\right)^2 dx
 = \left[\tfrac13\left(x - \tfrac12\right)^3\right]_0^1
-= \frac{1}{24} + \frac{1}{24} = \frac{1}{12} \approx 0{,}0833.
+= \frac{1}{24} + \frac{1}{24} = \frac{1}{12} \approx 0\text{,}0833.
 ```
 
 (Primitivní funkci jsme uhodli a ověřili derivací, jako v lekci 2.) Směrodatná odchylka je
-$\sqrt{1/12} \approx 0{,}2887$.
+$\sqrt{1/12} \approx 0\text{,}2887$.
 
 Součet dvanácti takových čísel má tedy střední hodnotu $6$ a rozptyl $12 \cdot \tfrac{1}{12} = 1$.
 Podle centrální limitní věty je skoro normální. Dřív se tímhle trikem na počítačích vyráběla
@@ -316,7 +316,7 @@ Zvonová křivka z oddílu 10.5 má přesný vzorec:
 
 Rozeber si ho. Exponent $-(x - \mu)^2/(2\sigma^2)$ je nejvyšší (nula) v $x = \mu$, takže tam je
 vrchol. Na obě strany souměrně klesá, a protože je v něm čtverec, klesá $f$ velmi rychle:
-ve vzdálenosti $3\sigma$ je hustota už jen $`e^{-4{,}5} \approx 1\,\%`$ vrcholu. Číslo $\sigma$
+ve vzdálenosti $3\sigma$ je hustota už jen $`e^{-4\text{,}5} \approx 1\,\%`$ vrcholu. Číslo $\sigma$
 určuje šířku zvonu. Zlomek před exponenciálou zajistí, že plocha pod celou křivkou je přesně
 $1$. (Proč tam je zrovna $\sqrt{2\pi}$, se ukazuje chytrým trikem s integrálem přes rovinu, který
 vynecháme. Program plochu ověří numericky.)
@@ -331,17 +331,17 @@ Dřív se hodnoty hledaly v tabulkách, dnes je počítač spočítá jako souč
 Nejdůležitější hodnoty si zapamatuj:
 
 > **Pravidlo 68–95–99,7.** Normálně rozdělená veličina padne
-> - do $\mu \pm \sigma$ s pravděpodobností asi $`68{,}3\,\%`$,
-> - do $\mu \pm 2\sigma$ asi $`95{,}4\,\%`$,
-> - do $\mu \pm 3\sigma$ asi $`99{,}7\,\%`$.
+> - do $\mu \pm \sigma$ s pravděpodobností asi $`68\text{,}3\,\%`$,
+> - do $\mu \pm 2\sigma$ asi $`95\text{,}4\,\%`$,
+> - do $\mu \pm 3\sigma$ asi $`99\text{,}7\,\%`$.
 
 Odchylka o víc než tři sigmy je tedy vzácná: zhruba jednou za $370$ pokusů.
 
 **Příklad: IQ.** Výsledky IQ testů se přepočítávají tak, aby měly normální rozdělení
 s $\mu = 100$ a $\sigma = 15$. Kolik lidí má IQ nad $130$? Hodnota $130$ je o dvě sigmy nad
-středem. Mezi $\pm 2\sigma$ leží $`95{,}4\,\%`$ a zbytek se dělí souměrně na dva chvosty, takže nad
-$130$ je asi $`4{,}6/2 = 2{,}3\,\%`$ lidí (přesněji $`2{,}28\,\%`$). Nad $145$ (tři sigmy) jen
-$`0{,}13\,\%`$.
+středem. Mezi $\pm 2\sigma$ leží $`95\text{,}4\,\%`$ a zbytek se dělí souměrně na dva chvosty, takže nad
+$130$ je asi $`4\text{,}6/2 = 2\text{,}3\,\%`$ lidí (přesněji $`2\text{,}28\,\%`$). Nad $145$ (tři sigmy) jen
+$`0\text{,}13\,\%`$.
 
 Ještě jedna vlastnost, kterou budeme potřebovat: **součet nezávislých normálních veličin je zase
 normální**, se sečtenými středními hodnotami a sečtenými rozptyly. Rozptyly se sčítají
@@ -396,7 +396,7 @@ $`10\,000`$ opakování.
 
 Modré sloupce jsou podíly jednotlivých čísel, tmavé body přesná pravděpodobnost $\tfrac16$.
 Sloupce nejsou úplně stejně vysoké, protože $`10\,000`$ hodů není nekonečno. V tabulce vpravo
-je střední hodnota simulace $3{,}506$ (teorie $3{,}5$) a rozptyl $2{,}902$ (teorie $2{,}917$).
+je střední hodnota simulace $3\text{,}506$ (teorie $3\text{,}5$) a rozptyl $2\text{,}902$ (teorie $2\text{,}917$).
 Červená normální křivka sem zatím vůbec nepatří. Zkus kliknout na *Nové semínko*: sloupce se
 trochu změní, teorie ne.
 
@@ -404,24 +404,24 @@ trochu změní, teorie ne.
 
 ![Histogram součtu dvou kostek](img/l10-kostky-2.png)
 
-Trojúhelník s vrcholem v sedmičce, jak jsme spočítali. Rozptyl je dvakrát větší ($5{,}833$),
-směrodatná odchylka jen $\sqrt2$-krát ($2{,}415$). Červená křivka už tvar zhruba vystihuje.
+Trojúhelník s vrcholem v sedmičce, jak jsme spočítali. Rozptyl je dvakrát větší ($5\text{,}833$),
+směrodatná odchylka jen $\sqrt2$-krát ($2\text{,}415$). Červená křivka už tvar zhruba vystihuje.
 
 **3. Deset kostek.** Nastav $n = 10$.
 
 ![Histogram součtu deseti kostek](img/l10-kostky-10.png)
 
 Zvon. Body přesných pravděpodobností leží skoro přesně na normální křivce. Simulace dala
-střední hodnotu $35{,}04$ a rozptyl $29{,}59$ (teorie $35$ a $29{,}17$). V pásu $\pm 1\sigma$
-je $`68{,}5\,\%`$ simulovaných součtů, přesně $`68{,}7\,\%`$, téměř podle pravidla 68–95–99,7.
+střední hodnotu $35\text{,}04$ a rozptyl $29\text{,}59$ (teorie $35$ a $29\text{,}17$). V pásu $\pm 1\sigma$
+je $`68\text{,}5\,\%`$ simulovaných součtů, přesně $`68\text{,}7\,\%`$, téměř podle pravidla 68–95–99,7.
 
 **4. Sto mincí.** Vyber pokus *mince* a $n = 100$.
 
 ![Histogram součtu sta hodů mincí](img/l10-mince-100.png)
 
 Součty jsou jen sudá čísla od $-100$ do $100$ (sloupce mají šířku $2$), ale prakticky všechny
-leží mezi $-30$ a $30$. Směrodatná odchylka je $10$ (simulace $10{,}02$), ne $100$: pravidlo
-odmocniny. V pásu $\pm 1\sigma$ je ale $`72{,}9\,\%`$, ne $`68{,}3\,\%`$. To proto, že do pásu
+leží mezi $-30$ a $30$. Směrodatná odchylka je $10$ (simulace $10\text{,}02$), ne $100$: pravidlo
+odmocniny. V pásu $\pm 1\sigma$ je ale $`72\text{,}9\,\%`$, ne $`68\text{,}3\,\%`$. To proto, že do pásu
 počítáme i krajní součty $-10$ a $10$, a každý z nich nese asi $`5\,\%`$ pravděpodobnosti. Spojitá
 křivka takové „schody“ nemá. Zkus $n = 1$, $2$, $5$, $20$ a sleduj, jak se ze dvou sloupců
 stává zvon.
@@ -430,7 +430,7 @@ stává zvon.
 
 ![Histogram součtu dvanácti rovnoměrných čísel](img/l10-rovnomerne-12.png)
 
-Střední hodnota $6$ a rozptyl $1$ (simulace $5{,}99$ a $0{,}9915$). Histogram sedí na normální
+Střední hodnota $6$ a rozptyl $1$ (simulace $5\text{,}99$ a $0\text{,}9915$). Histogram sedí na normální
 křivce, i když jednotlivé sčítance mají „plochou“ hustotu. Zkus $n = 1$ (plochý obdélník),
 $n = 2$ (trojúhelník) a $n = 3$. Pak vyber *normální číslo (Box–Muller)*: tam je histogram
 zvonový už pro $n = 1$.
@@ -440,9 +440,9 @@ zvonový už pro $n = 1$.
 ![Běžící průměr pěti řad po 10 000 hodech](img/l10-prumer.png)
 
 Pět barevných čar je pět řad hodů kostkou. Každá ukazuje průměr dosavadních hodů, vodorovná osa
-je logaritmická (lekce 8). Zpočátku průměry divoce skáčou (po deseti hodech $3{,}4$ až $4{,}3$),
-pak se sbíhají k $3{,}5$ (po $`10\,000`$ hodech $3{,}459$ až $3{,}528$). Červené čárkované čáry
-jsou $3{,}5 \pm 2\sigma/\sqrt{n}$: pás, do kterého by měl průměr padnout asi v $`95\,\%`$ případů.
+je logaritmická (lekce 8). Zpočátku průměry divoce skáčou (po deseti hodech $3\text{,}4$ až $4\text{,}3$),
+pak se sbíhají k $3\text{,}5$ (po $`10\,000`$ hodech $3\text{,}459$ až $3\text{,}528$). Červené čárkované čáry
+jsou $3\text{,}5 \pm 2\sigma/\sqrt{n}$: pás, do kterého by měl průměr padnout asi v $`95\,\%`$ případů.
 Zužuje se jako $1/\sqrt{n}$.
 
 **7. Plocha pod normální křivkou.** Přepni na *Normální rozdělení*. Je nastaveno standardní
@@ -450,15 +450,15 @@ rozdělení a interval od $-1$ do $1$.
 
 ![Standardní normální rozdělení, plocha mezi −1 a 1](img/l10-normalni.png)
 
-Vybarvená plocha je $`68{,}27\,\%`$. Klikni na $\pm 2\sigma$ ($`95{,}45\,\%`$) a $\pm 3\sigma$
-($`99{,}73\,\%`$). Měň $\mu$ a $\sigma$: křivka se posouvá a roztahuje, ale plocha v pásu
-$\mu \pm \sigma$ zůstává pořád stejná. Všimni si i výšky vrcholu $0{,}3989 = 1/\sqrt{2\pi}$.
+Vybarvená plocha je $`68\text{,}27\,\%`$. Klikni na $\pm 2\sigma$ ($`95\text{,}45\,\%`$) a $\pm 3\sigma$
+($`99\text{,}73\,\%`$). Měň $\mu$ a $\sigma$: křivka se posouvá a roztahuje, ale plocha v pásu
+$\mu \pm \sigma$ zůstává pořád stejná. Všimni si i výšky vrcholu $0\text{,}3989 = 1/\sqrt{2\pi}$.
 
 **8. IQ.** Klikni na *IQ* a nastav $a = 130$ a $b = +\infty$.
 
 ![Normální rozdělení IQ, podíl nad 130](img/l10-iq.png)
 
-Nad $130$ je $`2{,}28\,\%`$ plochy. Zkus $a = 145$ ($`0{,}13\,\%`$) a interval od $85$ do $115$.
+Nad $130$ je $`2\text{,}28\,\%`$ plochy. Zkus $a = 145$ ($`0\text{,}13\,\%`$) a interval od $85$ do $115$.
 
 ## Kontrolní otázky
 
@@ -467,11 +467,11 @@ Nad $130$ je $`2{,}28\,\%`$ plochy. Zkus $a = 145$ ($`0{,}13\,\%`$) a interval o
 <details><summary>Řešení</summary>
 
 Součet $4$ dají dvojice $(1,3)$, $(2,2)$ a $(3,1)$, tedy $3$ z $36$ stejně pravděpodobných
-dvojic: $`P = 3/36 = 1/12 \approx 8{,}3\,\%`$.
+dvojic: $`P = 3/36 = 1/12 \approx 8\text{,}3\,\%`$.
 
 </details>
 
-**2.** Střední hodnota hodu kostkou je $3{,}5$, ale to nikdy nepadne. Co tedy znamená?
+**2.** Střední hodnota hodu kostkou je $3\text{,}5$, ale to nikdy nepadne. Co tedy znamená?
 
 <details><summary>Řešení</summary>
 
@@ -502,18 +502,18 @@ hodů? A o kolik jejich průměr?
 
 <details><summary>Řešení</summary>
 
-Součet: $`\sqrt{10\,000} = 100`$. Průměr: $`100/10\,000 = 0{,}01`$. Stokrát víc hodů dá
+Součet: $`\sqrt{10\,000} = 100`$. Průměr: $`100/10\,000 = 0\text{,}01`$. Stokrát víc hodů dá
 desetkrát větší kolísání součtu, ale desetkrát menší kolísání průměru.
 
 </details>
 
-**6.** Jaká je pravděpodobnost, že náhodné číslo z $[0, 1]$ bude přesně $0{,}5$? A že bude
-mezi $0{,}25$ a $0{,}5$?
+**6.** Jaká je pravděpodobnost, že náhodné číslo z $[0, 1]$ bude přesně $0\text{,}5$? A že bude
+mezi $0\text{,}25$ a $0\text{,}5$?
 
 <details><summary>Řešení</summary>
 
-Přesně $0{,}5$: nula. Mezi $0{,}25$ a $0{,}5$: plocha pod hustotou $f = 1$ na intervalu délky
-$0{,}25$, tedy $0{,}25$.
+Přesně $0\text{,}5$: nula. Mezi $0\text{,}25$ a $0\text{,}5$: plocha pod hustotou $f = 1$ na intervalu délky
+$0\text{,}25$, tedy $0\text{,}25$.
 
 </details>
 
@@ -522,7 +522,7 @@ výsledků je mezi $30$ a $70$?
 
 <details><summary>Řešení</summary>
 
-$30$ a $70$ jsou $\mu \pm 2\sigma$, takže asi $`95{,}4\,\%`$.
+$30$ a $70$ jsou $\mu \pm 2\sigma$, takže asi $`95\text{,}4\,\%`$.
 
 </details>
 
@@ -547,19 +547,19 @@ Aspoň jedna šestka je opačný jev k „žádná šestka“. Ve čtyřech nez�
 pravděpodobnost žádné šestky $(5/6)^4$ (pravidlo násobení), takže
 
 ```math
-P_a = 1 - \left(\frac56\right)^4 = 1 - \frac{625}{1296} \approx 0{,}5177.
+P_a = 1 - \left(\frac56\right)^4 = 1 - \frac{625}{1296} \approx 0\text{,}5177.
 ```
 
 Dvojice šestek má pravděpodobnost $1/36$, žádná dvojice ve $24$ hodech $(35/36)^{24}$:
 
 ```math
-P_b = 1 - \left(\frac{35}{36}\right)^{24} \approx 0{,}4914.
+P_b = 1 - \left(\frac{35}{36}\right)^{24} \approx 0\text{,}4914.
 ```
 
 Rytíř sázel na jev a vyhrál, když jev nastal. První sázka vychází o kousek přes $`50\,\%`$,
 druhá o kousek pod. De Méré uvažoval, že šance na šestku je $1/6$ a čtyři hody dají „$4/6$“,
 šance na dvě šestky $1/36$ a $24$ hodů „$24/36$“, tedy taky $4/6$. Pravděpodobnosti jevů, které
-mohou nastat zároveň, se ale nesčítají. Rozdíl mezi $`51{,}8\,\%`$ a $`49{,}1\,\%`$ si de Méré
+mohou nastat zároveň, se ale nesčítají. Rozdíl mezi $`51\text{,}8\,\%`$ a $`49\text{,}1\,\%`$ si de Méré
 všiml jen díky tomu, že hrál opravdu hodně.
 
 </details>
@@ -572,26 +572,26 @@ všiml jen díky tomu, že hrál opravdu hodně.
 Spravedlivá cena je střední hodnota výhry:
 
 ```math
-E[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6} \approx 15{,}17\ \text{Kč}.
+E[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6} \approx 15\text{,}17\ \text{Kč}.
 ```
 
-Kdežto $(E[X])^2 = 3{,}5^2 = 12{,}25$ Kč. Rozdíl je přesně rozptyl:
-$E[X^2] - (E[X])^2 = 35/12 \approx 2{,}92$ Kč. „Druhá mocnina průměru“ není „průměr druhých
+Kdežto $(E[X])^2 = 3\text{,}5^2 = 12\text{,}25$ Kč. Rozdíl je přesně rozptyl:
+$E[X^2] - (E[X])^2 = 35/12 \approx 2\text{,}92$ Kč. „Druhá mocnina průměru“ není „průměr druhých
 mocnin“. Kolísání výhru zvyšuje, protože velké hody se umocněním zvětší víc, než se malé zmenší.
 Tenhle rozdíl, způsobený rozptylem, bude hlavním hrdinou Itôova lemmatu v lekci 12.
 
 </details>
 
 **3. Kolik hodů?** Kolikrát musíš hodit kostkou, aby měl průměr hodů směrodatnou odchylku
-nejvýš $0{,}01$?
+nejvýš $0\text{,}01$?
 
 <details><summary>Řešení</summary>
 
-Odchylka průměru je $\sigma/\sqrt{n}$ s $\sigma^2 = 35/12$. Chceme $\sigma/\sqrt{n} \le 0{,}01$,
-tedy $\sigma^2/n \le 0{,}0001$:
+Odchylka průměru je $\sigma/\sqrt{n}$ s $\sigma^2 = 35/12$. Chceme $\sigma/\sqrt{n} \le 0\text{,}01$,
+tedy $\sigma^2/n \le 0\text{,}0001$:
 
 ```math
-n \ge \frac{35/12}{0{,}0001} \approx 29\,167.
+n \ge \frac{35/12}{0\text{,}0001} \approx 29\,167.
 ```
 
 Na každé další desetinné místo přesnosti potřebuješ stokrát víc hodů. Proto jsou simulace
@@ -640,7 +640,7 @@ přímo najít.
 </details>
 
 **6. Normální přiblížení jednoho součtu.** Sto hodů mincí $\pm 1$: přesná pravděpodobnost
-součtu $0$ (padesát panen a padesát orlů) je asi $`7{,}96\,\%`$. Odhadni ji z normálního
+součtu $0$ (padesát panen a padesát orlů) je asi $`7\text{,}96\,\%`$. Odhadni ji z normálního
 rozdělení. (Návod: sousední možné součty jsou od sebe vzdálené $2$.)
 
 <details><summary>Řešení</summary>
@@ -650,10 +650,10 @@ odpovídá ploše sloupce šířky $2$ (od $-1$ do $1$) pod hustotou, tedy zhrub
 krát šířka:
 
 ```math
-P(\text{součet } 0) \approx 2 \cdot \frac{1}{10\sqrt{2\pi}} = \frac{2}{25{,}07} \approx 0{,}0798.
+P(\text{součet } 0) \approx 2 \cdot \frac{1}{10\sqrt{2\pi}} = \frac{2}{25\text{,}07} \approx 0\text{,}0798.
 ```
 
-Normální přiblížení dá $`7{,}98\,\%`$ proti přesným $`7{,}96\,\%`$. Všimni si, že i nejpravděpodobnější
+Normální přiblížení dá $`7\text{,}98\,\%`$ proti přesným $`7\text{,}96\,\%`$. Všimni si, že i nejpravděpodobnější
 součet má jen asi osmiprocentní šanci. Že padne přesně padesát panen ze sta, je spíš
 výjimka.
 
@@ -673,7 +673,7 @@ výjimka.
 - Spojitá veličina má **hustotu** $f$: $`P(x \le X \le x + dx) = f(x)\,dx`$
   a $`P(a \le X \le b) = \int_a^b f(x)\,dx`$ je plocha pod křivkou.
 - **Normální rozdělení:** $f(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-(x - \mu)^2/(2\sigma^2)}$.
-  V $\mu \pm \sigma$, $\mu \pm 2\sigma$, $\mu \pm 3\sigma$ leží $68{,}3$, $95{,}4$ a $`99{,}7\,\%`$.
+  V $\mu \pm \sigma$, $\mu \pm 2\sigma$, $\mu \pm 3\sigma$ leží $68\text{,}3$, $95\text{,}4$ a $`99\text{,}7\,\%`$.
   $X = \mu + \sigma Z$.
 - Počítač používá **pseudonáhodná čísla** se **semínkem**. Normální čísla dává Box–Mullerova
   metoda.

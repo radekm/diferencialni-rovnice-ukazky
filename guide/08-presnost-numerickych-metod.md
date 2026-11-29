@@ -17,7 +17,7 @@ A nakonec uvidíme, že metoda může úplně selhat, i když řešení samo je 
 Tu budeme potřebovat hned v lekci 9.
 
 Ve všech příkladech budeme řešit rovnici $dy/dt = y$ s $y(0) = 1$ do času $t = 1$. Přesná
-hodnota je $y(1) = e \approx 2{,}71828$, takže chybu umíme spočítat přesně.
+hodnota je $y(1) = e \approx 2\text{,}71828$, takže chybu umíme spočítat přesně.
 
 ## 8.1 Proč se Euler mýlí
 
@@ -78,10 +78,10 @@ S desetkrát kratším krokem je chyba skoro přesně desetkrát menší.
 
 ## 8.3 Logaritmické měřítko
 
-Jak porovnat chyby, které se liší o mnoho řádů (třeba $0{,}1$ a $`0{,}000\,000\,000\,1`$)? Na
+Jak porovnat chyby, které se liší o mnoho řádů (třeba $0\text{,}1$ a $`0\text{,}000\,000\,000\,1`$)? Na
 obyčejné ose by byly všechny malé chyby nalepené na nule. Pomůže **logaritmické měřítko**: na
 ose neneseme číslo, ale jeho logaritmus. Použijeme dekadický logaritmus $\log_{10}$: je to
-exponent, na který musíme umocnit deset ($\log_{10} 1000 = 3$, $\log_{10} 0{,}01 = -2$). Na ose
+exponent, na který musíme umocnit deset ($\log_{10} 1000 = 3$, $\log_{10} 0\text{,}01 = -2$). Na ose
 jsou pak čísla $\ldots, 10^{-2}, 10^{-1}, 10^0, 10^1, \ldots$ ve stejných vzdálenostech: každý
 dílek znamená **desetkrát víc**.
 
@@ -98,8 +98,8 @@ To je rovnice **přímky** v proměnných $\log_{10} h$ a $\log_{10}(\text{chyba
 > přímka se sklonem $p$. Řád se dá z grafu přečíst jako sklon.
 
 Ze dvou měření se sklon spočítá jako „o kolik řádů klesla chyba“ děleno „o kolik řádů klesl
-krok“. U Eulera: z $0{,}01347$ na $0{,}001358$ je pokles o $\log_{10}(0{,}01347/0{,}001358)
-\approx 0{,}996$ řádu, krok klesl o jeden řád, sklon je asi $1$.
+krok“. U Eulera: z $0\text{,}01347$ na $0\text{,}001358$ je pokles o $\log_{10}(0\text{,}01347/0\text{,}001358)
+\approx 0\text{,}996$ řádu, krok klesl o jeden řád, sklon je asi $1$.
 
 ## 8.4 Heunova metoda
 
@@ -118,7 +118,7 @@ německý matematik Karl Heun v roce 1900.
 
 Lichoběžník se od skutečné plochy pod (mírně zakřiveným) grafem sklonu liší mnohem méně než
 obdélník a Heunova metoda je **řádu 2**: desetkrát kratší krok, stokrát menší chyba. Pro
-$dy/dt = y$ s deseti kroky je chyba $0{,}0042$, se stem kroků $`0{,}000\,045`$. Za to platí
+$dy/dt = y$ s deseti kroky je chyba $0\text{,}0042$, se stem kroků $`0\text{,}000\,045`$. Za to platí
 dvojnásobnou cenou: v každém kroku spočítá pravou stranu $f$ dvakrát.
 
 ## 8.5 Runge–Kutta 4. řádu
@@ -145,7 +145,7 @@ u Simpsona):
 Každý sklon se počítá z odhadu, který dal ten předchozí: $k_2$ jde Eulerem do poloviny kroku
 se sklonem $k_1$, $k_3$ znovu do poloviny, ale už s lepším sklonem $k_2$, a $k_4$ až na konec
 se sklonem $k_3$. Metoda je **řádu 4**: desetkrát kratší krok, **desettisíckrát** menší chyba.
-Pro $dy/dt = y$ s deseti kroky je chyba jen $`0{,}000\,002`$.
+Pro $dy/dt = y$ s deseti kroky je chyba jen $`0\text{,}000\,002`$.
 
 Metodu vymysleli němečtí matematici Carl Runge (1895) a Martin Wilhelm Kutta (1901) a dodnes
 je to nejpoužívanější „obyčejná“ metoda na řešení diferenciálních rovnic. Právě ji program
@@ -163,8 +163,8 @@ Vyplatí se to? Srovnáme chyby pro $dy/dt = y$ v čase $1$:
 | 10 | 0,1245 | 0,004201 | 0,000002084 |
 | 100 | 0,01347 | 0,00004497 | 0,0000000002246 |
 
-A teď férově, se stejnou cenou **40 výpočtů $f$**: Euler s 40 kroky má chybu $0{,}0332$,
-Heun s 20 kroky $0{,}00109$, RK4 s 10 kroky $`0{,}000\,002\,08`$. Za stejnou práci je RK4
+A teď férově, se stejnou cenou **40 výpočtů $f$**: Euler s 40 kroky má chybu $0\text{,}0332$,
+Heun s 20 kroky $0\text{,}00109$, RK4 s 10 kroky $`0\text{,}000\,002\,08`$. Za stejnou práci je RK4
 šestnáct tisíckrát přesnější než Euler. Vyšší řád se vyplácí ohromně.
 
 **Kde to přestane fungovat.** Počítač si čísla pamatuje jen s přesností asi 16 platných
@@ -182,9 +182,9 @@ a tam zůstane (v čase $1$ je $2 \cdot 10^{-9}$). Eulerův krok s délkou $h$ j
 y_{n+1} = y_n + h\,(-20\,y_n) = (1 - 20h)\,y_n.
 ```
 
-Každý krok tedy hodnotu vynásobí číslem $1 - 20h$. Pro $h = 0{,}125$ je to $-1{,}5$: hodnota
+Každý krok tedy hodnotu vynásobí číslem $1 - 20h$. Pro $h = 0\text{,}125$ je to $-1\text{,}5$: hodnota
 v každém kroku změní znaménko a zvětší se o polovinu. Po osmi krocích (v čase $1$) je
-$y = (-1{,}5)^8 \approx 25{,}63$ místo $`0{,}000\,000\,002`$. Metoda **vybuchla**.
+$y = (-1\text{,}5)^8 \approx 25\text{,}63$ místo $`0\text{,}000\,000\,002`$. Metoda **vybuchla**.
 
 > **Pravidlo (stabilita Eulerovy metody).** Pro rovnici $`dy/dt = -k\,y`$ s $k > 0$ dává Eulerova
 > metoda rozumný výsledek jen pro $|1 - k h| < 1$, tedy pro krok
@@ -195,9 +195,9 @@ $y = (-1{,}5)^8 \approx 25{,}63$ místo $`0{,}000\,000\,002`$. Metoda **vybuchla
 >
 > Pro delší krok se chyba v každém kroku zvětšuje a výpočet je **nestabilní**.
 
-Pro $k = 20$ je hranice $h = 0{,}1$. Heunova metoda má pro tuhle rovnici stejnou hranici
-($h = 0{,}125$ dá dokonce $48{,}62$), RK4 o něco širší (asi $h < 0{,}139$; s $h = 0{,}125$
-vyjde $0{,}0313$, nepřesné, ale aspoň malé).
+Pro $k = 20$ je hranice $h = 0\text{,}1$. Heunova metoda má pro tuhle rovnici stejnou hranici
+($h = 0\text{,}125$ dá dokonce $48\text{,}62$), RK4 o něco širší (asi $h < 0\text{,}139$; s $h = 0\text{,}125$
+vyjde $0\text{,}0313$, nepřesné, ale aspoň malé).
 
 Zrádné je, že nestabilita nemá nic společného s tím, jak zajímavé je řešení. Rovnice s velkým
 $k$ (rychle odumírající složkou) nutí k malým krokům po celou dobu výpočtu, i když se řešení
@@ -210,13 +210,13 @@ nesmyslně skákat nahoru a dolů.
 V programu vyber lekci **8. Přesnost numerických metod**. Nahoře přepínáš mezi režimy
 *Porovnání metod* a *Chyba a délka kroku*.
 
-**1. Porovnání metod.** Je zvolena rovnice $dy/dt = y$ s krokem $0{,}25$ (4 kroky).
+**1. Porovnání metod.** Je zvolena rovnice $dy/dt = y$ s krokem $0\text{,}25$ (4 kroky).
 
 ![Euler, Heun a RK4 s krokem 0,25](img/l08-porovnani.png)
 
-Černá křivka je přesné řešení $e^t$. Červená Eulerova lomená čára zaostává (chyba $0{,}277$),
-oranžová Heunova je skoro na křivce (chyba $0{,}0234$) a modrá RK4 je od přesného řešení
-k nerozeznání (chyba $7{,}19 \cdot 10^{-5}$). V tabulce je i počet výpočtů pravé strany:
+Černá křivka je přesné řešení $e^t$. Červená Eulerova lomená čára zaostává (chyba $0\text{,}277$),
+oranžová Heunova je skoro na křivce (chyba $0\text{,}0234$) a modrá RK4 je od přesného řešení
+k nerozeznání (chyba $7\text{,}19 \cdot 10^{-5}$). V tabulce je i počet výpočtů pravé strany:
 4, 8 a 16. Zkus zmenšovat krok a sleduj, jak rychle se chyby zmenšují.
 
 **2. Chyba a délka kroku.** Přepni na režim *Chyba a délka kroku*.
@@ -224,18 +224,18 @@ k nerozeznání (chyba $7{,}19 \cdot 10^{-5}$). V tabulce je i počet výpočtů
 ![Chyba v závislosti na kroku, logaritmické osy](img/l08-chyba-log.png)
 
 Obě osy jsou logaritmické. Každá metoda je přímka: Euler se sklonem $1$, Heun $2$, RK4 $4$.
-V tabulce vpravo je sklon spočítaný z 10 a 100 kroků: $0{,}97$, $1{,}97$ a $3{,}97$. RK4 při
+V tabulce vpravo je sklon spočítaný z 10 a 100 kroků: $0\text{,}97$, $1\text{,}97$ a $3\text{,}97$. RK4 při
 krocích pod $10^{-3}$ narazí na podlahu kolem $10^{-14}$: tam už chybu neurčuje metoda, ale
 zaokrouhlování. Zkus stejný graf pro rovnici $dy/dt = t - y$: sklony vyjdou stejně.
 
 **3. Nestabilita.** Přepni zpět na *Porovnání metod*, vyber rovnici $`dy/dt = -20\,y`$ a krok
-$0{,}125$.
+$0\text{,}125$.
 
 ![Eulerova metoda na dy/dt = −20y s krokem 0,125](img/l08-nestabilita.png)
 
-Euler skáče nahoru a dolů čím dál víc (v čase 1 je na $25{,}63$), Heun uletí nahoru ($48{,}62$)
-a jen RK4 zůstane rozumně u nuly. Posuň krok pod $0{,}1$: Euler se uklidní. Při kroku přesně
-$0{,}1$ je faktor $1 - 20h = -1$ a hodnota jen přeskakuje mezi $1$ a $-1$.
+Euler skáče nahoru a dolů čím dál víc (v čase 1 je na $25\text{,}63$), Heun uletí nahoru ($48\text{,}62$)
+a jen RK4 zůstane rozumně u nuly. Posuň krok pod $0\text{,}1$: Euler se uklidní. Při kroku přesně
+$0\text{,}1$ je faktor $1 - 20h = -1$ a hodnota jen přeskakuje mezi $1$ a $-1$.
 
 ## Kontrolní otázky
 
@@ -305,35 +305,35 @@ naopak víc zaokrouhlování.
 
 <details><summary>Řešení</summary>
 
-Pro $h < 2/5 = 0{,}4$.
+Pro $h < 2/5 = 0\text{,}4$.
 
 </details>
 
 ## Cvičení
 
 **1.** Spočítej ručně jeden krok Heunovy metody pro $dy/dt = y$ z bodu $y(0) = 1$ s krokem
-$h = 0{,}5$. Porovnej s Eulerem a s přesnou hodnotou $e^{0{,}5}$.
+$h = 0\text{,}5$. Porovnej s Eulerem a s přesnou hodnotou $e^{0\text{,}5}$.
 
 <details><summary>Řešení</summary>
 
-$k_1 = f(0, 1) = 1$. Prediktor $\tilde y = 1 + 0{,}5 \cdot 1 = 1{,}5$. Sklon na konci
-$k_2 = f(0{,}5;\ 1{,}5) = 1{,}5$. Krok:
+$k_1 = f(0, 1) = 1$. Prediktor $\tilde y = 1 + 0\text{,}5 \cdot 1 = 1\text{,}5$. Sklon na konci
+$k_2 = f(0\text{,}5;\ 1\text{,}5) = 1\text{,}5$. Krok:
 
 ```math
-y = 1 + 0{,}5 \cdot \frac{1 + 1{,}5}{2} = 1{,}625.
+y = 1 + 0\text{,}5 \cdot \frac{1 + 1\text{,}5}{2} = 1\text{,}625.
 ```
 
-Euler dá $1{,}5$, přesně je $e^{0{,}5} \approx 1{,}6487$. Chyba Heuna je $0{,}024$, Eulera
-$0{,}149$, šestkrát větší, i s jediným krokem.
+Euler dá $1\text{,}5$, přesně je $e^{0\text{,}5} \approx 1\text{,}6487$. Chyba Heuna je $0\text{,}024$, Eulera
+$0\text{,}149$, šestkrát větší, i s jediným krokem.
 
 </details>
 
-**2.** Neznámá metoda dala s krokem $0{,}2$ chybu $0{,}08$ a s krokem $0{,}1$ chybu $0{,}005$.
+**2.** Neznámá metoda dala s krokem $0\text{,}2$ chybu $0\text{,}08$ a s krokem $0\text{,}1$ chybu $0\text{,}005$.
 Jakého je řádu?
 
 <details><summary>Řešení</summary>
 
-Poloviční krok zmenšil chybu $0{,}08/0{,}005 = 16$-krát. Z $2^p = 16$ je $p = 4$. Je to metoda
+Poloviční krok zmenšil chybu $0\text{,}08/0\text{,}005 = 16$-krát. Z $2^p = 16$ je $p = 4$. Je to metoda
 4. řádu, nejspíš RK4.
 
 </details>
@@ -343,12 +343,12 @@ kolik kroků potřebuje Euler a kolik RK4.
 
 <details><summary>Řešení</summary>
 
-**Euler:** chyba $\approx C/N$, ze 1000 kroků $C \approx 1000 \cdot 0{,}001358 = 1{,}358$.
-Pro chybu $10^{-6}$ je potřeba $N \approx 1{,}358 / 10^{-6} \approx 1{,}36$ milionu kroků.
+**Euler:** chyba $\approx C/N$, ze 1000 kroků $C \approx 1000 \cdot 0\text{,}001358 = 1\text{,}358$.
+Pro chybu $10^{-6}$ je potřeba $N \approx 1\text{,}358 / 10^{-6} \approx 1\text{,}36$ milionu kroků.
 
-**RK4:** chyba $\approx C/N^4$, z 10 kroků $C \approx 2{,}084 \cdot 10^{-6} \cdot 10^4 =
-0{,}02084$. Z $C/N^4 = 10^{-6}$ je $`N^4 \approx 20\,840`$, $N \approx 12$. (Přesně: s 12 kroky
-vyjde $1{,}02 \cdot 10^{-6}$, takže stačí 13.)
+**RK4:** chyba $\approx C/N^4$, z 10 kroků $C \approx 2\text{,}084 \cdot 10^{-6} \cdot 10^4 =
+0\text{,}02084$. Z $C/N^4 = 10^{-6}$ je $`N^4 \approx 20\,840`$, $N \approx 12$. (Přesně: s 12 kroky
+vyjde $1\text{,}02 \cdot 10^{-6}$, takže stačí 13.)
 
 Milion a třičtvrtě výpočtů $f$ proti zhruba padesáti. Proto nikdo nepočítá Eulerem.
 
@@ -359,8 +359,8 @@ $10^{-4}$? Jaký nejdelší krok smí mít Euler a kolik kroků potřebuje do č
 
 <details><summary>Řešení</summary>
 
-$e^{-1000 t} < 10^{-4}$ pro $t > \ln(10^4)/1000 \approx 0{,}0092$. Za necelou setinu sekundy je
-po všem. Euler ale potřebuje $h < 2/1000 = 0{,}002$ po celou dobu, takže do času $1$ musí udělat
+$e^{-1000 t} < 10^{-4}$ pro $t > \ln(10^4)/1000 \approx 0\text{,}0092$. Za necelou setinu sekundy je
+po všem. Euler ale potřebuje $h < 2/1000 = 0\text{,}002$ po celou dobu, takže do času $1$ musí udělat
 víc než 500 kroků, z nichž skoro všechny počítají nulu. To je podstata tuhosti.
 
 </details>
@@ -373,7 +373,7 @@ dlouhé kroky (vpravo v grafu)?
 
 Pro $dy/dt = t - y$ jsou sklony zase zhruba $1$, $2$ a $4$: řád je vlastnost metody, ne rovnice.
 Pro $`dy/dt = -20\,y`$ jsou přímky vlevo (krátké kroky) stejně skloněné, ale vpravo, pro kroky
-nad $0{,}1$, chyba Eulera i Heuna prudce vyletí nahoru. Tam je metoda nestabilní a řád nic
+nad $0\text{,}1$, chyba Eulera i Heuna prudce vyletí nahoru. Tam je metoda nestabilní a řád nic
 neznamená: vztah chyba $\approx C h^p$ platí jen pro dost krátké kroky.
 
 </details>
@@ -402,8 +402,8 @@ x_{\text{nový}}^2 + y_{\text{nový}}^2 = (x^2 + y^2)\left[\left(1 - \frac{h^2}{
 = (x^2 + y^2)\left(1 + \frac{h^4}{4}\right).
 ```
 
-S krokem $0{,}1$ je to $`1{,}000\,025`$ za krok a za celou otáčku (63 kroků) vzroste vzdálenost
-jen asi $1{,}0008$-krát, proti $1{,}368$-krát u Eulera.
+S krokem $0\text{,}1$ je to $`1\text{,}000\,025`$ za krok a za celou otáčku (63 kroků) vzroste vzdálenost
+jen asi $1\text{,}0008$-krát, proti $1\text{,}368$-krát u Eulera.
 
 </details>
 

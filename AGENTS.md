@@ -106,8 +106,11 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
   markdownovou escape sekvenci a místo úzké mezery `\,` zobrazí čárku. V blocích ` ```math `
   se nic měnit nemusí. Hlídá to test `guide_check`.
 - Násobení se v učebnici zapisuje tak, že činitelé stojí vedle sebe, oddělení úzkou mezerou `\,`
-  ($`k\,y`$, $`f(x)\,dx`$). Středová tečka `\cdot` se dává mezi čísla ($2 \cdot 3{,}5$) a tam,
+  ($`k\,y`$, $`f(x)\,dx`$). Středová tečka `\cdot` se dává mezi čísla ($2 \cdot 3\text{,}5$) a tam,
   kde by bez ní zápis nebyl jasný.
+- Desetinná čárka ve vzorcích se píše `\text{,}` (`0\text{,}05`). Obvyklý trik `{,}` na GitHubu
+  nefunguje: MathJax 3 za čárku i tak přidá mezeru a vypadá to jako „0, 05“. Hlídá to test
+  `guide_check`.
 - GitHub nepovoluje makro `\operatorname`. Názvy funkcí a operátorů se píšou přes `\mathrm`
   (`\mathrm{Var}[X]`, `\mathrm{arctg}`).
 - Jeden soubor na lekci: `guide/NN-nazev-bez-diakritiky.md`. Obsah je v `guide/README.md`.

@@ -154,8 +154,8 @@ T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{m}{k}}.
   vyrovná.
 
 **Příklad.** Závaží $m = 1$ kg na pružině s tuhostí $k = 4$ N/m. Pak $\omega = 2$ a perioda
-$T = \pi \approx 3{,}14$ s. Když závaží vytáhneme o $0{,}2$ m a pustíme z klidu, je
-$x(t) = 0{,}2\cos(2t)$. Po půl periodě je v $-0{,}2$ m (na druhé straně), po celé zpátky.
+$T = \pi \approx 3\text{,}14$ s. Když závaží vytáhneme o $0\text{,}2$ m a pustíme z klidu, je
+$x(t) = 0\text{,}2\cos(2t)$. Po půl periodě je v $-0\text{,}2$ m (na druhé straně), po celé zpátky.
 
 **Historická poznámka.** Podle legendy si devatenáctiletý Galileo Galilei v roce 1583 v katedrále
 v Pise všiml, že lustr houpající se ve větru se kýve pořád stejně dlouho, ať je rozkmit velký
@@ -202,10 +202,10 @@ energie je v pružině; v rovnovážné poloze je pružina volná a všechna ene
 neměnná veličina, jakou jsme v lekci 5 hledali u dravce a kořisti, a její vrstevnice jsou ty
 elipsy.
 
-**Příklad.** Závaží z předchozího příkladu vytažené o $0{,}2$ m má energii
-$\tfrac12 \cdot 4 \cdot 0{,}2^2 = 0{,}08$ J. Při průchodu rovnováhou je to všechno pohybová
-energie: $\tfrac12 \cdot 1 \cdot v^2 = 0{,}08$, takže $v = 0{,}4$ m/s. To je největší rychlost,
-kterou závaží má, a souhlasí se vzorcem: $`x_0\,\omega = 0{,}2 \cdot 2 = 0{,}4`$.
+**Příklad.** Závaží z předchozího příkladu vytažené o $0\text{,}2$ m má energii
+$\tfrac12 \cdot 4 \cdot 0\text{,}2^2 = 0\text{,}08$ J. Při průchodu rovnováhou je to všechno pohybová
+energie: $\tfrac12 \cdot 1 \cdot v^2 = 0\text{,}08$, takže $v = 0\text{,}4$ m/s. To je největší rychlost,
+kterou závaží má, a souhlasí se vzorcem: $`x_0\,\omega = 0\text{,}2 \cdot 2 = 0\text{,}4`$.
 
 ## 7.6 Tlumení
 
@@ -243,12 +243,12 @@ $`c_{\text{krit}} = 2\sqrt{k\,m}`$. Pro naše závaží ($m = 1$, $k = 4$) je $c
 **Silné tlumení** ($c > c_{\text{krit}}$). Charakteristická rovnice má dva záporné kořeny
 $\lambda_1, \lambda_2$ a řešení je $x = C_1 e^{\lambda_1 t} + C_2 e^{\lambda_2 t}$: součet dvou
 rozpadů z lekce 3. Závaží nekmitá, plíží se k rovnováze. Pro $c = 10$ jsou kořeny
-$\lambda = -5 \pm \sqrt{21}$, tedy $-0{,}417$ a $-9{,}583$. Rychlý člen brzy zmizí a zbude
-pomalý, $e^{-0{,}417 t}$: závaží se do rovnováhy vrací dlouho, jako by se brodilo medem.
+$\lambda = -5 \pm \sqrt{21}$, tedy $-0\text{,}417$ a $-9\text{,}583$. Rychlý člen brzy zmizí a zbude
+pomalý, $e^{-0\text{,}417 t}$: závaží se do rovnováhy vrací dlouho, jako by se brodilo medem.
 
 **Kritické tlumení** ($c = c_{\text{krit}}$). Kvadratická rovnice má jediný (dvojnásobný) kořen
 $\lambda = -c/(2m)$. Druhé řešení je pak $`t\,e^{\lambda t}`$ (ověříš v cvičení 3). Pro
-$c = 4$ a závaží vytažené o $0{,}2$ m z klidu vyjde $`x = (0{,}2 + 0{,}4\,t)\,e^{-2t}`$.
+$c = 4$ a závaží vytažené o $0\text{,}2$ m z klidu vyjde $`x = (0\text{,}2 + 0\text{,}4\,t)\,e^{-2t}`$.
 
 **Slabé tlumení** ($c < c_{\text{krit}}$). Diskriminant je záporný a charakteristická rovnice
 nemá žádné reálné řešení. (Kdo zná komplexní čísla, ví, že tu jsou komplexní kořeny; my je
@@ -263,10 +263,10 @@ x(t) = e^{-\alpha t}\big(A\cos(\omega_d t) + B\sin(\omega_d t)\big),
 ```
 
 (ověříš v cvičení 4). Je to harmonické kmitání vynásobené rozpadem $e^{-\alpha t}$ z lekce 3.
-Ve fázové rovině je to spirála z lekce 5. Pro $c = 0{,}4$: $\alpha = 0{,}2$,
-$\omega_d = \sqrt{4 - 0{,}04} \approx 1{,}99$, perioda $2\pi/\omega_d \approx 3{,}157$ s (o kousek
-delší než bez tlumení). Za každou periodu klesne rozkmit na $e^{-0{,}2 \cdot 3{,}157} \approx
-0{,}532$, skoro na polovinu, a po deseti sekundách je obálka kmitů $`0{,}2\,e^{-2} \approx 0{,}027`$ m.
+Ve fázové rovině je to spirála z lekce 5. Pro $c = 0\text{,}4$: $\alpha = 0\text{,}2$,
+$\omega_d = \sqrt{4 - 0\text{,}04} \approx 1\text{,}99$, perioda $2\pi/\omega_d \approx 3\text{,}157$ s (o kousek
+delší než bez tlumení). Za každou periodu klesne rozkmit na $e^{-0\text{,}2 \cdot 3\text{,}157} \approx
+0\text{,}532$, skoro na polovinu, a po deseti sekundách je obálka kmitů $`0\text{,}2\,e^{-2} \approx 0\text{,}027`$ m.
 
 **K čemu je to dobré.** Kolo auta je závaží na pružině. Bez tlumičů by auto po každém výmolu
 dlouho poskakovalo. Se silným tlumením by kolo po přejetí hrbolu nestihlo včas sjet zpátky na
@@ -282,39 +282,39 @@ V programu vyber lekci **7. Kmitání**. Nahoře je animace (stěna, pružina, z
 graf polohy v čase a vpravo fázová rovina (poloha, rychlost). Tlačítkem *Spustit* se animace
 rozběhne; posuvníkem *čas t* můžeš čas posouvat ručně.
 
-**1. Kmitání bez tlumení.** Je nastaveno $m = 1$ kg, $k = 4$ N/m, bez tlumení, $x(0) = 0{,}2$ m,
-$v(0) = 0$ a čas $0{,}6$ s.
+**1. Kmitání bez tlumení.** Je nastaveno $m = 1$ kg, $k = 4$ N/m, bez tlumení, $x(0) = 0\text{,}2$ m,
+$v(0) = 0$ a čas $0\text{,}6$ s.
 
 ![Závaží na pružině bez tlumení](img/l07-pruzina.png)
 
-Závaží je v poloze $0{,}0725$ m a pohybuje se doleva. Červená šipka je síla pružiny: míří
-k rovnováze (čárkovaná čára). Graf polohy je kosinusovka s periodou $3{,}142$ s, ve fázové
-rovině obíhá bod po elipse. Energie je pořád $0{,}08$ J. V tabulce si všimni, že poloha spočítaná
+Závaží je v poloze $0\text{,}0725$ m a pohybuje se doleva. Červená šipka je síla pružiny: míří
+k rovnováze (čárkovaná čára). Graf polohy je kosinusovka s periodou $3\text{,}142$ s, ve fázové
+rovině obíhá bod po elipse. Energie je pořád $0\text{,}08$ J. V tabulce si všimni, že poloha spočítaná
 numericky a vzorcem z oddílu 7.4 se shoduje.
 
-Spusť animaci. Pak zvětši hmotnost na $4$ kg: perioda vzroste na dvojnásobek ($6{,}283$ s).
+Spusť animaci. Pak zvětši hmotnost na $4$ kg: perioda vzroste na dvojnásobek ($6\text{,}283$ s).
 Zkus i jiný počáteční rozkmit: perioda se nezmění.
 
-**2. Slabé tlumení.** Nastav tlumení na $0{,}4$ kg/s (a vrať hmotnost na $1$ kg).
+**2. Slabé tlumení.** Nastav tlumení na $0\text{,}4$ kg/s (a vrať hmotnost na $1$ kg).
 
 ![Tlumené kmity s c = 0,4 kg/s](img/l07-tlumeni.png)
 
 Kmity se zmenšují a vejdou se do oranžové obálky $`\pm A\,e^{-\alpha t}`$. Ve fázové rovině je
-spirála. Perioda tlumených kmitů je $3{,}157$ s. Na 1 % počátečního rozkmitu (2 mm) se kmity
-zmenší až za $22{,}40$ s. V čase $2$ s má závaží jen polovinu původní energie.
+spirála. Perioda tlumených kmitů je $3\text{,}157$ s. Na 1 % počátečního rozkmitu (2 mm) se kmity
+zmenší až za $22\text{,}40$ s. V čase $2$ s má závaží jen polovinu původní energie.
 
 **3. Kritické tlumení.** Klikni na tlačítko *kritické* (nastaví $c = 4$ kg/s).
 
 ![Kritické tlumení](img/l07-kriticke.png)
 
-Závaží se vrací do rovnováhy bez jediného kmitu, na 1 % za $3{,}32$ s. Trajektorie ve fázové
+Závaží se vrací do rovnováhy bez jediného kmitu, na 1 % za $3\text{,}32$ s. Trajektorie ve fázové
 rovině vede rovnou do počátku.
 
 **4. Silné tlumení.** Nastav tlumení na $10$ kg/s.
 
 ![Silné tlumení](img/l07-silne.png)
 
-Závaží se zase vrací bez kmitů, ale pomalu: na 1 % až za $11{,}14$ s. Silnější tlumič není
+Závaží se zase vrací bez kmitů, ale pomalu: na 1 % až za $11\text{,}14$ s. Silnější tlumič není
 lepší tlumič.
 
 ## Kontrolní otázky
@@ -395,19 +395,19 @@ a závaží bude kmitat s ubývajícím rozkmitem.
 
 ## Cvičení
 
-**1.** Vyřeš $`x'' = -9\,x`$ s $x(0) = 0$, $v(0) = 0{,}6$. Jaký je rozkmit a perioda?
+**1.** Vyřeš $`x'' = -9\,x`$ s $x(0) = 0$, $v(0) = 0\text{,}6$. Jaký je rozkmit a perioda?
 
 <details><summary>Řešení</summary>
 
 $\omega = \sqrt9 = 3$. Podle věty z oddílu 7.4:
 
 ```math
-x(t) = 0 \cdot \cos(3t) + \frac{0{,}6}{3}\sin(3t) = 0{,}2\sin(3t).
+x(t) = 0 \cdot \cos(3t) + \frac{0\text{,}6}{3}\sin(3t) = 0\text{,}2\sin(3t).
 ```
 
-Rozkmit je $0{,}2$, perioda $2\pi/3 \approx 2{,}09$. Závaží startuje z rovnováhy a strčení
-ho vynese do vzdálenosti $0{,}2$. (Kontrola energií: $\tfrac12 v_0^2 = 0{,}18$ a
-$\tfrac12 \cdot 9 \cdot 0{,}2^2 = 0{,}18$, s $m = 1$, $k = 9$.)
+Rozkmit je $0\text{,}2$, perioda $2\pi/3 \approx 2\text{,}09$. Závaží startuje z rovnováhy a strčení
+ho vynese do vzdálenosti $0\text{,}2$. (Kontrola energií: $\tfrac12 v_0^2 = 0\text{,}18$ a
+$\tfrac12 \cdot 9 \cdot 0\text{,}2^2 = 0\text{,}18$, s $m = 1$, $k = 9$.)
 
 </details>
 
@@ -416,7 +416,7 @@ $`k = 25\,000`$ N/m. Jaká je perioda kmitů bez tlumiče? Jaké tlumení by byl
 
 <details><summary>Řešení</summary>
 
-$`\omega = \sqrt{25\,000/250} = \sqrt{100} = 10`$ za sekundu, perioda $T = 2\pi/10 \approx 0{,}628$ s.
+$`\omega = \sqrt{25\,000/250} = \sqrt{100} = 10`$ za sekundu, perioda $T = 2\pi/10 \approx 0\text{,}628$ s.
 Auto bez tlumičů by po výmolu poskakovalo asi třikrát za dvě sekundy. Kritické tlumení:
 $`2\sqrt{25\,000 \cdot 250} = 2\sqrt{6\,250\,000} = 2 \cdot 2500 = 5000`$ kg/s.
 
@@ -442,7 +442,7 @@ x'' + 4x' + 4x = \big[(4t - 4) + 4(1 - 2t) + 4t\big]\,e^{-2t} = 0.
 ```
 
 Počáteční podmínky: $x(0) = 0$, $x'(0) = 1$. Závaží startuje z rovnováhy rychlostí $1$ m/s,
-vyjede kousek doprava (nejdál v $t = 0{,}5$, kde $x' = 0$) a vrátí se bez překmitnutí.
+vyjede kousek doprava (nejdál v $t = 0\text{,}5$, kde $x' = 0$) a vrátí se bez překmitnutí.
 
 </details>
 
@@ -472,23 +472,23 @@ Všechno se vyruší, takže je to řešení. Se sinem místo kosinu to funguje 
 
 </details>
 
-**5. Ladění tlumiče.** V programu nech $m = 1$, $k = 4$, $x(0) = 0{,}2$, $v(0) = 0$ a zkoušej
-tlumení $2$; $3{,}4$; $4$ a $10$ kg/s. Zapiš si dobu ustálení na 1 % z tabulky. Které tlumení
+**5. Ladění tlumiče.** V programu nech $m = 1$, $k = 4$, $x(0) = 0\text{,}2$, $v(0) = 0$ a zkoušej
+tlumení $2$; $3\text{,}4$; $4$ a $10$ kg/s. Zapiš si dobu ustálení na 1 % z tabulky. Které tlumení
 vyhraje? Proč pak říkáme, že kritické tlumení je „nejslabší bez překmitnutí“, a ne
 „nejrychlejší“?
 
 <details><summary>Řešení</summary>
 
-Doby ustálení: $c = 2$: $4{,}39$ s; $c = 3{,}4$: $2{,}23$ s; $c = 4$: $3{,}32$ s; $c = 10$:
-$11{,}14$ s. Vyhraje $c = 3{,}4$, o něco slabší než kritické. Závaží při něm jednou nepatrně
-překmitne (asi o $1{,}26$ mm, to je pod hranicí 1 % = 2 mm), ale k rovnováze dorazí dřív.
+Doby ustálení: $c = 2$: $4\text{,}39$ s; $c = 3\text{,}4$: $2\text{,}23$ s; $c = 4$: $3\text{,}32$ s; $c = 10$:
+$11\text{,}14$ s. Vyhraje $c = 3\text{,}4$, o něco slabší než kritické. Závaží při něm jednou nepatrně
+překmitne (asi o $1\text{,}26$ mm, to je pod hranicí 1 % = 2 mm), ale k rovnováze dorazí dřív.
 Kritické tlumení je hranice, pod kterou se objeví kmity (byť malé); nad ní se závaží vrací čím
 dál pomaleji. Co je „nejlepší“, záleží na tom, kolik překmitnutí jsi ochoten snést.
 
 </details>
 
 **6. Kyvadlo.** Kyvadlo délky $L$ se pro malé výchylky chová jako závaží na pružině s
-$k/m = g/L$, kde $g \approx 9{,}81\ \mathrm{m/s^2}$ je zrychlení, se kterým padají předměty
+$k/m = g/L$, kde $g \approx 9\text{,}81\ \mathrm{m/s^2}$ je zrychlení, se kterým padají předměty
 k zemi (odvození vynecháme). Jak dlouhé musí být kyvadlo, aby jeden kmit tam a zpátky trval
 přesně 2 sekundy (každý kyv na jednu stranu 1 sekundu)?
 
@@ -497,7 +497,7 @@ přesně 2 sekundy (každý kyv na jednu stranu 1 sekundu)?
 $T = 2\pi\sqrt{L/g} = 2$, takže $\sqrt{L/g} = 1/\pi$ a
 
 ```math
-L = \frac{g}{\pi^2} \approx \frac{9{,}81}{9{,}87} \approx 0{,}994\ \text{m}.
+L = \frac{g}{\pi^2} \approx \frac{9\text{,}81}{9\text{,}87} \approx 0\text{,}994\ \text{m}.
 ```
 
 Takovému kyvadlu se říká **sekundové** a je skoro přesně metr dlouhé. Kyvadlové hodiny

@@ -7,7 +7,7 @@
 Diferenciální rovnice mluví jazykem nekonečně malých změn. Rovnice jako
 
 ```math
-\frac{dy}{dt} = 0{,}05\,y
+\frac{dy}{dt} = 0\text{,}05\,y
 ```
 
 neříká, *kolik* je $y$, ale jak rychle se $y$ v každém okamžiku mění. Abychom takovým větám
@@ -25,7 +25,7 @@ Na konci lekce uvidíš, že ten druhý bod je motorem celé učebnice.
 ## 0.1 Nekonečně malá čísla
 
 **Infinitezimál** je číslo, které je větší než nula, ale menší než jakékoli kladné reálné číslo.
-Menší než $0{,}1$, menší než $`0{,}000\,001`$, menší než $10^{-1000}$. Takové číslo mezi reálnými
+Menší než $0\text{,}1$, menší než $`0\text{,}000\,001`$, menší než $10^{-1000}$. Takové číslo mezi reálnými
 čísly není, ale nic nám nebrání ho do počtů přibrat. Stejně jako kdysi matematici přibrali
 záporná čísla nebo odmocninu z $-1$.
 
@@ -100,8 +100,8 @@ reálná čísla:
 | $\Delta x$ | $`2x\,\Delta x`$ | $(\Delta x)^2$ | $`\Delta y = 2x\,\Delta x + (\Delta x)^2`$ |
 |---|---|---|---|
 | $1$ | $2$ | $1$ | $3$ |
-| $0{,}1$ | $0{,}2$ | $0{,}01$ | $0{,}21$ |
-| $0{,}01$ | $0{,}02$ | $0{,}0001$ | $0{,}0201$ |
+| $0\text{,}1$ | $0\text{,}2$ | $0\text{,}01$ | $0\text{,}21$ |
+| $0\text{,}01$ | $0\text{,}02$ | $0\text{,}0001$ | $0\text{,}0201$ |
 
 Při každém zmenšení $\Delta x$ desetkrát se první člen zmenší desetkrát, ale druhý **stokrát**.
 Druhý člen proto v součtu hraje čím dál menší roli. Infinitezimály jsou tenhle trend dotažený
@@ -241,11 +241,11 @@ Pouhým okem to znamená: pro velké $n$ je $(1 + 1/n)^n \approx e$. Ověř si n
 | $n$ | $(1 + 1/n)^n$ |
 |---|---|
 | $1$ | $2$ |
-| $10$ | $2{,}5937$… |
-| $100$ | $2{,}7048$… |
-| $1000$ | $2{,}7169$… |
-| $`1\,000\,000`$ | $2{,}718280$… |
-| $e$ | $2{,}718281$… |
+| $10$ | $2\text{,}5937$… |
+| $100$ | $2\text{,}7048$… |
+| $1000$ | $2\text{,}7169$… |
+| $`1\,000\,000`$ | $2\text{,}718280$… |
+| $e$ | $2\text{,}718281$… |
 
 Stejným postupem (zkus si to v cvičení 4) vyjde i obecnější vzorec
 
@@ -299,24 +299,24 @@ od tečny odchýlila.
 Křivka se od tečny viditelně odchyluje. Tečna předpovídá změnu $2$, skutečná změna je $3$
 a odchylka je $1$.
 
-**2. Zvětšení 10×.** Posuň posuvník *zvětšení* na $10\times$. Krok je teď $\Delta x = 0{,}1$.
+**2. Zvětšení 10×.** Posuň posuvník *zvětšení* na $10\times$. Krok je teď $\Delta x = 0\text{,}1$.
 
 ![Mikroskop se zvětšením 10×](img/l00-mikroskop-10.png)
 
-Mezi křivkou a tečnou je pořád malá mezera, ale sklon sečny $\Delta y / \Delta x = 2{,}1$ je
+Mezi křivkou a tečnou je pořád malá mezera, ale sklon sečny $\Delta y / \Delta x = 2\text{,}1$ je
 už blízko sklonu tečny $2$.
 
-**3. Zvětšení 100×.** Krok $\Delta x = 0{,}01$.
+**3. Zvětšení 100×.** Krok $\Delta x = 0\text{,}01$.
 
 ![Mikroskop se zvětšením 100×](img/l00-mikroskop-100.png)
 
-Křivka a tečna splývají v jednu čáru. Odchylka je jen $0{,}0001$. Shrnuto:
+Křivka a tečna splývají v jednu čáru. Odchylka je jen $0\text{,}0001$. Shrnuto:
 
 | zvětšení | $\Delta x$ | $\Delta y$ | $\Delta y/\Delta x$ | odchylka od tečny |
 |---|---|---|---|---|
 | $1\times$ | $1$ | $3$ | $3$ | $1$ |
-| $10\times$ | $0{,}1$ | $0{,}21$ | $2{,}1$ | $0{,}01$ |
-| $100\times$ | $0{,}01$ | $0{,}0201$ | $2{,}01$ | $0{,}0001$ |
+| $10\times$ | $0\text{,}1$ | $0\text{,}21$ | $2\text{,}1$ | $0\text{,}01$ |
+| $100\times$ | $0\text{,}01$ | $0\text{,}0201$ | $2\text{,}01$ | $0\text{,}0001$ |
 
 Krok se pokaždé zmenší $10\times$, odchylka $100\times$. Poslední řádek tabulky v programu
 („odchylka / $(\Delta x)^2$“) je pořád $1$, což je přesně $\tfrac12 f''(1) = \tfrac12 \cdot 2$.
@@ -325,7 +325,7 @@ Krok se pokaždé zmenší $10\times$, odchylka $100\times$. Poslední řádek t
 
 ![Exponenciála v nule pod mikroskopem](img/l00-exponenciala.png)
 
-Sklon tečny je přesně $1$: to je definice čísla $e$. Sklon sečny je $1{,}005$ a s rostoucím
+Sklon tečny je přesně $1$: to je definice čísla $e$. Sklon sečny je $1\text{,}005$ a s rostoucím
 zvětšením se k $1$ blíží dál.
 
 **5. Experimentuj.** Zkus $y = x^2$ v bodě $x_0 = 0$: tečna je vodorovná a pod mikroskopem
@@ -379,7 +379,7 @@ $\Delta x$? Kolikrát zhruba odchylka křivky od tečny?
 
 <details><summary>Řešení</summary>
 
-Krok se zmenší $100\times$ (z $0{,}1$ na $0{,}001$). Odchylka je úměrná $(\Delta x)^2$,
+Krok se zmenší $100\times$ (z $0\text{,}1$ na $0\text{,}001$). Odchylka je úměrná $(\Delta x)^2$,
 takže se zmenší zhruba $`100^2 = 10\,000\times`$.
 
 </details>
@@ -476,7 +476,7 @@ dy = u\,dv + v\,du = x^2 e^x\,dx + e^x \cdot 2x\,dx = (x^2 + 2x)\,e^x\,dx,
 </details>
 
 **4.** Ukaž, že pro velké $n$ platí $\left(1 + \frac{x}{n}\right)^n \approx e^x$. Pak
-spočítej na kalkulačce $\left(1 + \frac{0{,}05}{12}\right)^{12}$ a porovnej s $e^{0{,}05}$.
+spočítej na kalkulačce $\left(1 + \frac{0\text{,}05}{12}\right)^{12}$ a porovnej s $e^{0\text{,}05}$.
 
 *Nápověda:* napiš $\frac{x}{n} = \frac{1}{m}$ (tedy $n = m x$) a použij $(1 + 1/m)^m \approx e$.
 
@@ -495,9 +495,9 @@ $(1 + 1/m)^m \approx e$, i když to tu nedokazujeme. Pro $x = 0$ jsou obě stran
 Numericky:
 
 ```math
-\left(1 + \frac{0{,}05}{12}\right)^{12} \approx 1{,}051\,162,
+\left(1 + \frac{0\text{,}05}{12}\right)^{12} \approx 1\text{,}051\,162,
 \qquad
-e^{0{,}05} \approx 1{,}051\,271.
+e^{0\text{,}05} \approx 1\text{,}051\,271.
 ```
 
 Liší se až na čtvrtém desetinném místě, přitom $n = 12$ není nijak velké číslo. V lekci 3 uvidíš,
@@ -518,8 +518,8 @@ Program ukáže:
 | zvětšení | $\Delta x$ | $\Delta y$ | odchylka | odchylka / $(\Delta x)^2$ |
 |---|---|---|---|---|
 | $1\times$ | $1$ | $7$ | $4$ | $4$ |
-| $10\times$ | $0{,}1$ | $0{,}331$ | $0{,}031$ | $3{,}1$ |
-| $100\times$ | $0{,}01$ | $0{,}030301$ | $0{,}000301$ | $3{,}01$ |
+| $10\times$ | $0\text{,}1$ | $0\text{,}331$ | $0\text{,}031$ | $3\text{,}1$ |
+| $100\times$ | $0\text{,}01$ | $0\text{,}030301$ | $0\text{,}000301$ | $3\text{,}01$ |
 
 Výpočet: podle cvičení 1 (teď s reálným $\Delta x$, takže nic nezahazujeme) je
 

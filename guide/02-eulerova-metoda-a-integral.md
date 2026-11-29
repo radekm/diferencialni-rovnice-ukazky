@@ -39,17 +39,17 @@ Je to přesně vzorec $`f(x + dx) = f(x) + f'(x)\,dx`$ z lekce 0, jen s konečn�
 nekonečně malého. Proto je výsledek jen přibližný: během kroku se sklon mění, ale Eulerova metoda
 počítá celý krok se sklonem ze začátku.
 
-**Příklad.** Rovnice $dy/dt = y$, počáteční podmínka $y(0) = 1$, krok $\Delta t = 0{,}5$. Kolik
+**Příklad.** Rovnice $dy/dt = y$, počáteční podmínka $y(0) = 1$, krok $\Delta t = 0\text{,}5$. Kolik
 je $y(1)$?
 
-| $n$ | $t_n$ | $y_n$ | sklon $f(t_n, y_n) = y_n$ | další hodnota $y_n + y_n \cdot 0{,}5$ |
+| $n$ | $t_n$ | $y_n$ | sklon $f(t_n, y_n) = y_n$ | další hodnota $y_n + y_n \cdot 0\text{,}5$ |
 |---|---|---|---|---|
-| $0$ | $0$ | $1$ | $1$ | $1{,}5$ |
-| $1$ | $0{,}5$ | $1{,}5$ | $1{,}5$ | $2{,}25$ |
-| $2$ | $1$ | $2{,}25$ | | |
+| $0$ | $0$ | $1$ | $1$ | $1\text{,}5$ |
+| $1$ | $0\text{,}5$ | $1\text{,}5$ | $1\text{,}5$ | $2\text{,}25$ |
+| $2$ | $1$ | $2\text{,}25$ | | |
 
-Eulerova metoda dává $y(1) \approx 2{,}25$. Přesné řešení je $y = e^t$ (lekce 1), takže
-$y(1) = e \approx 2{,}718$. Chyba je asi $0{,}47$, což je hodně.
+Eulerova metoda dává $y(1) \approx 2\text{,}25$. Přesné řešení je $y = e^t$ (lekce 1), takže
+$y(1) = e \approx 2\text{,}718$. Chyba je asi $0\text{,}47$, což je hodně.
 
 Proč Euler výsledek podcenil? Řešení $e^t$ je čím dál strmější. Na začátku každého kroku je
 sklon nejmenší, a Euler s ním počítá celý krok. Každý krok proto trochu zaostane a chyby se
@@ -67,11 +67,11 @@ y(1) \approx (1 + \Delta t)^{1/\Delta t}.
 
 | krok $\Delta t$ | počet kroků | Euler $y(1)$ | chyba $e - y(1)$ |
 |---|---|---|---|
-| $1$ | $1$ | $2$ | $0{,}718$ |
-| $0{,}5$ | $2$ | $2{,}25$ | $0{,}468$ |
-| $0{,}25$ | $4$ | $2{,}441$ | $0{,}277$ |
-| $0{,}1$ | $10$ | $2{,}594$ | $0{,}125$ |
-| $0{,}01$ | $100$ | $2{,}705$ | $0{,}013$ |
+| $1$ | $1$ | $2$ | $0\text{,}718$ |
+| $0\text{,}5$ | $2$ | $2\text{,}25$ | $0\text{,}468$ |
+| $0\text{,}25$ | $4$ | $2\text{,}441$ | $0\text{,}277$ |
+| $0\text{,}1$ | $10$ | $2\text{,}594$ | $0\text{,}125$ |
+| $0\text{,}01$ | $100$ | $2\text{,}705$ | $0\text{,}013$ |
 
 Poznáváš tabulku? Je to $(1 + 1/n)^n$ z lekce 0. Všimni si taky, že když krok zmenšíš
 desetkrát, chyba se zmenší zhruba desetkrát. Chyba Eulerovy metody je úměrná délce kroku.
@@ -185,7 +185,7 @@ pozpátku.
 ```
 
 Pro srovnání součty obdélníčků (s výškou na levém kraji, jako u Eulera): s 10 obdélníčky vyjde
-$0{,}285$, se 100 obdélníčky $0{,}32835$. Pomalu se blíží k $1/3 = 0{,}333\ldots$, kdežto
+$0\text{,}285$, se 100 obdélníčky $0\text{,}32835$. Pomalu se blíží k $1/3 = 0\text{,}333\ldots$, kdežto
 hlavní věta dala přesný výsledek jediným odečtením.
 
 Pro výpočty se zapisuje $F(b) - F(a)$ zkráceně jako $\big[F(t)\big]_a^b$. Tabulka primitivních
@@ -228,18 +228,18 @@ okamžiku nemění, je konstantní. (Auto, jehož rychloměr ukazuje pořád nul
 V programu vyber lekci **2. Eulerova metoda a integrál**. Nahoře přepínáš mezi dvěma režimy.
 
 **1. Eulerova metoda.** V režimu *Eulerova metoda* je zvolená rovnice $dy/dt = y$,
-$y(0) = 1$, čas do $1$ a krok $0{,}5$. Červeně jsou Eulerovy kroky, modře přesné řešení.
+$y(0) = 1$, čas do $1$ a krok $0\text{,}5$. Červeně jsou Eulerovy kroky, modře přesné řešení.
 V tabulce vpravo jsou jednotlivé kroky.
 
 ![Eulerova metoda s krokem 0,5](img/l02-euler-krok-05.png)
 
 Tabulka je stejná jako v oddílu 2.1. Vidíš, jak červená lomená čára za modrou křivkou zaostává.
 
-**2. Menší krok.** Posuň krok na $0{,}1$.
+**2. Menší krok.** Posuň krok na $0\text{,}1$.
 
 ![Eulerova metoda s krokem 0,1](img/l02-euler-krok-01.png)
 
-Lomená čára se k přesnému řešení přiblížila a chyba klesla na $0{,}125$. Zkus krok $0{,}01$:
+Lomená čára se k přesnému řešení přiblížila a chyba klesla na $0\text{,}125$. Zkus krok $0\text{,}01$:
 chyba je asi desetkrát menší. Pak zvětši čas do $5$: chyby se během delší cesty nasčítají
 a jsou mnohem větší.
 
@@ -248,15 +248,15 @@ s deseti obdélníčky.
 
 ![Integrál jako součet deseti obdélníčků](img/l02-integral-10.png)
 
-Součet obdélníčků je $0{,}285$, přesná hodnota $1/3$. Obdélníčky jsou pod křivkou, protože
+Součet obdélníčků je $0\text{,}285$, přesná hodnota $1/3$. Obdélníčky jsou pod křivkou, protože
 funkce roste a výška se bere z levého kraje.
 
 **4. Sto obdélníčků.** Posuň počet obdélníčků na $100$.
 
 ![Integrál jako součet sta obdélníčků](img/l02-integral-100.png)
 
-Obdélníčky skoro dokonale vyplňují plochu pod grafem a součet $0{,}32835$ je od $1/3$ vzdálený
-jen asi o $0{,}005$. Zkus i funkci $\cos t$ na intervalu, kde je část grafu pod osou: obdélníčky
+Obdélníčky skoro dokonale vyplňují plochu pod grafem a součet $0\text{,}32835$ je od $1/3$ vzdálený
+jen asi o $0\text{,}005$. Zkus i funkci $\cos t$ na intervalu, kde je část grafu pod osou: obdélníčky
 pod osou se odečítají.
 
 ## Kontrolní otázky
@@ -281,7 +281,7 @@ sčítají.
 
 </details>
 
-**3.** Eulerova metoda dala chybu $0{,}1$. Jak zhruba zmenšit krok, aby byla chyba $0{,}01$?
+**3.** Eulerova metoda dala chybu $0\text{,}1$. Jak zhruba zmenšit krok, aby byla chyba $0\text{,}01$?
 Kolikrát déle bude výpočet trvat?
 
 <details><summary>Řešení</summary>
@@ -340,26 +340,26 @@ funkci připisuje „$`+\,C`$“.
 ## Cvičení
 
 **1.** Rovnice $dy/dt = t - y$, $y(0) = 2$. Spočítej ručně Eulerovou metodou s krokem
-$\Delta t = 0{,}5$ hodnotu $y(1)$. Porovnej s přesným řešením $y = t - 1 + 3e^{-t}$
-(lekce 1, cvičení 2) a pak v programu zjisti chybu pro krok $0{,}1$.
+$\Delta t = 0\text{,}5$ hodnotu $y(1)$. Porovnej s přesným řešením $y = t - 1 + 3e^{-t}$
+(lekce 1, cvičení 2) a pak v programu zjisti chybu pro krok $0\text{,}1$.
 
 <details><summary>Řešení</summary>
 
-| $n$ | $t_n$ | $y_n$ | sklon $t_n - y_n$ | $y_{n+1} = y_n + \text{sklon} \cdot 0{,}5$ |
+| $n$ | $t_n$ | $y_n$ | sklon $t_n - y_n$ | $y_{n+1} = y_n + \text{sklon} \cdot 0\text{,}5$ |
 |---|---|---|---|---|
 | $0$ | $0$ | $2$ | $-2$ | $2 - 1 = 1$ |
-| $1$ | $0{,}5$ | $1$ | $-0{,}5$ | $1 - 0{,}25 = 0{,}75$ |
-| $2$ | $1$ | $0{,}75$ | | |
+| $1$ | $0\text{,}5$ | $1$ | $-0\text{,}5$ | $1 - 0\text{,}25 = 0\text{,}75$ |
+| $2$ | $1$ | $0\text{,}75$ | | |
 
-Euler dává $y(1) \approx 0{,}75$. Přesně je $y(1) = 0 + 3e^{-1} \approx 1{,}1036$, takže chyba
-je asi $0{,}354$.
+Euler dává $y(1) \approx 0\text{,}75$. Přesně je $y(1) = 0 + 3e^{-1} \approx 1\text{,}1036$, takže chyba
+je asi $0\text{,}354$.
 
 ![Eulerova metoda pro dy/dt = t − y](img/l02-euler-t-minus-y.png)
 
 I tady Euler výsledek podcenil, tentokrát z jiného důvodu: řešení na začátku prudce klesá,
 ale klesání se postupně zmírňuje, kdežto Euler celý první krok klesá s počátečním sklonem $-2$
-a dostane se příliš nízko. S krokem $0{,}1$ dá
-program $y(1) \approx 1{,}0460$ a chyba klesne na $0{,}058$, zhruba šestkrát míň při pětkrát
+a dostane se příliš nízko. S krokem $0\text{,}1$ dá
+program $y(1) \approx 1\text{,}0460$ a chyba klesne na $0\text{,}058$, zhruba šestkrát míň při pětkrát
 menším kroku.
 
 </details>
@@ -423,7 +423,7 @@ $f(t) = t$ od $-2$ do $2$ a zapiš součty obdélníčků pro $n = 4$ a $n = 100
 Plocha nad osou (trojúhelník mezi $0$ a $2$) je $2$, plocha pod osou (mezi $-2$ a $0$) je taky
 $2$, ale počítá se záporně. Dohromady $0$.
 
-Program ukáže $-2$ pro $n = 4$ a $-0{,}08$ pro $n = 100$. Součty jsou záporné, protože
+Program ukáže $-2$ pro $n = 4$ a $-0\text{,}08$ pro $n = 100$. Součty jsou záporné, protože
 obdélníčky berou výšku z levého kraje, kde je rostoucí funkce menší. S rostoucím $n$ se
 blíží k nule.
 

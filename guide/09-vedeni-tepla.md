@@ -34,8 +34,8 @@ u(x, t).
 ```
 
 Je to **funkce dvou proměnných**: dosadíš dvě čísla (místo a čas) a dostaneš jedno číslo
-(teplotu). Třeba $u(2{,}5;\ 5) = 54{,}5$ znamená, že $2{,}5$ cm od levého konce je v páté
-sekundě teplota $`54{,}5\,^\circ\mathrm{C}`$. (Dvě čísla v závorce oddělujeme středníkem, aby se
+(teplotu). Třeba $u(2\text{,}5;\ 5) = 54\text{,}5$ znamená, že $2\text{,}5$ cm od levého konce je v páté
+sekundě teplota $`54\text{,}5\,^\circ\mathrm{C}`$. (Dvě čísla v závorce oddělujeme středníkem, aby se
 nepletla s desetinnou čárkou.)
 
 Jak si takovou funkci představit? Pomohou dva pohledy:
@@ -99,31 +99,31 @@ ale ujal se až o půl století později díky Carlu Jacobimu.
 **Příklad z tyče.** Za chvíli uvidíme, že funkce
 
 ```math
-u(x, t) = 20 + 80\,e^{-0{,}0987\,t}\,\sin\!\left(\frac{\pi x}{10}\right)
+u(x, t) = 20 + 80\,e^{-0\text{,}0987\,t}\,\sin\!\left(\frac{\pi x}{10}\right)
 ```
 
 popisuje tyč, která měla na začátku uprostřed $`100\,^\circ\mathrm{C}`$ a na koncích
 $`20\,^\circ\mathrm{C}`$. Parciální derivace (ověř si je řetízkovým pravidlem):
 
 ```math
-\frac{\partial u}{\partial x} = 80\,e^{-0{,}0987\,t}\cdot\frac{\pi}{10}\cos\!\left(\frac{\pi x}{10}\right),
+\frac{\partial u}{\partial x} = 80\,e^{-0\text{,}0987\,t}\cdot\frac{\pi}{10}\cos\!\left(\frac{\pi x}{10}\right),
 \qquad
-\frac{\partial u}{\partial t} = -0{,}0987\cdot 80\,e^{-0{,}0987\,t}\sin\!\left(\frac{\pi x}{10}\right).
+\frac{\partial u}{\partial t} = -0\text{,}0987\cdot 80\,e^{-0\text{,}0987\,t}\sin\!\left(\frac{\pi x}{10}\right).
 ```
 
-V místě $x = 2{,}5$ cm v čase $t = 5$ s je $e^{-0{,}0987 \cdot 5} \approx 0{,}6105$ a
-$\sin(\pi/4) = \cos(\pi/4) \approx 0{,}7071$, takže
+V místě $x = 2\text{,}5$ cm v čase $t = 5$ s je $e^{-0\text{,}0987 \cdot 5} \approx 0\text{,}6105$ a
+$\sin(\pi/4) = \cos(\pi/4) \approx 0\text{,}7071$, takže
 
 ```math
-u \approx 54{,}53\,^\circ\mathrm{C},
+u \approx 54\text{,}53\,^\circ\mathrm{C},
 \qquad
-\frac{\partial u}{\partial x} \approx 10{,}85\ \frac{^\circ\mathrm{C}}{\text{cm}},
+\frac{\partial u}{\partial x} \approx 10\text{,}85\ \frac{^\circ\mathrm{C}}{\text{cm}},
 \qquad
-\frac{\partial u}{\partial t} \approx -3{,}408\ \frac{^\circ\mathrm{C}}{\text{s}}.
+\frac{\partial u}{\partial t} \approx -3\text{,}408\ \frac{^\circ\mathrm{C}}{\text{s}}.
 ```
 
 Čteno lidsky: o centimetr dál ke středu je tam teplota asi o $11$ stupňů vyšší a teploměr
-v tom místě klesá o $3{,}4$ stupně za sekundu.
+v tom místě klesá o $3\text{,}4$ stupně za sekundu.
 
 **Když se mění obojí.** Co když se posuneš o $dx$ **a zároveň** počkáš $dt$? Rozdělíme to na dva
 kroky: napřed čekání, pak posun.
@@ -212,8 +212,8 @@ roznásob $(x + dx)^3 - 2x^3 + (x - dx)^3$ a dostaneš přesně $`6x\,(dx)^2`$, 
 derivace $x^3$.) Na tohle zpřesnění pravidla si vzpomeň v lekci 12. Tam se nám jeden člen,
 který vypadá jako člen druhého řádu, zahodit nepodaří.
 
-V příkladu z tyče je $`\frac{\partial^2 u}{\partial x^2} = -\left(\frac{\pi}{10}\right)^2 \cdot 80\,e^{-0{,}0987\,t}\sin\!\left(\frac{\pi x}{10}\right)`$, v bodě $(2{,}5;\ 5)$ asi
-$-3{,}408\ ^\circ\mathrm{C}/\mathrm{cm}^2$. Záporná, protože profil je kopec. A všimni si, že vyšla
+V příkladu z tyče je $`\frac{\partial^2 u}{\partial x^2} = -\left(\frac{\pi}{10}\right)^2 \cdot 80\,e^{-0\text{,}0987\,t}\sin\!\left(\frac{\pi x}{10}\right)`$, v bodě $(2\text{,}5;\ 5)$ asi
+$-3\text{,}408\ ^\circ\mathrm{C}/\mathrm{cm}^2$. Záporná, protože profil je kopec. A všimni si, že vyšla
 stejně jako $\partial u/\partial t$. To není náhoda.
 
 ## 9.4 Teplo v tyči a jeho tok
@@ -287,12 +287,12 @@ zaplňují a profil se vyhlazuje. Je to Newtonův zákon ochlazování z lekce 4
 má každý plátek dva sousedy, a ti se mění taky.
 
 Konstanta $D$ se jmenuje **teplotní vodivost** a měří se v $\mathrm{cm^2/s}$. Říká, jak rychle se
-v látce rozlévá teplota. Měď má asi $1{,}1\ \mathrm{cm^2/s}$, hliník $0{,}97$, ocel asi $0{,}12$,
-sklo $0{,}0034$ a voda (bez míchání) $0{,}0014$. V příkladech budeme brát $D = 1\ \mathrm{cm^2/s}$,
+v látce rozlévá teplota. Měď má asi $1\text{,}1\ \mathrm{cm^2/s}$, hliník $0\text{,}97$, ocel asi $0\text{,}12$,
+sklo $0\text{,}0034$ a voda (bez míchání) $0\text{,}0014$. V příkladech budeme brát $D = 1\ \mathrm{cm^2/s}$,
 tedy skoro hliníkovou tyč.
 
-Zkontroluj na příkladu z oddílu 9.2: $\partial u/\partial t \approx -3{,}408$ a
-$\partial^2 u/\partial x^2 \approx -3{,}408$, s $D = 1$ rovnice sedí.
+Zkontroluj na příkladu z oddílu 9.2: $\partial u/\partial t \approx -3\text{,}408$ a
+$\partial^2 u/\partial x^2 \approx -3\text{,}408$, s $D = 1$ rovnice sedí.
 
 **Parciální rovnice.** Rovnice, ve které vystupují parciální derivace podle několika proměnných,
 je **parciální diferenciální rovnice**. Ty, které jsme řešili dosud, jsou **obyčejné**. Kolik
@@ -348,9 +348,9 @@ Rovnice $`\partial u/\partial t = D\,\partial^2 u/\partial x^2`$ platí, právě
 > ```
 
 Každá vlnka je tedy jako radioaktivní látka z lekce 3, se svým poločasem $\ln 2/\lambda_k$.
-Pro naši tyč ($L = 10$ cm, $D = 1$) je $\lambda_1 = \pi^2/100 \approx 0{,}0987$ za sekundu
-(odtud číslo z oddílu 9.2) a poločas asi $7{,}02$ sekundy. Vlnka s $k = 5$ má pět půlvln,
-$`\lambda_5 = 25\,\lambda_1`$, a poločas jen $0{,}281$ sekundy. **Jemné vlnky mizí mnohem
+Pro naši tyč ($L = 10$ cm, $D = 1$) je $\lambda_1 = \pi^2/100 \approx 0\text{,}0987$ za sekundu
+(odtud číslo z oddílu 9.2) a poločas asi $7\text{,}02$ sekundy. Vlnka s $k = 5$ má pět půlvln,
+$`\lambda_5 = 25\,\lambda_1`$, a poločas jen $0\text{,}281$ sekundy. **Jemné vlnky mizí mnohem
 rychleji**, s druhou mocninou počtu půlvln. Dává to smysl: jemná vlnka má strmé kopce těsně vedle
 dolíků, teplo přetéká jen kousek, a tedy rychle.
 
@@ -366,12 +366,12 @@ u(x, 0) = 20 + 60\sin\!\left(\frac{\pi x}{10}\right) + 20\sin\!\left(\frac{5\pi 
 s konci na $`20\,^\circ\mathrm{C}`$ (velký kopec s pěti malými vlnkami navrch) se vyvíjí jako
 
 ```math
-u(x, t) = 20 + 60\,e^{-0{,}0987\,t}\sin\!\left(\frac{\pi x}{10}\right)
-+ 20\,e^{-2{,}467\,t}\sin\!\left(\frac{5\pi x}{10}\right).
+u(x, t) = 20 + 60\,e^{-0\text{,}0987\,t}\sin\!\left(\frac{\pi x}{10}\right)
++ 20\,e^{-2\text{,}467\,t}\sin\!\left(\frac{5\pi x}{10}\right).
 ```
 
-Po jedné sekundě má velká vlna amplitudu $`60\,e^{-0{,}0987} \approx 54{,}4\,^\circ\mathrm{C}`$,
-skoro stejnou jako na začátku, kdežto malá jen $`20\,e^{-2{,}467} \approx 1{,}70\,^\circ\mathrm{C}`$.
+Po jedné sekundě má velká vlna amplitudu $`60\,e^{-0\text{,}0987} \approx 54\text{,}4\,^\circ\mathrm{C}`$,
+skoro stejnou jako na začátku, kdežto malá jen $`20\,e^{-2\text{,}467} \approx 1\text{,}70\,^\circ\mathrm{C}`$.
 Vlnky jsou za sekundu skoro pryč a zbyl hladký kopec.
 
 **Fourierovo tvrzení.** Fourier šel mnohem dál. Tvrdil, že **každý** počáteční profil (i se
@@ -420,14 +420,14 @@ s krokem $\Delta t$:
 „Explicitní“ znamená, že novou teplotu spočítáš přímo ze starých, bez řešení dalších rovnic.
 Tvoje celá mřížka je pak jen opakované „podívej se na sousedy a trochu se k nim přibliž“.
 
-**Příklad.** Tyč $10$ cm, $D = 1\ \mathrm{cm^2/s}$, $20$ kousků po $\Delta x = 0{,}5$ cm,
-krok $\Delta t = 0{,}1$ s. Pak $r = 1 \cdot 0{,}1/0{,}25 = 0{,}4$. Pro profil s jednou vlnou
-(oddíl 9.2) dá mřížka po $10$ sekundách (100 krocích) uprostřed $`49{,}73\,^\circ\mathrm{C}`$,
-přesně je to $`20 + 80\,e^{-0{,}987} \approx 49{,}8\,^\circ\mathrm{C}`$. Shoda na desetinu stupně.
+**Příklad.** Tyč $10$ cm, $D = 1\ \mathrm{cm^2/s}$, $20$ kousků po $\Delta x = 0\text{,}5$ cm,
+krok $\Delta t = 0\text{,}1$ s. Pak $r = 1 \cdot 0\text{,}1/0\text{,}25 = 0\text{,}4$. Pro profil s jednou vlnou
+(oddíl 9.2) dá mřížka po $10$ sekundách (100 krocích) uprostřed $`49\text{,}73\,^\circ\mathrm{C}`$,
+přesně je to $`20 + 80\,e^{-0\text{,}987} \approx 49\text{,}8\,^\circ\mathrm{C}`$. Shoda na desetinu stupně.
 
 Proč tak dobře? Vlnka $\sin(\pi x/L)$ je pro mřížku „přirozený tvar“: schéma ji v každém kroku
-jen zmenší, a to $0{,}99015$-krát. Přesné řešení ji za $0{,}1$ s zmenší $e^{-0{,}00987}
-\approx 0{,}99018$-krát. Rozdíl je v páté číslici.
+jen zmenší, a to $0\text{,}99015$-krát. Přesné řešení ji za $0\text{,}1$ s zmenší $e^{-0\text{,}00987}
+\approx 0\text{,}99018$-krát. Rozdíl je v páté číslici.
 
 ## 9.8 Stabilita: proč teplota vybuchne
 
@@ -464,18 +464,18 @@ s $k = 4D/(\Delta x)^2$. Eulerova metoda na ni potřebuje krok $\Delta t < 2/k =
 Rovnice vedení tepla na mřížce je **tuhá**: nejjemnější vlnky odumírají tak rychle, že nutí
 k malému kroku, i když na nich vůbec nezáleží a dávno zmizely.
 
-Pro naši mřížku ($\Delta x = 0{,}5$ cm, $D = 1$) je hranice $\Delta t = 0{,}25/2 = 0{,}125$ s.
+Pro naši mřížku ($\Delta x = 0\text{,}5$ cm, $D = 1$) je hranice $\Delta t = 0\text{,}25/2 = 0\text{,}125$ s.
 S krokem
-$\Delta t = 0{,}15$ s je $r = 0{,}6$ a čistá pila se každým krokem násobí $1 - 2{,}4 = -1{,}4$.
-Nejjemnější vlnka, která se na mřížku vejde, dopadne skoro stejně, násobí se asi $-1{,}385$.
+$\Delta t = 0\text{,}15$ s je $r = 0\text{,}6$ a čistá pila se každým krokem násobí $1 - 2\text{,}4 = -1\text{,}4$.
+Nejjemnější vlnka, která se na mřížku vejde, dopadne skoro stejně, násobí se asi $-1\text{,}385$.
 Za 100 kroků (15 sekund) je to zvětšení asi $10^{14}$-krát.
 
 **Odkud se pila vezme?** Profil „horký střed“ má skoky a podle Fouriera obsahuje vlnky všech
-jemností, včetně pily. Ta pak roste: po $1{,}5$ s (10 krocích) je v tyči místy $76{,}7$ a místy
-$`15{,}4\,^\circ\mathrm{C}`$ v nesmyslném cik-cak vzoru, po $3$ s už $`343\,^\circ\mathrm{C}`$, po $6$ s přes sto
+jemností, včetně pily. Ta pak roste: po $1\text{,}5$ s (10 krocích) je v tyči místy $76\text{,}7$ a místy
+$`15\text{,}4\,^\circ\mathrm{C}`$ v nesmyslném cik-cak vzoru, po $3$ s už $`343\,^\circ\mathrm{C}`$, po $6$ s přes sto
 tisíc stupňů. A to v tyči, která měla na začátku nejvýš $`100\,^\circ\mathrm{C}`$ a nemá odkud teplo
 brát. Ani hladká vlna se nezachrání: zaokrouhlovací chyby z oddílu 8.6 obsahují nepatrnou
-příměs pily, ta roste $1{,}385$-krát za krok, a po dvaceti sekundách klidného chladnutí je výsledek
+příměs pily, ta roste $1\text{,}385$-krát za krok, a po dvaceti sekundách klidného chladnutí je výsledek
 v tisících stupňů. Nestabilita je zrádná právě tím, že chvíli vypadá všechno v pořádku.
 
 **Cena za jemnost.** Z pravidla plyne nepříjemná věc. Chceš-li dvakrát jemnější mřížku
@@ -500,10 +500,10 @@ z oddílu 9.2.
 
 Vlevo je mapa: vodorovně poloha na tyči, svisle čas, barva je teplota (modrá studená, červená
 horká). Dole je horký střed, nahoře je už celá tyč na $`20\,^\circ\mathrm{C}`$. Plná vodorovná čára
-je fotka v čase $t_0 = 5$ s, čárkovaná svislá je teploměr v místě $x_0 = 2{,}5$ cm. Uprostřed vidíš
+je fotka v čase $t_0 = 5$ s, čárkovaná svislá je teploměr v místě $x_0 = 2\text{,}5$ cm. Uprostřed vidíš
 oba řezy jako grafy a červeně jejich sklony: $\partial u/\partial x$ a $\partial u/\partial t$.
-V tabulce vpravo jsou hodnoty spočítané z mřížky ($10{,}79$ a $-3{,}414$) a ze vzorce
-($10{,}85$ a $-3{,}408$). Poslední dva řádky, $\partial u/\partial t$ a $`D\,\partial^2 u/\partial x^2`$,
+V tabulce vpravo jsou hodnoty spočítané z mřížky ($10\text{,}79$ a $-3\text{,}414$) a ze vzorce
+($10\text{,}85$ a $-3\text{,}408$). Poslední dva řádky, $\partial u/\partial t$ a $`D\,\partial^2 u/\partial x^2`$,
 se skoro shodují: to je rovnice vedení tepla. Klikni jinam do mapy a ověř, že se shodují všude.
 
 **2. Jedna vlna v čase.** Přepni na *Tyč v čase*. Nad grafem je tyč obarvená podle teploty.
@@ -512,8 +512,8 @@ Spusť animaci, nebo posuň čas na $10$ s.
 ![Jedna vlna po 10 sekundách: mřížka a přesné řešení](img/l09-vlna.png)
 
 Šedá čárkovaná je počáteční vlna, modrá je mřížka po $10$ sekundách a černá čárkovaná pod ní
-přesné řešení. Vrchol je na $`49{,}73\,^\circ\mathrm{C}`$, největší odchylka od přesného řešení
-$`0{,}085\,^\circ\mathrm{C}`$. Tvar se nemění, jen se celý kopec stlačuje k zelené čáře
+přesné řešení. Vrchol je na $`49\text{,}73\,^\circ\mathrm{C}`$, největší odchylka od přesného řešení
+$`0\text{,}085\,^\circ\mathrm{C}`$. Tvar se nemění, jen se celý kopec stlačuje k zelené čáře
 (ustálený stav $`20\,^\circ\mathrm{C}`$).
 
 **3. Velká a malá vlna.** Zvol *velká a malá vlna* a čas $1$ s.
@@ -521,8 +521,8 @@ $`0{,}085\,^\circ\mathrm{C}`$. Tvar se nemění, jen se celý kopec stlačuje k 
 ![Velká a malá vlna po jedné sekundě](img/l09-dve-vlny.png)
 
 Malé vlnky (šedá čárkovaná) za jedinou sekundu skoro zmizely, velký kopec se skoro nezměnil.
-Vrchol je na $`75{,}73\,^\circ\mathrm{C}`$, přesně $76{,}06$. Tady je mřížka o kousek horší, protože
-na pět malých vlnek má jen dvacet kousků. Zkus $50$ kousků a krok $0{,}01$ s.
+Vrchol je na $`75\text{,}73\,^\circ\mathrm{C}`$, přesně $76\text{,}06$. Tady je mřížka o kousek horší, protože
+na pět malých vlnek má jen dvacet kousků. Zkus $50$ kousků a krok $0\text{,}01$ s.
 
 **4. Horký střed.** Zvol *horký střed*: tyč má $`20\,^\circ\mathrm{C}`$ a prostřední pětina
 $`100\,^\circ\mathrm{C}`$. Posuň čas na $2$ s.
@@ -530,7 +530,7 @@ $`100\,^\circ\mathrm{C}`$. Posuň čas na $2$ s.
 ![Horký střed po dvou sekundách](img/l09-horky-stred.png)
 
 Ostré hrany zmizely okamžitě a teplo se rozlévá do stran ve tvaru zvonu. Uprostřed je
-$`50{,}21\,^\circ\mathrm{C}`$. Pusť animaci: zvon se rozšiřuje a snižuje, až se teplo konci
+$`50\text{,}21\,^\circ\mathrm{C}`$. Pusť animaci: zvon se rozšiřuje a snižuje, až se teplo konci
 vytratí do nádob s vodou o $`20\,^\circ\mathrm{C}`$. Průměrná teplota v tabulce přitom klesá.
 
 **5. Konec ve vroucí vodě.** Zvol *konec ve vroucí vodě*: celá tyč má $`20\,^\circ\mathrm{C}`$ a levý
@@ -538,7 +538,7 @@ konec ponoříme do vroucí vody, takže drží $`100\,^\circ\mathrm{C}`$. Posu�
 
 ![Levý konec ve vroucí vodě po deseti sekundách](img/l09-vrouci-voda.png)
 
-Teplo postupuje do tyče zleva. Uprostřed je po deseti sekundách $`41{,}11\,^\circ\mathrm{C}`$
+Teplo postupuje do tyče zleva. Uprostřed je po deseti sekundách $`41\text{,}11\,^\circ\mathrm{C}`$
 a profil se blíží k zelené přímce $100 - 8x$ (uprostřed $`60\,^\circ\mathrm{C}`$). Pohraj si
 s teplotami konců: ustálený stav je vždycky přímka mezi nimi.
 
@@ -546,20 +546,20 @@ s teplotami konců: ustálený stav je vždycky přímka mezi nimi.
 
 ![Horký střed v izolované tyči po pěti sekundách](img/l09-izolovana.png)
 
-Teď teplo nemá kam utéct. Konce se ohřívají (na konci je už $`31{,}98\,^\circ\mathrm{C}`$), střed
-chladne ($`40{,}04\,^\circ\mathrm{C}`$) a celá tyč se blíží k zelené čáře $`36\,^\circ\mathrm{C}`$.
+Teď teplo nemá kam utéct. Konce se ohřívají (na konci je už $`31\text{,}98\,^\circ\mathrm{C}`$), střed
+chladne ($`40\text{,}04\,^\circ\mathrm{C}`$) a celá tyč se blíží k zelené čáře $`36\,^\circ\mathrm{C}`$.
 Průměrná teplota v tabulce je pořád přesně $`36\,^\circ\mathrm{C}`$. Proč zrovna $36$, spočítáš
 ve cvičení 3. Všimni si i, že profil u izolovaného konce přichází k okraji vodorovně:
 $\partial u/\partial x = 0$.
 
-**7. Výbuch.** Zruš *izolované konce* a nastav krok $\Delta t = 0{,}15$ s, čas $1{,}5$ s.
+**7. Výbuch.** Zruš *izolované konce* a nastav krok $\Delta t = 0\text{,}15$ s, čas $1\text{,}5$ s.
 
 ![Krok 0,15 s je delší než hranice 0,125 s](img/l09-vybuch.png)
 
-Program hlásí $r = 0{,}6 > 1/2$. Místo hladkého zvonu je tu cik-cak: nejvýš $76{,}7$, nejníž
-$`15{,}36\,^\circ\mathrm{C}`$, tedy méně než teplota, kterou tyč kdy měla. Barvy tyče nahoře
+Program hlásí $r = 0\text{,}6 > 1/2$. Místo hladkého zvonu je tu cik-cak: nejvýš $76\text{,}7$, nejníž
+$`15\text{,}36\,^\circ\mathrm{C}`$, tedy méně než teplota, kterou tyč kdy měla. Barvy tyče nahoře
 skáčou od kousku ke kousku. Pusť animaci a sleduj, jak pila roste, až uletí z grafu. Pak zkus
-$\Delta t = 0{,}125$ (přesně na hranici) a $0{,}12$.
+$\Delta t = 0\text{,}125$ (přesně na hranici) a $0\text{,}12$.
 
 **8. Nakresli si vlastní teplotu.** Vrať čas na nulu a táhni myší v grafu. Nakreslený profil se
 stane počáteční teplotou (v nabídce se objeví *vlastní*). Nakresli třeba dva hrby, zub nebo
@@ -623,12 +623,12 @@ třemi půlvlnami slábne devětkrát rychleji (má devětkrát kratší poloča
 
 </details>
 
-**7.** Mřížka má $\Delta x = 0{,}2$ cm a $D = 1\ \mathrm{cm^2/s}$. Jaký nejdelší krok smí mít
+**7.** Mřížka má $\Delta x = 0\text{,}2$ cm a $D = 1\ \mathrm{cm^2/s}$. Jaký nejdelší krok smí mít
 explicitní schéma?
 
 <details><summary>Řešení</summary>
 
-$\Delta t \le (\Delta x)^2/(2D) = 0{,}04/2 = 0{,}02$ s.
+$\Delta t \le (\Delta x)^2/(2D) = 0\text{,}04/2 = 0\text{,}02$ s.
 
 </details>
 
@@ -723,17 +723,17 @@ v tabulce.
 </details>
 
 **4. Lžička a tyče.** Vlna z oddílu 9.6 má v hliníkové tyči ($D = 1\ \mathrm{cm^2/s}$) délky
-$10$ cm poločas $7{,}02$ s. Jaký poločas by měla a) v tyči dvakrát delší, b) v ocelové tyči
-($D = 0{,}12\ \mathrm{cm^2/s}$) délky $10$ cm? Proč se kovová lžička v horkém čaji ohřeje až
+$10$ cm poločas $7\text{,}02$ s. Jaký poločas by měla a) v tyči dvakrát delší, b) v ocelové tyči
+($D = 0\text{,}12\ \mathrm{cm^2/s}$) délky $10$ cm? Proč se kovová lžička v horkém čaji ohřeje až
 k ruce rychle, ale ocelový pohrabáč dlouhý metr skoro vůbec?
 
 <details><summary>Řešení</summary>
 
 Poločas je $\ln 2/\lambda_1 = \ln 2 \cdot L^2/(D\pi^2)$, tedy úměrný $L^2/D$.
 
-a) Dvakrát delší tyč: $4 \cdot 7{,}02 \approx 28{,}1$ s.
+a) Dvakrát delší tyč: $4 \cdot 7\text{,}02 \approx 28\text{,}1$ s.
 
-b) Ocel: $7{,}02/0{,}12 \approx 58{,}5$ s (přesněji $`\ln 2 \cdot 100/(0{,}12\,\pi^2)`$).
+b) Ocel: $7\text{,}02/0\text{,}12 \approx 58\text{,}5$ s (přesněji $`\ln 2 \cdot 100/(0\text{,}12\,\pi^2)`$).
 
 Doba vyrovnávání roste s **druhou mocninou** délky. Metrový pohrabáč je desetkrát delší než
 desetcentimetrová lžička, takže potřebuje stokrát víc času. U oceli to vychází na desítky minut,
@@ -759,25 +759,25 @@ $(30 + 40)/2 = 35$, čtvrtý $(70 + 20)/2 = 45$. Nové teploty jsou $20, 45, 35,
 Podezřelé: nejteplejší uzel ($70$) je po jediném kroku **chladnější** než jeho sousedé. Teplo
 „přeteklo přes cíl“. Hladké řešení se tak nechová: místo, které je teplejší než sousedé, se k nim
 blíží, ale nepřeskočí je. Pila s $r = 1/2$ se násobí $1 - 4r = -1$: nezvětšuje se, ale ani
-nemizí, jen pořád přeskakuje (jako Euler s krokem $0{,}1$ na $`dy/dt = -20\,y`$ v lekci 8).
+nemizí, jen pořád přeskakuje (jako Euler s krokem $0\text{,}1$ na $`dy/dt = -20\,y`$ v lekci 8).
 Proto se v praxi volí raději $r$ znatelně menší než $\tfrac12$.
 
 </details>
 
 **6. Jemnější mřížka v programu.** V programu zvol *horký střed*, $D = 1$ a $40$ kousků mřížky.
-Jak dlouhý krok si můžeš dovolit? Co se stane s krokem $0{,}1$ s? Kolikrát víc práce (uzlů krát
-kroků) stojí výpočet do $60$ s proti $20$ kouskům s krokem $0{,}1$ s?
+Jak dlouhý krok si můžeš dovolit? Co se stane s krokem $0\text{,}1$ s? Kolikrát víc práce (uzlů krát
+kroků) stojí výpočet do $60$ s proti $20$ kouskům s krokem $0\text{,}1$ s?
 
 <details><summary>Řešení</summary>
 
-$\Delta x = 10/40 = 0{,}25$ cm, hranice $\Delta t \le 0{,}0625/2 = 0{,}03125$ s. V programu jde
-krok nastavovat po $0{,}005$, takže nejvýš $0{,}03$ s.
+$\Delta x = 10/40 = 0\text{,}25$ cm, hranice $\Delta t \le 0\text{,}0625/2 = 0\text{,}03125$ s. V programu jde
+krok nastavovat po $0\text{,}005$, takže nejvýš $0\text{,}03$ s.
 
-S krokem $0{,}1$ s je $r = 0{,}1/0{,}0625 = 1{,}6$, pila se násobí $1 - 6{,}4 = -5{,}4$ za krok
+S krokem $0\text{,}1$ s je $r = 0\text{,}1/0\text{,}0625 = 1\text{,}6$, pila se násobí $1 - 6\text{,}4 = -5\text{,}4$ za krok
 a výpočet vybuchne téměř okamžitě.
 
 Práce: $20$ kousků je $21$ uzlů a $600$ kroků, tedy $`12\,600`$ výpočtů. $40$ kousků je $41$ uzlů
-a s krokem $0{,}03$ s $2000$ kroků, tedy $`82\,000`$ výpočtů, asi $6{,}5$-krát víc. Při přesném
+a s krokem $0\text{,}03$ s $2000$ kroků, tedy $`82\,000`$ výpočtů, asi $6\text{,}5$-krát víc. Při přesném
 dodržení hranice by to bylo dvakrát víc uzlů a čtyřikrát víc kroků, tedy zhruba osmkrát.
 
 </details>

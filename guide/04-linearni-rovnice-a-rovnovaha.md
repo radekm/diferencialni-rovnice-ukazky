@@ -97,23 +97,23 @@ T(t) = T_o + (T_0 - T_o)\,e^{-kt},
 kde $T_0$ je počáteční teplota. (Pozor na značení: $T_o$ s písmenkem „o“ je okolí, $T_0$
 s nulou je začátek.)
 
-**Příklad.** Čaj o $`90\,^\circ\mathrm{C}`$ v pokoji o $`20\,^\circ\mathrm{C}`$, $k = 0{,}1$ za
+**Příklad.** Čaj o $`90\,^\circ\mathrm{C}`$ v pokoji o $`20\,^\circ\mathrm{C}`$, $k = 0\text{,}1$ za
 minutu. Pak
 
 ```math
-T(t) = 20 + 70\,e^{-0{,}1 t}.
+T(t) = 20 + 70\,e^{-0\text{,}1 t}.
 ```
 
-Po deseti minutách je $`T(10) = 20 + 70\,e^{-1} \approx 45{,}75\,^\circ\mathrm{C}`$, po půl
-hodině $`20 + 70\,e^{-3} \approx 23{,}49\,^\circ\mathrm{C}`$. A kdy bude mít čaj příjemných
-$`60\,^\circ\mathrm{C}`$? Řešíme $`20 + 70\,e^{-0{,}1 t} = 60`$, tedy $e^{-0{,}1 t} = 40/70$:
+Po deseti minutách je $`T(10) = 20 + 70\,e^{-1} \approx 45\text{,}75\,^\circ\mathrm{C}`$, po půl
+hodině $`20 + 70\,e^{-3} \approx 23\text{,}49\,^\circ\mathrm{C}`$. A kdy bude mít čaj příjemných
+$`60\,^\circ\mathrm{C}`$? Řešíme $`20 + 70\,e^{-0\text{,}1 t} = 60`$, tedy $e^{-0\text{,}1 t} = 40/70$:
 
 ```math
-t = \frac{\ln(70/40)}{0{,}1} \approx 5{,}60\ \text{minuty}.
+t = \frac{\ln(70/40)}{0\text{,}1} \approx 5\text{,}60\ \text{minuty}.
 ```
 
-Všimni si, že rozdíl od pokoje se každou minutu zmenší na stejný zlomek, $e^{-0{,}1} \approx
-0{,}905$ původní hodnoty. Rozdíl teplot má tedy „poločas“ $\ln 2 / 0{,}1 \approx 6{,}9$ minuty,
+Všimni si, že rozdíl od pokoje se každou minutu zmenší na stejný zlomek, $e^{-0\text{,}1} \approx
+0\text{,}905$ původní hodnoty. Rozdíl teplot má tedy „poločas“ $\ln 2 / 0\text{,}1 \approx 6\text{,}9$ minuty,
 stejně jako radioaktivní látka z lekce 3.
 
 ## 4.3 Rovnice dy/dt = a·y + b
@@ -147,15 +147,15 @@ $`b = -a\,y^*`$, je $`a\,y + b = a\,(y - y^*) = a\,u`$, a tedy $`du/dt = a\,u`$.
 Dva příklady, které s teplotou nemají nic společného:
 
 **Kapačka.** Do krve kape lék rychlostí $3$ mg za hodinu a tělo každou hodinu odbourá
-zhruba $0{,}2$ (tedy 20 %) toho, co v krvi je. Množství léku $L$ se řídí rovnicí
+zhruba $0\text{,}2$ (tedy 20 %) toho, co v krvi je. Množství léku $L$ se řídí rovnicí
 
 ```math
-\frac{dL}{dt} = -0{,}2\,L + 3.
+\frac{dL}{dt} = -0\text{,}2\,L + 3.
 ```
 
-Rovnováha je $L^* = 3 / 0{,}2 = 15$ mg. Tam přítok přesně vyrovná odbourávání. Na začátku je
-v krvi nula, takže $`L(t) = 15 - 15\,e^{-0{,}2 t}`$. Devadesáti procent rovnováhy ($13{,}5$ mg)
-dosáhne, když $e^{-0{,}2 t} = 0{,}1$, tedy za $\ln 10 / 0{,}2 \approx 11{,}51$ hodiny.
+Rovnováha je $L^* = 3 / 0\text{,}2 = 15$ mg. Tam přítok přesně vyrovná odbourávání. Na začátku je
+v krvi nula, takže $`L(t) = 15 - 15\,e^{-0\text{,}2 t}`$. Devadesáti procent rovnováhy ($13\text{,}5$ mg)
+dosáhne, když $e^{-0\text{,}2 t} = 0\text{,}1$, tedy za $\ln 10 / 0\text{,}2 \approx 11\text{,}51$ hodiny.
 Zajímavost: tahle doba nezávisí na rychlosti kapání. Dvojnásobná rychlost dá dvojnásobnou
 rovnováhu, ale stejně rychlé přiblížení. Lékaři to vědí: ustálení trvá několik poločasů léku,
 ať kapou jakkoli.
@@ -164,14 +164,14 @@ ať kapou jakkoli.
 vybíráš (rovnoměrně během roku) $50$ Kč:
 
 ```math
-\frac{dy}{dt} = 0{,}05\,y - 50.
+\frac{dy}{dt} = 0\text{,}05\,y - 50.
 ```
 
-Rovnováha je $y^* = 50 / 0{,}05 = 1000$ Kč: úroky z tisícikoruny jsou přesně $50$ Kč ročně
-a ty vybíráš. Tady je ale $a = 0{,}05 > 0$, takže odchylka od rovnováhy **roste**. Kdo začne
-s $1200$ Kč, má za deset let $`1000 + 200\,e^{0{,}5} \approx 1329{,}74`$ Kč a dál bohatne. Kdo
-začne s $800$ Kč, má $`y = 1000 - 200\,e^{0{,}05 t}`$, a ten se dostane na nulu, když
-$e^{0{,}05 t} = 5$, tedy za $\ln 5 / 0{,}05 \approx 32{,}19$ let. Stejná rovnováha, a přitom
+Rovnováha je $y^* = 50 / 0\text{,}05 = 1000$ Kč: úroky z tisícikoruny jsou přesně $50$ Kč ročně
+a ty vybíráš. Tady je ale $a = 0\text{,}05 > 0$, takže odchylka od rovnováhy **roste**. Kdo začne
+s $1200$ Kč, má za deset let $`1000 + 200\,e^{0\text{,}5} \approx 1329\text{,}74`$ Kč a dál bohatne. Kdo
+začne s $800$ Kč, má $`y = 1000 - 200\,e^{0\text{,}05 t}`$, a ten se dostane na nulu, když
+$e^{0\text{,}05 t} = 5$, tedy za $\ln 5 / 0\text{,}05 \approx 32\text{,}19$ let. Stejná rovnováha, a přitom
 úplně jiný charakter než u kapačky.
 
 ## 4.4 Rovnováha a stabilita
@@ -296,7 +296,7 @@ Když $t$ roste, $e^{-rt}$ mizí a $N(t)$ se blíží ke $K$. Graf má tvar pís
 **Příklad.** Do rybníka s kapacitou $K = 1000$ ryb vypustíme $N_0 = 50$ ryb, $r = 1$ za rok.
 Pak $`N(t) = 1000 / (1 + 19\,e^{-t})`$. Po roce je v rybníce asi $125$ ryb, po pěti letech
 asi $887$. Polovinu kapacity ($500$) mají ryby v čase, kdy $`19\,e^{-t} = 1`$, tedy
-$t = \ln 19 \approx 2{,}94$ roku. Bez omezení by jich po pěti letech bylo $`50\,e^5 \approx 7421`$.
+$t = \ln 19 \approx 2\text{,}94$ roku. Bez omezení by jich po pěti letech bylo $`50\,e^5 \approx 7421`$.
 
 ### Odlov
 
@@ -443,9 +443,9 @@ To je lineární rovnice s $p = k$ a $`q(t) = k\,T_{\text{venku}}(t)`$. Teplota 
 předchozího vzorce vážený průměr venkovních teplot z minulosti, ve kterém mají nedávné hodiny
 největší váhu. Proto v domě teplota kolísá **méně** než venku (průměr vyhlazuje) a **se
 zpožděním** (dům si pamatuje odpolední horko ještě večer). Necháme-li venkovní teplotu kolísat
-mezi $5$ a $`25\,^\circ\mathrm{C}`$ s maximem ve 14 hodin a dům má $k = 0{,}2$ za hodinu, ustálí
-se teplota v domě na kolísání $`\pm 6{,}07\,^\circ\mathrm{C}`$ kolem průměru $`15\,^\circ\mathrm{C}`$
-a nejtepleji je v domě o $3{,}51$ hodiny později, kolem půl šesté večer. (Integrál, který to
+mezi $5$ a $`25\,^\circ\mathrm{C}`$ s maximem ve 14 hodin a dům má $k = 0\text{,}2$ za hodinu, ustálí
+se teplota v domě na kolísání $`\pm 6\text{,}07\,^\circ\mathrm{C}`$ kolem průměru $`15\,^\circ\mathrm{C}`$
+a nejtepleji je v domě o $3\text{,}51$ hodiny později, kolem půl šesté večer. (Integrál, který to
 přesně spočítá, obsahuje goniometrické funkce a vynecháme ho. Pro zvídavé: při denní
 úhlové rychlosti $\omega = 2\pi/24$ je poměr kolísání $1/\sqrt{1 + (\omega/k)^2}$ a zpoždění
 $\mathrm{arctg}(\omega/k)/\omega$. Program obojí ověřuje numerickým řešením rovnice.)
@@ -455,12 +455,12 @@ $\mathrm{arctg}(\omega/k)/\omega$. Program obojí ověřuje numerickým řešen�
 V programu vyber lekci **4. Lineární rovnice a rovnováha**. Nahoře přepínáš mezi čtyřmi režimy.
 
 **1. Ochlazování.** V režimu *Ochlazování* je nastaven čaj o $`90\,^\circ\mathrm{C}`$ v pokoji
-o $`20\,^\circ\mathrm{C}`$, $k = 0{,}1$ za minutu, a cílová teplota $`60\,^\circ\mathrm{C}`$.
+o $`20\,^\circ\mathrm{C}`$, $k = 0\text{,}1$ za minutu, a cílová teplota $`60\,^\circ\mathrm{C}`$.
 
 ![Ochlazování čaje z 90 °C v pokoji o 20 °C](img/l04-ochlazovani.png)
 
-Zelený bod ukazuje, kdy má čaj $`60\,^\circ\mathrm{C}`$: za $5{,}60$ minuty. V tabulce vpravo
-najdeš $T(10) = 45{,}75$ a $T(30) = 23{,}49$ z oddílu 4.2. Zkus zmenšit $k$ (termoska): křivka
+Zelený bod ukazuje, kdy má čaj $`60\,^\circ\mathrm{C}`$: za $5\text{,}60$ minuty. V tabulce vpravo
+najdeš $T(10) = 45\text{,}75$ a $T(30) = 23\text{,}49$ z oddílu 4.2. Zkus zmenšit $k$ (termoska): křivka
 se natáhne, ale pořád míří k červené čáře. Nastav cílovou teplotu na $`15\,^\circ\mathrm{C}`$:
 program napíše, že jí čaj nedosáhne nikdy.
 
@@ -473,13 +473,13 @@ studené se ohřívají, a všechny se slévají do teploty pokoje. To je stabil
 se nikde nekříží a žádná nepřekročí červenou čáru.
 
 **3. Fázová přímka lineární rovnice.** Přepni na režim *Fázová přímka*. Je zvolena rovnice
-$`dy/dt = a\,y + b`$ s $a = -0{,}5$ a $b = 1$.
+$`dy/dt = a\,y + b`$ s $a = -0\text{,}5$ a $b = 1$.
 
 ![Fázová přímka rovnice dy/dt = −0,5 y + 1](img/l04-fazova-linearni.png)
 
-Vlevo je graf pravé strany $`f(y) = -0{,}5\,y + 1`$. Protíná osu v $y^* = 2$, a šipky na ose
+Vlevo je graf pravé strany $`f(y) = -0\text{,}5\,y + 1`$. Protíná osu v $y^* = 2$, a šipky na ose
 z obou stran míří k zelenému puntíku. Vpravo jsou řešení z různých počátečních hodnot: všechna
-se blíží ke dvojce. Teď posuň $a$ na $0{,}5$ a $b$ na $-1$. Rovnováha zůstane ve dvojce, ale
+se blíží ke dvojce. Teď posuň $a$ na $0\text{,}5$ a $b$ na $-1$. Rovnováha zůstane ve dvojce, ale
 přímka $f$ se obrátí, šipky začnou mířit od puntíku (který zčervená a zprázdní se) a řešení
 se od dvojky rozbíhají. Tak vypadá účet s výběry z oddílu 4.3.
 
@@ -511,18 +511,18 @@ $r = 1$ za rok a $K = 1000$.
 
 Modrá logistická křivka a oranžová exponenciála $`50\,e^t`$ jdou zpočátku skoro spolu, ale asi
 od druhého roku se logistická křivka začne brzdit. Červený bod je polovina kapacity v čase
-$2{,}94$: tady roste populace nejrychleji (křivka je nejstrmější) a mění se z „zrychlování“ na
-„zpomalování“. V tabulce porovnej $N(5) = 886{,}5$ s $7421$ rybami bez omezení.
+$2\text{,}94$: tady roste populace nejrychleji (křivka je nejstrmější) a mění se z „zrychlování“ na
+„zpomalování“. V tabulce porovnej $N(5) = 886\text{,}5$ s $7421$ rybami bez omezení.
 
-**7. Proměnné okolí.** Přepni na režim *Proměnné okolí*. Dům má $k = 0{,}2$ za hodinu, na
+**7. Proměnné okolí.** Přepni na režim *Proměnné okolí*. Dům má $k = 0\text{,}2$ za hodinu, na
 začátku $`15\,^\circ\mathrm{C}`$, a venku teplota kolísá mezi $5$ a $`25\,^\circ\mathrm{C}`$.
 
 ![Teplota v domě při kolísání venkovní teploty](img/l04-dum.png)
 
-Po prvním dni se teplota v domě ustálí na pravidelném kolísání $`\pm 6{,}07\,^\circ\mathrm{C}`$
-a její maximum (modrá tečkovaná čára) je o $3{,}51$ hodiny za maximem venku (oranžová).
-Zmenši $k$ na $0{,}05$ (dobře izolovaný dům): kolísání klesne na $`\pm 1{,}88\,^\circ\mathrm{C}`$
-a zpoždění vzroste na $5{,}28$ hodiny. Zvětši $k$ na $1$ (stan): teplota uvnitř skoro kopíruje
+Po prvním dni se teplota v domě ustálí na pravidelném kolísání $`\pm 6\text{,}07\,^\circ\mathrm{C}`$
+a její maximum (modrá tečkovaná čára) je o $3\text{,}51$ hodiny za maximem venku (oranžová).
+Zmenši $k$ na $0\text{,}05$ (dobře izolovaný dům): kolísání klesne na $`\pm 1\text{,}88\,^\circ\mathrm{C}`$
+a zpoždění vzroste na $5\text{,}28$ hodiny. Zvětši $k$ na $1$ (stan): teplota uvnitř skoro kopíruje
 venkovní.
 
 ## Kontrolní otázky
@@ -548,13 +548,13 @@ $e^{-2t}$ a rovnováha je stabilní.
 </details>
 
 **3.** V pokoji o $`20\,^\circ\mathrm{C}`$ stojí čaj o $`90\,^\circ\mathrm{C}`$ a limonáda
-o $`5\,^\circ\mathrm{C}`$, obojí s $k = 0{,}1$ za minutu. Co se na začátku mění rychleji
+o $`5\,^\circ\mathrm{C}`$, obojí s $k = 0\text{,}1$ za minutu. Co se na začátku mění rychleji
 a jakou rychlostí?
 
 <details><summary>Řešení</summary>
 
-Čaj: $dT/dt = -0{,}1 \cdot (90 - 20) = -7$ stupňů za minutu. Limonáda:
-$dT/dt = -0{,}1 \cdot (5 - 20) = 1{,}5$ stupně za minutu. Čaj se mění rychleji, protože je od
+Čaj: $dT/dt = -0\text{,}1 \cdot (90 - 20) = -7$ stupňů za minutu. Limonáda:
+$dT/dt = -0\text{,}1 \cdot (5 - 20) = 1\text{,}5$ stupně za minutu. Čaj se mění rychleji, protože je od
 teploty pokoje dál. (Limonáda se ohřívá, proto kladné znaménko.)
 
 </details>
@@ -620,13 +620,13 @@ Podle Newtonova zákona je rozdíl od pokoje $u = T - 20$ exponenciálně klesaj
 klesl z $9$ na $7$, takže $e^{-k \cdot 1} = 7/9$ a
 
 ```math
-k = \ln\frac{9}{7} \approx 0{,}2513\ \text{za hodinu}.
+k = \ln\frac{9}{7} \approx 0\text{,}2513\ \text{za hodinu}.
 ```
 
 Od smrti klesl rozdíl ze $17$ na $9$. Hledáme $t$ s $`17\,e^{-kt} = 9`$:
 
 ```math
-t = \frac{\ln(17/9)}{k} = \frac{\ln(17/9)}{\ln(9/7)} \approx 2{,}53\ \text{hodiny}.
+t = \frac{\ln(17/9)}{k} = \frac{\ln(17/9)}{\ln(9/7)} \approx 2\text{,}53\ \text{hodiny}.
 ```
 
 To jsou asi 2 hodiny a 32 minut před 23:00, takže smrt nastala kolem 20:28. (Skuteční soudní
@@ -644,20 +644,20 @@ c) Za jak dlouho peníze dojdou, když vybíráš $`50\,000`$ Kč ročně?
 
 <details><summary>Řešení</summary>
 
-a) $`dy/dt = 0{,}04\,y - s`$. Rovnováha $`y^* = s / 0{,}04 = 25\,s`$. Protože $a = 0{,}04 > 0$,
+a) $`dy/dt = 0\text{,}04\,y - s`$. Rovnováha $`y^* = s / 0\text{,}04 = 25\,s`$. Protože $a = 0\text{,}04 > 0$,
 je nestabilní.
 
-b) Řešení je $`y = y^* + (1\,000\,000 - y^*)\,e^{0{,}04 t}`$. Když je $`1\,000\,000 \geq y^*`$,
+b) Řešení je $`y = y^* + (1\,000\,000 - y^*)\,e^{0\text{,}04 t}`$. Když je $`1\,000\,000 \geq y^*`$,
 druhý člen je nezáporný a $y$ nikdy neklesne pod $y^*$. Když je $`1\,000\,000 < y^*`$, druhý člen
 je záporný, exponenciálně roste a dřív či později stáhne $y$ na nulu. Peníze tedy nedojdou,
 právě když $`25\,s \leq 1\,000\,000`$, tedy $`s \leq 40\,000`$ Kč ročně. To jsou přesně úroky
 z milionu: kdo vybírá jen úroky, jistinu nikdy nespotřebuje.
 
-c) $`s = 50\,000`$: $`y^* = 1\,250\,000`$ a $`y = 1\,250\,000 - 250\,000\,e^{0{,}04 t}`$. Nula nastane
-pro $e^{0{,}04 t} = 5$:
+c) $`s = 50\,000`$: $`y^* = 1\,250\,000`$ a $`y = 1\,250\,000 - 250\,000\,e^{0\text{,}04 t}`$. Nula nastane
+pro $e^{0\text{,}04 t} = 5$:
 
 ```math
-t = \frac{\ln 5}{0{,}04} \approx 40{,}24\ \text{let}.
+t = \frac{\ln 5}{0\text{,}04} \approx 40\text{,}24\ \text{let}.
 ```
 
 </details>
@@ -698,7 +698,7 @@ a $\mu = e^{t^2}$. Rovnice se změní na $`d\big(e^{t^2}\,y\big) = 2t\,e^{t^2}\,
 funkce k $`2t\,e^{t^2}`$ je $e^{t^2}$ (derivace řetízkovým pravidlem). Takže
 $`e^{t^2}\,y - 0 = e^{t^2} - 1`$ a $y = 1 - e^{-t^2}$. Stejný výsledek.
 
-$y(1) = 1 - e^{-1} \approx 0{,}632$.
+$y(1) = 1 - e^{-1} \approx 0\text{,}632$.
 
 </details>
 
@@ -717,8 +717,8 @@ a) $N - N^2/1000 = 210$, tedy $`N^2 - 1000\,N + 210\,000 = 0`$ a
 N^* = 500 \pm \sqrt{250\,000 - 210\,000} = 500 \pm 200.
 ```
 
-Rovnováhy $300$ a $700$. Linearizace: $f'(N) = 1 - N/500$, $f'(300) = 0{,}4 > 0$ (nestabilní),
-$f'(700) = -0{,}4 < 0$ (stabilní).
+Rovnováhy $300$ a $700$. Linearizace: $f'(N) = 1 - N/500$, $f'(300) = 0\text{,}4 > 0$ (nestabilní),
+$f'(700) = -0\text{,}4 < 0$ (stabilní).
 
 b) $250$ je pod nestabilní rovnováhou $300$. Šipky tam míří doleva, takže ryb ubývá čím dál
 rychleji a vymřou. Z $350$ míří šipky doprava a populace se ustálí na $700$. Rozdíl stovky ryb
@@ -732,7 +732,7 @@ začínají pod $300$, padají pod nulu; řešení nad $300$ míří k $700$.
 **6. Přepínač.** Rovnice $\dfrac{dy}{dt} = y - y^3$.
 
 a) Najdi rovnovážné stavy a urči jejich stabilitu linearizací.
-b) Nakresli fázovou přímku. Kam dojde řešení s $y(0) = 0{,}01$ a kam s $y(0) = -0{,}01$?
+b) Nakresli fázovou přímku. Kam dojde řešení s $y(0) = 0\text{,}01$ a kam s $y(0) = -0\text{,}01$?
 c) Ověř v programu (režim *Fázová přímka*, rovnice $dy/dt = y - y^3$).
 
 <details><summary>Řešení</summary>
@@ -742,7 +742,7 @@ $f'(-1) = -2$ (stabilní), $f'(0) = 1$ (nestabilní), $f'(1) = -2$ (stabilní).
 
 b) Znaménko $f$: pro $y < -1$ kladné (doprava), mezi $-1$ a $0$ záporné (doleva), mezi $0$
 a $1$ kladné (doprava), nad $1$ záporné (doleva). Šipky tedy míří k $-1$ a k $1$ a od nuly.
-Řešení s $y(0) = 0{,}01$ dojde k $1$, řešení s $y(0) = -0{,}01$ k $-1$. Nepatrný rozdíl na
+Řešení s $y(0) = 0\text{,}01$ dojde k $1$, řešení s $y(0) = -0\text{,}01$ k $-1$. Nepatrný rozdíl na
 začátku rozhodne, ve kterém ze dvou stabilních stavů systém skončí. Takhle funguje vypínač
 světla: má dvě stabilní polohy, a když ho necháš uprostřed, cvakne do jedné z nich.
 

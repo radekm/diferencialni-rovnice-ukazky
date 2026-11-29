@@ -174,7 +174,7 @@ Praktické zkušenosti z lekcí 0–11, aby je další práce nemusela objevovat
 - **Screenshoty starších lekcí se mění** s každou novou lekcí, protože postranní panel ukazuje
   seznam lekcí. Je to v pořádku, přegenerované obrázky se commitují s novou lekcí.
 - **Rovnice vedení tepla** (lekce 9, `math::pde`): tyč 10 cm, $D = 1$ cm²/s, 20 kousků
-  ($\Delta x = 0{,}5$), krok 0,1 s ($r = 0{,}4$), hranice stability 0,125 s. `Simulation`
+  ($\Delta x = 0\text{,}5$), krok 0,1 s ($r = 0\text{,}4$), hranice stability 0,125 s. `Simulation`
   ukládá všechny stavy, `mode_factor` a `mode_decay_rate` dávají zesílení vlnky za krok
   numericky a přesně, `exact_sine_series` přesné řešení pro součet sinů. Lekce 14 může
   explicitní schéma znovu použít pro Black–Scholes (po převodu na rovnici vedení tepla).
