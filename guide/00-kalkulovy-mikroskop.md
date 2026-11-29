@@ -16,7 +16,7 @@ hlavně opakování. Zároveň si v ní nachystáme tři nástroje, bez kterých
 neobejdeme:
 
 1. **zahazování infinitezimálů vyšších řádů**,
-2. **vzorec $f(x + dx) = f(x) + f'(x)\,dx$**, tedy myšlenku, že pod mikroskopem je každá
+2. **vzorec $`f(x + dx) = f(x) + f'(x)\,dx`$**, tedy myšlenku, že pod mikroskopem je každá
    hladká křivka přímka,
 3. **číslo $e$** a jeho vztah k výrazu $(1 + dx)^{1/dx}$.
 
@@ -25,7 +25,7 @@ Na konci lekce uvidíš, že ten druhý bod je motorem celé učebnice.
 ## 0.1 Nekonečně malá čísla
 
 **Infinitezimál** je číslo, které je větší než nula, ale menší než jakékoli kladné reálné číslo.
-Menší než $0{,}1$, menší než $0{,}000\,001$, menší než $10^{-1000}$. Takové číslo mezi reálnými
+Menší než $0{,}1$, menší než $`0{,}000\,001`$, menší než $10^{-1000}$. Takové číslo mezi reálnými
 čísly není, ale nic nám nebrání ho do počtů přibrat. Stejně jako kdysi matematici přibrali
 záporná čísla nebo odmocninu z $-1$.
 
@@ -39,7 +39,7 @@ Na čísla se můžeme dívat dvěma způsoby:
 - **Pod mikroskopem** vidíme, že se $3$ a $3 + dx$ liší, a to o nekonečně malý kousek $dx$.
 
 Čísla, která se liší jen o infinitezimál, nazýváme **nekonečně blízká**. Každé „konečné“ číslo
-jako $3 + dx$ nebo $3 - 7\,dx$ je nekonečně blízko právě jednomu reálnému číslu (tady $3$).
+jako $3 + dx$ nebo $`3 - 7\,dx`$ je nekonečně blízko právě jednomu reálnému číslu (tady $3$).
 To reálné číslo je to, co z něj uvidí pouhé oko.
 
 > **Poznámka k programu.** Počítač s infinitezimály počítat neumí. Program proto místo $dx$
@@ -67,7 +67,7 @@ Ve výsledku jsou dva členy různého druhu. O tom je další oddíl.
 
 ## 0.3 Řády infinitezimálů
 
-Člen $2x\,dx$ je infinitezimál **prvního řádu**: nějaké obyčejné číslo krát $dx$. Člen $(dx)^2$
+Člen $`2x\,dx`$ je infinitezimál **prvního řádu**: nějaké obyčejné číslo krát $dx$. Člen $(dx)^2$
 je infinitezimál **druhého řádu**, nekonečně malý kousek nekonečně malého kousku.
 
 Jak moc se liší? Vyděl jeden druhým:
@@ -85,7 +85,7 @@ ho neuvidíme. A tím spíš ne $(dx)^3$. Pro náš mikroskop infinitezimály vy
 neexistují.
 
 > **Pravidlo (zahazování vyšších řádů).** Když se ve výpočtu sejdou infinitezimály prvního řádu
-> s infinitezimály vyšších řádů ($(dx)^2$, $dx\,dy$, $(dx)^3$, …), ty vyšší zahodíme, jako by
+> s infinitezimály vyšších řádů ($(dx)^2$, $`dx\,dy`$, $(dx)^3$, …), ty vyšší zahodíme, jako by
 > to byly nuly.
 
 Pro $y = x^2$ tedy píšeme jednoduše
@@ -97,7 +97,7 @@ dy = 2x\,dx.
 Pravidlo má i „reálnou“ podobu, kterou uvidíš v programu. Vezmi $x = 1$ a místo $dx$ malá
 reálná čísla:
 
-| $\Delta x$ | $2x\,\Delta x$ | $(\Delta x)^2$ | $\Delta y = 2x\,\Delta x + (\Delta x)^2$ |
+| $\Delta x$ | $`2x\,\Delta x`$ | $(\Delta x)^2$ | $`\Delta y = 2x\,\Delta x + (\Delta x)^2`$ |
 |---|---|---|---|
 | $1$ | $2$ | $1$ | $3$ |
 | $0{,}1$ | $0{,}2$ | $0{,}01$ | $0{,}21$ |
@@ -121,7 +121,7 @@ do konce: druhý člen je vedle prvního nekonečněkrát menší.
 \frac{dy}{dx} = \frac{f(x + dx) - f(x)}{dx}.
 ```
 
-Pro $y = x^2$ máme $dy = 2x\,dx$, takže
+Pro $y = x^2$ máme $`dy = 2x\,dx`$, takže
 
 ```math
 \frac{dy}{dx} = \frac{2x\,dx}{dx} = 2x.
@@ -162,7 +162,7 @@ vzdálenost auta od domova v kilometrech a $t$ čas v hodinách, pak
 \frac{ds}{dt}
 ```
 
-je rychlost auta v kilometrech za hodinu. Za okamžik $dt$ ujede auto $ds = \frac{ds}{dt}\,dt$
+je rychlost auta v kilometrech za hodinu. Za okamžik $dt$ ujede auto $`ds = \frac{ds}{dt}\,dt`$
 kilometrů. Leibnizův zápis hlídá i jednotky: km lomeno h.
 
 ## 0.5 Pravidla v kostce
@@ -170,7 +170,7 @@ kilometrů. Leibnizův zápis hlídá i jednotky: km lomeno h.
 Všechna pravidla už znáš, takže jen připomenutí. U každého si všimni, jak v odvození zahazujeme
 vyšší řády.
 
-**Součet a násobek.** $d(u + v) = du + dv$ a $d(c\,u) = c\,du$ pro konstantu $c$.
+**Součet a násobek.** $d(u + v) = du + dv$ a $`d(c\,u) = c\,du`$ pro konstantu $c$.
 
 **Součin.** Když se $u$ změní na $u + du$ a $v$ na $v + dv$:
 
@@ -178,7 +178,7 @@ vyšší řády.
 d(uv) = (u + du)(v + dv) - uv = u\,dv + v\,du + du\,dv = u\,dv + v\,du.
 ```
 
-Člen $du\,dv$ je druhého řádu, takže zmizel.
+Člen $`du\,dv`$ je druhého řádu, takže zmizel.
 
 **Řetízkové pravidlo.** Když $y$ závisí na $u$ a $u$ na $x$, pak
 
@@ -244,7 +244,7 @@ Pouhým okem to znamená: pro velké $n$ je $(1 + 1/n)^n \approx e$. Ověř si n
 | $10$ | $2{,}5937$… |
 | $100$ | $2{,}7048$… |
 | $1000$ | $2{,}7169$… |
-| $1\,000\,000$ | $2{,}718280$… |
+| $`1\,000\,000`$ | $2{,}718280$… |
 | $e$ | $2{,}718281$… |
 
 Stejným postupem (zkus si to v cvičení 4) vyjde i obecnější vzorec
@@ -256,7 +256,7 @@ Stejným postupem (zkus si to v cvičení 4) vyjde i obecnější vzorec
 V lekci 3 z něj vyroste spojité úročení.
 
 **Logaritmus.** Přirozený logaritmus $\ln$ je k $e^x$ inverzní: $y = \ln x$ znamená $x = e^y$.
-Jeho derivaci odvodíme Leibnizovým zápisem. Z $x = e^y$ plyne $dx = e^y\,dy = x\,dy$, takže
+Jeho derivaci odvodíme Leibnizovým zápisem. Z $x = e^y$ plyne $`dx = e^y\,dy = x\,dy`$, takže
 
 ```math
 \frac{dy}{dx} = \frac{1}{x}.
@@ -352,19 +352,19 @@ nekonečně mnohokrát.
 
 </details>
 
-**3.** Ve výrazu $d(x^2) = 2x\,dx + (dx)^2$ zahazujeme $(dx)^2$. Proč nemůžeme zahodit
-i $2x\,dx$ (pro $x \neq 0$)?
+**3.** Ve výrazu $`d(x^2) = 2x\,dx + (dx)^2`$ zahazujeme $(dx)^2$. Proč nemůžeme zahodit
+i $`2x\,dx`$ (pro $x \neq 0$)?
 
 <details><summary>Řešení</summary>
 
-Protože $2x\,dx$ je infinitezimál prvního řádu, tedy ten, který mikroskop ukazuje a o který
+Protože $`2x\,dx`$ je infinitezimál prvního řádu, tedy ten, který mikroskop ukazuje a o který
 nám jde. Zahazovat smíme jen to, co je vedle zbytku nekonečněkrát menší. $(dx)^2$ je
-nekonečněkrát menší než $2x\,dx$, ale $2x\,dx$ vedle ničeho většího nestojí. Kdybychom ho
+nekonečněkrát menší než $`2x\,dx`$, ale $`2x\,dx`$ vedle ničeho většího nestojí. Kdybychom ho
 zahodili, dostali bychom $dy = 0$ a derivace by byla vždycky nula.
 
 </details>
 
-**4.** Co říká vzorec $f(x + dx) = f(x) + f'(x)\,dx$ geometricky?
+**4.** Co říká vzorec $`f(x + dx) = f(x) + f'(x)\,dx`$ geometricky?
 
 <details><summary>Řešení</summary>
 
@@ -380,7 +380,7 @@ $\Delta x$? Kolikrát zhruba odchylka křivky od tečny?
 <details><summary>Řešení</summary>
 
 Krok se zmenší $100\times$ (z $0{,}1$ na $0{,}001$). Odchylka je úměrná $(\Delta x)^2$,
-takže se zmenší zhruba $100^2 = 10\,000\times$.
+takže se zmenší zhruba $`100^2 = 10\,000\times`$.
 
 </details>
 
@@ -406,7 +406,7 @@ tedy exponenciála je svou vlastní derivací.
 
 <details><summary>Řešení</summary>
 
-$(3 + dx)^2 = 9 + 6\,dx + (dx)^2 = 9 + 6\,dx$ (člen $(dx)^2$ je druhého řádu, takže ho
+$`(3 + dx)^2 = 9 + 6\,dx + (dx)^2 = 9 + 6\,dx`$ (člen $(dx)^2$ je druhého řádu, takže ho
 zahodíme).
 
 </details>
@@ -429,7 +429,7 @@ Pak
 d(x^3) = (x + dx)^3 - x^3 = 3x^2\,dx + 3x\,(dx)^2 + (dx)^3 = 3x^2\,dx,
 ```
 
-protože $3x\,(dx)^2$ je druhého řádu a $(dx)^3$ třetího. Derivace je
+protože $`3x\,(dx)^2`$ je druhého řádu a $(dx)^3$ třetího. Derivace je
 
 ```math
 \frac{d(x^3)}{dx} = \frac{3x^2\,dx}{dx} = 3x^2.
@@ -445,7 +445,7 @@ protože $3x\,(dx)^2$ je druhého řádu a $(dx)^3$ třetího. Derivace je
 dy = \frac{1}{x + dx} - \frac{1}{x} = \frac{x - (x + dx)}{x(x + dx)} = \frac{-dx}{x^2 + x\,dx}.
 ```
 
-Ve jmenovateli je $x^2 + x\,dx$. To je obyčejné číslo $x^2$ plus infinitezimál, a dělit
+Ve jmenovateli je $`x^2 + x\,dx`$. To je obyčejné číslo $x^2$ plus infinitezimál, a dělit
 číslem nekonečně blízkým $x^2$ je pro mikroskop totéž jako dělit $x^2$. (Rozdíl, který tím
 vznikne, je druhého řádu; zkus si to rozmyslet.) Takže
 
@@ -463,7 +463,7 @@ To sedí s pravidlem $\frac{d}{dx} x^n = n x^{n-1}$ pro $n = -1$.
 
 <details><summary>Řešení</summary>
 
-S $u = x^2$ a $v = e^x$ je $du = 2x\,dx$ a $dv = e^x\,dx$, takže
+S $u = x^2$ a $v = e^x$ je $`du = 2x\,dx`$ a $`dv = e^x\,dx`$, takže
 
 ```math
 dy = u\,dv + v\,du = x^2 e^x\,dx + e^x \cdot 2x\,dx = (x^2 + 2x)\,e^x\,dx,
@@ -527,7 +527,7 @@ Výpočet: podle cvičení 1 (teď s reálným $\Delta x$, takže nic nezahazuje
 \Delta y = (1 + \Delta x)^3 - 1 = 3\,\Delta x + 3\,(\Delta x)^2 + (\Delta x)^3.
 ```
 
-Tečna v bodě $1$ má sklon $3$, takže předpovídá změnu $3\,\Delta x$. Odchylka je
+Tečna v bodě $1$ má sklon $3$, takže předpovídá změnu $`3\,\Delta x`$. Odchylka je
 
 ```math
 \Delta y - 3\,\Delta x = 3\,(\Delta x)^2 + (\Delta x)^3,
@@ -561,7 +561,7 @@ počátku souřadnic. (Ověř si to v programu: $y = e^x$, $x_0 = 1$, zvětšen�
 - **Infinitezimál** $dx$ je větší než nula a menší než každé kladné reálné číslo. Pouhým okem
   ho nevidíme, kalkulovým mikroskopem ano.
 - **Diferenciál:** $d\big(f(x)\big) = f(x + dx) - f(x)$.
-- **Vyšší řády zahazujeme:** $(dx)^2$, $du\,dv$ apod. jsou vedle infinitezimálů prvního řádu
+- **Vyšší řády zahazujeme:** $(dx)^2$, $`du\,dv`$ apod. jsou vedle infinitezimálů prvního řádu
   nekonečně malé, počítáme s nimi jako s nulou. (Výjimku potkáme v lekci 12.)
 - **Derivace** je podíl $\dfrac{dy}{dx}$. Když je proměnnou čas, je to rychlost změny.
 - **Pod mikroskopem je křivka přímka:**
@@ -574,7 +574,7 @@ počátku souřadnic. (Ověř si to v programu: $y = e^x$, $x_0 = 1$, zvětšen�
   $e^{dx} = 1 + dx$ a $e = (1 + dx)^{1/dx}$. Pro velké $n$ je
   $\left(1 + \frac{x}{n}\right)^n \approx e^x$.
 - **Logaritmus:** $\dfrac{d}{dx} \ln x = \dfrac{1}{x}$.
-- S reálným krokem $\Delta x$ se křivka od tečny odchýlí zhruba o $\tfrac12 f''(x)\,(\Delta x)^2$.
+- S reálným krokem $\Delta x$ se křivka od tečny odchýlí zhruba o $`\tfrac12 f''(x)\,(\Delta x)^2`$.
 
 ---
 

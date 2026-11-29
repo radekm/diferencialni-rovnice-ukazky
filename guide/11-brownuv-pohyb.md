@@ -44,7 +44,7 @@ proti času tvoří ležatou parabolu.
 
 Často se tomu říká „procházka opilce“. Jak daleko dojde opilý námořník, který na každém rohu
 zapomene, odkud šel? Mimochodem, šance, že se po sto krocích ocitne přesně tam, kde začal, je
-$7{,}96\,\%$. Je to stejné číslo jako u součtu sta mincí v lekci 10, protože je to tentýž
+$`7{,}96\,\%`$. Je to stejné číslo jako u součtu sta mincí v lekci 10, protože je to tentýž
 součet.
 
 ## 11.2 Zjemňování kroku
@@ -64,11 +64,11 @@ n\,(\Delta x)^2 = t\,\frac{(\Delta x)^2}{\Delta t}.
 Zkusme tři volby:
 
 - **$\Delta x = \Delta t$**, jako u obyčejného pohybu stálou rychlostí (dvakrát kratší čas,
-  dvakrát kratší dráha). Rozptyl je $t\,\Delta t$ a s jemnějším krokem **mizí**. Kroky se
+  dvakrát kratší dráha). Rozptyl je $`t\,\Delta t`$ a s jemnějším krokem **mizí**. Kroky se
   navzájem vyruší a chodec zůstane stát v nule. Z náhody nic nezbude.
 - **$\Delta x = \sqrt[4]{\Delta t}$**, kroky větší. Rozptyl je $t/\sqrt{\Delta t}$ a s jemnějším
   krokem **roste nade všechny meze**. Chodec se rozletí do nekonečna.
-- **$\Delta x = \sqrt{\Delta t}$.** Rozptyl je $t\,\frac{\Delta t}{\Delta t} = t$, **ať je krok
+- **$\Delta x = \sqrt{\Delta t}$.** Rozptyl je $`t\,\frac{\Delta t}{\Delta t} = t`$, **ať je krok
   jakkoli jemný**. Tohle je jediná volba, která dá smysluplnou mez.
 
 > **Pravidlo ($\sqrt{\Delta t}$).** Má-li zjemňovaná náhodná procházka v čase $t$ rozumný
@@ -81,7 +81,7 @@ Zkusme tři volby:
 > Pak je rozptyl polohy v čase $t$ roven $\sigma^2 t$.
 
 To je ta nejdůležitější a nejpodivnější věc celé lekce. U všech pohybů, které jsme dosud
-potkali, byla změna polohy za krátký čas úměrná času: $dx = v\,dt$. U náhodného pohybu je
+potkali, byla změna polohy za krátký čas úměrná času: $`dx = v\,dt`$. U náhodného pohybu je
 úměrná **odmocnině** z času. Pro krátké časy je odmocnina **mnohem větší** než čas sám:
 $\sqrt{0{,}0001} = 0{,}01$, stokrát víc.
 
@@ -176,7 +176,7 @@ dX = \mu\,dt + \sigma\,dW.
 ```
 
 Tohle je naše první **stochastická diferenciální rovnice**: změna za okamžik je součet předvídatelné
-části $\mu\,dt$ a náhodné části $\sigma\,dW$. Teď ji umíme vyřešit hned, je to zápis funkce $X$
+části $`\mu\,dt`$ a náhodné části $`\sigma\,dW`$. Teď ji umíme vyřešit hned, je to zápis funkce $X$
 výše. V lekci 12 přijdou zajímavější.
 
 Za dobu $T$ je střední hodnota $X$ rovna $\mu T$ a směrodatná odchylka $\sigma\sqrt{T}$. Drift
@@ -187,17 +187,17 @@ drift** a pro dlouhou naopak. Vyrovnají se, když $\mu T = \sigma\sqrt{T}$, ted
 T^* = \left(\frac{\sigma}{\mu}\right)^2.
 ```
 
-**Příklad: akcie.** Představ si akcii, jejíž cena roste v průměru o $\mu = 8\,\%$ ročně
-a kolísá s volatilitou $\sigma = 20\,\%$ ročně (zhruba jako široký akciový index). Změnu ceny
+**Příklad: akcie.** Představ si akcii, jejíž cena roste v průměru o $`\mu = 8\,\%`$ ročně
+a kolísá s volatilitou $`\sigma = 20\,\%`$ ročně (zhruba jako široký akciový index). Změnu ceny
 v procentech budeme pro jednoduchost brát jako $X(t)$. (Je to přiblížení; přesnější model
 přijde v lekci 12.) Burza je otevřená asi $250$ dní v roce, takže jeden obchodní den je
 $T = 1/250$ roku.
 
-- **Za den:** drift $8/250 = 0{,}032\,\%$, šum $20/\sqrt{250} \approx 1{,}26\,\%$. Šum je
-  čtyřicetkrát větší. Pravděpodobnost, že akcie za den klesne, je $49{,}0\,\%$: skoro hod
+- **Za den:** drift $`8/250 = 0{,}032\,\%`$, šum $`20/\sqrt{250} \approx 1{,}26\,\%`$. Šum je
+  čtyřicetkrát větší. Pravděpodobnost, že akcie za den klesne, je $`49{,}0\,\%`$: skoro hod
   mincí.
-- **Za rok:** drift $8\,\%$, šum $20\,\%$, pravděpodobnost ztráty $34{,}5\,\%$.
-- **Za 25 let:** drift $200\,\%$, šum $100\,\%$, pravděpodobnost ztráty $2{,}3\,\%$.
+- **Za rok:** drift $`8\,\%`$, šum $`20\,\%`$, pravděpodobnost ztráty $`34{,}5\,\%`$.
+- **Za 25 let:** drift $`200\,\%`$, šum $`100\,\%`$, pravděpodobnost ztráty $`2{,}3\,\%`$.
 
 Drift se vyrovná šumu za $(20/8)^2 = 6{,}25$ roku. Proto má smysl sledovat akcie po letech,
 a ne po dnech. Denní pohyby jsou skoro čistý šum. (Pravděpodobnosti jsme spočítali z normálního
@@ -233,7 +233,7 @@ Vydělíme $\Delta t$ a necháme krok jít k nule:
 > \frac{\partial p}{\partial t} = \frac12\,\frac{\partial^2 p}{\partial x^2},
 > ```
 >
-> tedy s teplotní vodivostí $D = \tfrac12$. Pro $\sigma\,W$ je $D = \tfrac12\sigma^2$. Řešení,
+> tedy s teplotní vodivostí $D = \tfrac12$. Pro $`\sigma\,W`$ je $D = \tfrac12\sigma^2$. Řešení,
 > které začíná v jednom bodě, je hustota normálního rozdělení s rozptylem $t$:
 >
 > ```math
@@ -263,8 +263,8 @@ V programu vyber lekci **11. Brownův pohyb**. Nahoře přepínáš mezi režimy
 Barevné lomené čáry je prvních třicet chodců. Červené čárkované čáry jsou $\pm\sqrt{n}$,
 tečkované $\pm 2\sqrt{n}$: ležaté paraboly, mezi kterými je většina chodců. Vpravo je otočený
 histogram poloh po stém kroku a normální hustota s rozptylem $100$. Simulace dala průměrnou
-polohu $-0{,}054$, rozptyl $103{,}1$ a $7{,}20\,\%$ chodců skončilo přesně v nule (teorie $0$,
-$100$ a $7{,}96\,\%$). Zkus $1000$ kroků: dav se roztáhne na asi $\pm 32$, jen třikrát víc.
+polohu $-0{,}054$, rozptyl $103{,}1$ a $`7{,}20\,\%`$ chodců skončilo přesně v nule (teorie $0$,
+$100$ a $`7{,}96\,\%`$). Zkus $1000$ kroků: dav se roztáhne na asi $\pm 32$, jen třikrát víc.
 
 **2. Zjemňování kroku.** Přepni na *Zjemňování kroku*. Je zvoleno $\Delta x = \sqrt{\Delta t}$
 a $1000$ kroků do času $1$.
@@ -272,7 +272,7 @@ a $1000$ kroků do času $1$.
 ![1000 kroků s Δx = √Δt](img/l11-zjemnovani.png)
 
 Cesty už nevypadají jako lomené čáry, ale jako roztřesené křivky. Rozptyl v čase $1$ je
-$n\,(\Delta x)^2 = 1$, simulace s tisícem chodců dala $0{,}9872$. Vpravo je graf rozptylu
+$`n\,(\Delta x)^2 = 1`$, simulace s tisícem chodců dala $0{,}9872$. Vpravo je graf rozptylu
 v čase $1$ proti počtu kroků (obě osy logaritmicky). Modrá přímka pro $\Delta x = \sqrt{\Delta t}$
 je vodorovná. Posouvej počet kroků od $1$ do $4096$: cesty jsou čím dál jemněji rozeklané,
 ale rozsah zůstává stejný.
@@ -293,7 +293,7 @@ a s jemnějším krokem roste. Všimni si, že ve všech třech obrázcích maj�
 program používá stejné hody mincí, jen je pokaždé násobí jinou délkou kroku.
 
 **5. Mikroskop.** Přepni na *Mikroskop*. Vlevo je jedna cesta Brownova pohybu na intervalu
-$[0, 1]$ (spočítaná s $262\,144$ kroky), vpravo hladká funkce.
+$[0, 1]$ (spočítaná s $`262\,144`$ kroky), vpravo hladká funkce.
 
 ![Cesta Brownova pohybu a hladká funkce bez zvětšení](img/l11-mikroskop-1.png)
 
@@ -318,21 +318,21 @@ Hladká funkce je pod tímhle mikroskopem přímka se sklonem, přesně podle le
 divoce kmitá přes celé okno a utíká z něj. Kalkulový mikroskop z něj přímku neudělá: nemá
 derivaci.
 
-**8. Drift a šum za den.** Přepni na *Drift a šum*. Je nastaven drift $8\,\%$ a volatilita
-$20\,\%$ ročně. Posuň dobu $T$ na nejkratší hodnotu, jeden obchodní den.
+**8. Drift a šum za den.** Přepni na *Drift a šum*. Je nastaven drift $`8\,\%`$ a volatilita
+$`20\,\%`$ ročně. Posuň dobu $T$ na nejkratší hodnotu, jeden obchodní den.
 
 ![Drift 8 % a volatilita 20 % během jednoho dne](img/l11-drift-den.png)
 
-Černá čára driftu je skoro vodorovná ($0{,}032\,\%$), cesty se rozlézají o $\pm 1{,}26\,\%$
-a nahoru i dolů jich jde zhruba stejně. Pravděpodobnost ztráty $49{,}0\,\%$.
+Černá čára driftu je skoro vodorovná ($`0{,}032\,\%`$), cesty se rozlézají o $`\pm 1{,}26\,\%`$
+a nahoru i dolů jich jde zhruba stejně. Pravděpodobnost ztráty $`49{,}0\,\%`$.
 
 **9. Drift a šum za 25 let.** Posuň dobu na $25$ let.
 
 ![Drift 8 % a volatilita 20 % během 25 let](img/l11-drift-25.png)
 
-Teď jasně vede drift: černá čára stoupá na $200\,\%$, pás $\pm 2\sigma\sqrt{t}$ se rozevírá jen jako
-odmocnina a skoro všechny cesty skončily v plusu. Pravděpodobnost ztráty $2{,}3\,\%$. Zkus
-volatilitu $40\,\%$: drift se vyrovná šumu až za $25$ let.
+Teď jasně vede drift: černá čára stoupá na $`200\,\%`$, pás $\pm 2\sigma\sqrt{t}$ se rozevírá jen jako
+odmocnina a skoro všechny cesty skončily v plusu. Pravděpodobnost ztráty $`2{,}3\,\%`$. Zkus
+volatilitu $`40\,\%`$: drift se vyrovná šumu až za $25$ let.
 
 ## Kontrolní otázky
 
@@ -359,7 +359,7 @@ se těžiště nehýbe.
 
 <details><summary>Řešení</summary>
 
-Rozptyl polohy v čase $t$ je $n(\Delta x)^2 = t\,\Delta t$ a s jemnějším krokem jde k nule.
+Rozptyl polohy v čase $t$ je $`n(\Delta x)^2 = t\,\Delta t`$ a s jemnějším krokem jde k nule.
 Kladné a záporné kroky se vyruší a chodec zůstane v nule. Z náhody nic nezbude.
 
 </details>
@@ -382,13 +382,13 @@ $dt$. Proto ho nesmíme zahodit, i když je to čtverec.
 
 </details>
 
-**6.** Akcie má drift $8\,\%$ a volatilitu $20\,\%$ ročně. Převládá za jeden týden drift,
+**6.** Akcie má drift $`8\,\%`$ a volatilitu $`20\,\%`$ ročně. Převládá za jeden týden drift,
 nebo šum?
 
 <details><summary>Řešení</summary>
 
 Šum. Drift a šum se vyrovnají až za $(20/8)^2 = 6{,}25$ roku. Za týden ($1/52$ roku) je drift
-asi $0{,}15\,\%$ a šum $20/\sqrt{52} \approx 2{,}8\,\%$.
+asi $`0{,}15\,\%`$ a šum $`20/\sqrt{52} \approx 2{,}8\,\%`$.
 
 </details>
 
@@ -396,7 +396,7 @@ asi $0{,}15\,\%$ a šum $20/\sqrt{52} \approx 2{,}8\,\%$.
 
 <details><summary>Řešení</summary>
 
-Rovnicí vedení tepla $\partial p/\partial t = \tfrac12\,\partial^2 p/\partial x^2$, tedy $D = \tfrac12$.
+Rovnicí vedení tepla $`\partial p/\partial t = \tfrac12\,\partial^2 p/\partial x^2`$, tedy $D = \tfrac12$.
 Pro $\sigma W$ je $D = \tfrac12\sigma^2$.
 
 </details>
@@ -431,11 +431,11 @@ Střední hodnota je $0$ (tabulka je souměrná). Rozptyl:
 \frac{16 \cdot 1 + 4 \cdot 4 + 0 \cdot 6 + 4 \cdot 4 + 16 \cdot 1}{16} = \frac{64}{16} = 4.
 ```
 
-Přesně $n = 4$, jak říká pravidlo. Návrat do nuly má pravděpodobnost $6/16 = 37{,}5\,\%$.
+Přesně $n = 4$, jak říká pravidlo. Návrat do nuly má pravděpodobnost $`6/16 = 37{,}5\,\%`$.
 
 </details>
 
-**2. Proč odmocnina.** Předpokládej, že délka kroku je $\Delta x = c\,(\Delta t)^a$ pro nějaká
+**2. Proč odmocnina.** Předpokládej, že délka kroku je $`\Delta x = c\,(\Delta t)^a`$ pro nějaká
 kladná čísla $c$ a $a$. Pro jaké $a$ má poloha v čase $t$ při $\Delta t \to 0$ konečný a nenulový
 rozptyl?
 
@@ -462,7 +462,7 @@ Podíl je $\sqrt{\Delta t}/\Delta t = 1/\sqrt{\Delta t}$.
 
 Den: $\sqrt{250} \approx 15{,}8$.
 
-Minuta: $\Delta t = 1/(250 \cdot 390) = 1/97\,500$, podíl $\sqrt{97\,500} \approx 312$.
+Minuta: $`\Delta t = 1/(250 \cdot 390) = 1/97\,500`$, podíl $`\sqrt{97\,500} \approx 312`$.
 
 Čím kratší čas, tím víc náhoda převládá nad čímkoli, co je úměrné času. Pro nekonečně krátké
 $dt$ je převaha nekonečná.
@@ -470,8 +470,7 @@ $dt$ je převaha nekonečná.
 </details>
 
 **4. Hustota řeší rovnici vedení tepla.** Ověř derivováním, že
-$p(x, t) = (2\pi t)^{-1/2}\,e^{-x^2/(2t)}$ splňuje $\dfrac{\partial p}{\partial t} =
-\dfrac12\,\dfrac{\partial^2 p}{\partial x^2}$.
+$`p(x, t) = (2\pi t)^{-1/2}\,e^{-x^2/(2t)}`$ splňuje $`\dfrac{\partial p}{\partial t} = \dfrac12\,\dfrac{\partial^2 p}{\partial x^2}`$.
 
 <details><summary>Řešení</summary>
 
@@ -484,7 +483,7 @@ Derivace podle $x$ ($t$ je konstanta). Řetízkovým pravidlem
 = \left(\frac{x^2}{t^2} - \frac{1}{t}\right) p.
 ```
 
-Derivace podle $t$ ($x$ je konstanta). Součin $(2\pi)^{-1/2}\,t^{-1/2}$ a $e^{-x^2/(2t)}$:
+Derivace podle $t$ ($x$ je konstanta). Součin $`(2\pi)^{-1/2}\,t^{-1/2}`$ a $e^{-x^2/(2t)}$:
 
 ```math
 \frac{\partial p}{\partial t}
@@ -515,14 +514,14 @@ skutečnosti trochu pomáhá i proudění teplé vody, takže to neumíchaný č
 
 </details>
 
-**6. Jak dlouho držet akcie.** Akcie má drift $\mu = 8\,\%$ a volatilitu $\sigma = 20\,\%$
+**6. Jak dlouho držet akcie.** Akcie má drift $`\mu = 8\,\%`$ a volatilitu $`\sigma = 20\,\%`$
 ročně a změnu ceny bereme jako $X(T) = \mu T + \sigma W(T)$. Jak dlouho ji musíš držet, aby
-pravděpodobnost ztráty klesla pod $5\,\%$? (Z tabulek: $\Phi(-1{,}645) = 0{,}05$.)
+pravděpodobnost ztráty klesla pod $`5\,\%`$? (Z tabulek: $\Phi(-1{,}645) = 0{,}05$.)
 
 <details><summary>Řešení</summary>
 
 Ztráta je $X(T) < 0$, tedy $Z < -\mu\sqrt{T}/\sigma$. Pravděpodobnost je $\Phi(-\mu\sqrt{T}/\sigma)$
-a ta je pod $5\,\%$, když $\mu\sqrt{T}/\sigma \ge 1{,}645$:
+a ta je pod $`5\,\%`$, když $\mu\sqrt{T}/\sigma \ge 1{,}645$:
 
 ```math
 \sqrt{T} \ge \frac{1{,}645 \cdot 20}{8} = 4{,}11,
@@ -530,7 +529,7 @@ a ta je pod $5\,\%$, když $\mu\sqrt{T}/\sigma \ge 1{,}645$:
 T \ge 16{,}9\ \text{roku}.
 ```
 
-V programu nastav dobu $16{,}9$ roku a ověř, že pravděpodobnost ztráty je $5{,}0\,\%$. (Ve
+V programu nastav dobu $16{,}9$ roku a ověř, že pravděpodobnost ztráty je $`5{,}0\,\%`$. (Ve
 skutečném světě je to složitější: volatilita se mění, drift nikdo nezná přesně a vliv má
 i inflace. Řád velikosti ale sedí.)
 
@@ -548,10 +547,9 @@ i inflace. Řád velikosti ale sedí.)
   derivaci a je **soběpodobný** (čas $k$-krát, výška $\sqrt{k}$-krát).
 - **$(dW)^2$ má střední hodnotu $dt$**: je prvního řádu a nesmí se zahodit. Součet $(\Delta W)^2$
   přes interval délky $t$ je skoro přesně $t$.
-- **Drift a šum:** $dX = \mu\,dt + \sigma\,dW$. Drift roste jako $T$, šum jako $\sqrt{T}$,
+- **Drift a šum:** $`dX = \mu\,dt + \sigma\,dW`$. Drift roste jako $T$, šum jako $\sqrt{T}$,
   vyrovnají se v čase $(\sigma/\mu)^2$.
-- Hustota Brownova pohybu splňuje **rovnici vedení tepla** $\partial p/\partial t =
-  \tfrac12\,\partial^2 p/\partial x^2$. Teplo je náhodný pohyb molekul (Einstein 1905).
+- Hustota Brownova pohybu splňuje **rovnici vedení tepla** $`\partial p/\partial t = \tfrac12\,\partial^2 p/\partial x^2`$. Teplo je náhodný pohyb molekul (Einstein 1905).
 
 ---
 

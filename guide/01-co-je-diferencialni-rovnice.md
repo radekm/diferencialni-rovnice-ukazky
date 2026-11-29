@@ -39,12 +39,12 @@ Zapsat totéž můžeme i infinitezimálně. Vynásobíme obě strany $dt$:
 dy = 0{,}05\,y\,dt.
 ```
 
-*Za okamžik $dt$ přibude $0{,}05\,y\,dt$.* Tenhle zápis budeme používat často, protože
+*Za okamžik $dt$ přibude $`0{,}05\,y\,dt`$.* Tenhle zápis budeme používat často, protože
 přesně popisuje, co se děje „teď“.
 
 **Další příklady** (zatím jen pro představu; každému se budeme věnovat později):
 
-- Hrnek čaje o teplotě $T$ (ve stupních Celsia) v pokoji s teplotou $20\,^\circ\mathrm{C}$:
+- Hrnek čaje o teplotě $T$ (ve stupních Celsia) v pokoji s teplotou $`20\,^\circ\mathrm{C}`$:
   ```math
   \frac{dT}{dt} = -k\,(T - 20).
   ```
@@ -65,16 +65,16 @@ V této a několika dalších lekcích se budeme věnovat rovnicím **prvního �
 ```
 
 kde $f$ je nějaký předpis, který z času a současné hodnoty spočítá rychlost změny.
-U rovnice $dy/dt = 0{,}05\,y$ je $f(t, y) = 0{,}05\,y$; čas $t$ v předpisu vůbec nevystupuje.
+U rovnice $`dy/dt = 0{,}05\,y`$ je $`f(t, y) = 0{,}05\,y`$; čas $t$ v předpisu vůbec nevystupuje.
 
 ## 1.2 Co je řešení
 
 **Řešení** diferenciální rovnice je funkce, která po dosazení rovnici splní, a to v každém
 okamžiku $t$.
 
-**Příklad.** Je $y = e^{0{,}05 t}$ řešením rovnice $dy/dt = 0{,}05\,y$?
+**Příklad.** Je $y = e^{0{,}05 t}$ řešením rovnice $`dy/dt = 0{,}05\,y`$?
 
-Spočítáme derivaci. Podle řetízkového pravidla (s $u = 0{,}05\,t$, takže $du/dt = 0{,}05$):
+Spočítáme derivaci. Podle řetízkového pravidla (s $`u = 0{,}05\,t`$, takže $du/dt = 0{,}05$):
 
 ```math
 \frac{dy}{dt} = \frac{d\left(e^u\right)}{du} \cdot \frac{du}{dt} = e^{0{,}05 t} \cdot 0{,}05 = 0{,}05\,y.
@@ -82,26 +82,26 @@ Spočítáme derivaci. Podle řetízkového pravidla (s $u = 0{,}05\,t$, takže 
 
 Levá strana se rovná pravé pro každé $t$, takže ano, je to řešení.
 
-Stejně tak je řešením $y = 1000\,e^{0{,}05 t}$, $y = 7\,e^{0{,}05 t}$ nebo $y = -3\,e^{0{,}05 t}$.
-Obecně $y = C\,e^{0{,}05 t}$ pro libovolnou konstantu $C$ (ověř si to). Speciálně pro $C = 0$
+Stejně tak je řešením $`y = 1000\,e^{0{,}05 t}`$, $`y = 7\,e^{0{,}05 t}`$ nebo $`y = -3\,e^{0{,}05 t}`$.
+Obecně $`y = C\,e^{0{,}05 t}`$ pro libovolnou konstantu $C$ (ověř si to). Speciálně pro $C = 0$
 dostaneme řešení $y = 0$: na prázdném účtu nic nepřibývá.
 
-**Příklad, který nevyjde.** Je řešením $y = 1 + 0{,}05\,t$? Derivace je $dy/dt = 0{,}05$, ale
-pravá strana je $0{,}05\,y = 0{,}05 + 0{,}0025\,t$. Ty se rovnají jen pro $t = 0$, ne pro
+**Příklad, který nevyjde.** Je řešením $`y = 1 + 0{,}05\,t`$? Derivace je $dy/dt = 0{,}05$, ale
+pravá strana je $`0{,}05\,y = 0{,}05 + 0{,}0025\,t`$. Ty se rovnají jen pro $t = 0$, ne pro
 každé $t$. Není to řešení. (Je to „úrok“, který se počítá pořád jen z původní částky, takže
 neroste s rostoucím zůstatkem.)
 
 ## 1.3 Počáteční podmínka
 
 Diferenciální rovnice má obvykle **nekonečně mnoho řešení**. To dává smysl: rovnice
-$dy = 0{,}05\,y\,dt$ popisuje, *jak se* účet vyvíjí, ale neříká, kolik na něm bylo na začátku.
+$`dy = 0{,}05\,y\,dt`$ popisuje, *jak se* účet vyvíjí, ale neříká, kolik na něm bylo na začátku.
 Tuhle chybějící informaci dodá **počáteční podmínka**, například
 
 ```math
 y(0) = 1000.
 ```
 
-Z řešení $y = C\,e^{0{,}05 t}$ dosazením $t = 0$ dostaneme $y(0) = C\,e^0 = C$, takže $C = 1000$
+Z řešení $`y = C\,e^{0{,}05 t}`$ dosazením $t = 0$ dostaneme $`y(0) = C\,e^0 = C`$, takže $C = 1000$
 a řešení je
 
 ```math
@@ -142,10 +142,10 @@ krocích“ budeme v lekci 2 dělat i ručně a s konečnými kroky. Tak vznikne
 ## 1.5 Co se dá vyčíst z pole bez vzorců
 
 **Konstantní řešení.** Kde je pravá strana nulová podél celé vodorovné přímky, tam je sama
-ta přímka řešením. U $dy/dt = 0{,}05\,y$ je to $y = 0$. U $dy/dt = y(1 - y)$ jsou to $y = 0$
+ta přímka řešením. U $`dy/dt = 0{,}05\,y`$ je to $y = 0$. U $dy/dt = y(1 - y)$ jsou to $y = 0$
 a $y = 1$. Takovým řešením se říká **rovnovážné stavy** a budou hlavní postavou lekce 4.
 
-**Rovnice bez $t$ na pravé straně.** Když $f$ závisí jen na $y$ (jako $0{,}05\,y$ nebo
+**Rovnice bez $t$ na pravé straně.** Když $f$ závisí jen na $y$ (jako $`0{,}05\,y`$ nebo
 $y(1 - y)$), je sklon pro dané $y$ v každém čase stejný. Pole pak vypadá v každém svislém
 sloupci stejně a řešení jsou navzájem jen posunutá v čase. Takovým rovnicím se říká
 **autonomní**.
@@ -164,7 +164,7 @@ také, že žádné řešení, které začíná pod jedničkou, se přes jednič
 V programu vyber lekci **1. Směrové pole**. Program kreslí řešení numericky a velmi přesně;
 jak se to dělá, uvidíme v lekcích 2 a 8.
 
-**1. Pole bez řešení.** Na začátku je zvolená rovnice $dy/dt = k\,y$ s $k = 0{,}5$.
+**1. Pole bez řešení.** Na začátku je zvolená rovnice $`dy/dt = k\,y`$ s $k = 0{,}5$.
 
 ![Směrové pole rovnice dy/dt = 0,5 y](img/l01-smerove-pole.png)
 
@@ -228,11 +228,11 @@ Sklon je $f(1, 3) = 1 - 3 = -2$. Je záporný, takže řešení tam klesá.
 
 </details>
 
-**4.** Kolik řešení má rovnice $dy/dt = 0{,}05\,y$? Co z nich vybere jedno konkrétní?
+**4.** Kolik řešení má rovnice $`dy/dt = 0{,}05\,y`$? Co z nich vybere jedno konkrétní?
 
 <details><summary>Řešení</summary>
 
-Nekonečně mnoho, $y = C\,e^{0{,}05 t}$ pro každé $C$. Jedno konkrétní vybere počáteční
+Nekonečně mnoho, $`y = C\,e^{0{,}05 t}`$ pro každé $C$. Jedno konkrétní vybere počáteční
 podmínka, třeba $y(0) = 1000$ dá $C = 1000$.
 
 </details>
@@ -272,8 +272,8 @@ U $t - y$: $t - c = 0$ by muselo platit pro každé $t$, což nejde. Tahle rovni
 
 ## Cvičení
 
-**1.** Ověř, že $y = C\,e^{kt}$ je řešením rovnice $dy/dt = k\,y$ pro každou konstantu $C$.
-Pak najdi řešení rovnice $dy/dt = 0{,}5\,y$ s počáteční podmínkou $y(0) = 3$ a spočítej $y(2)$.
+**1.** Ověř, že $`y = C\,e^{kt}`$ je řešením rovnice $`dy/dt = k\,y`$ pro každou konstantu $C$.
+Pak najdi řešení rovnice $`dy/dt = 0{,}5\,y`$ s počáteční podmínkou $y(0) = 3$ a spočítej $y(2)$.
 
 <details><summary>Řešení</summary>
 
@@ -283,7 +283,7 @@ Podle řetízkového pravidla je
 \frac{dy}{dt} = C \cdot k\,e^{kt} = k \cdot C\,e^{kt} = k\,y.
 ```
 
-Pro $k = 0{,}5$ a $y(0) = 3$: $y(0) = C\,e^0 = C$, takže $C = 3$ a $y = 3\,e^{0{,}5 t}$.
+Pro $k = 0{,}5$ a $y(0) = 3$: $`y(0) = C\,e^0 = C`$, takže $C = 3$ a $`y = 3\,e^{0{,}5 t}`$.
 
 ```math
 y(2) = 3\,e^{0{,}5 \cdot 2} = 3e \approx 8{,}15.
@@ -291,7 +291,7 @@ y(2) = 3\,e^{0{,}5 \cdot 2} = 3e \approx 8{,}15.
 
 </details>
 
-**2.** Ověř, že $y = t - 1 + C\,e^{-t}$ je řešením rovnice $dy/dt = t - y$ pro každé $C$.
+**2.** Ověř, že $`y = t - 1 + C\,e^{-t}`$ je řešením rovnice $dy/dt = t - y$ pro každé $C$.
 
 a) Najdi řešení s $y(0) = 2$.
 b) Které řešení je přímka? Proč se k ní ostatní řešení přimknou?
@@ -299,7 +299,7 @@ c) Ve kterém bodě má řešení z části a) minimum?
 
 <details><summary>Řešení</summary>
 
-Derivace: $\dfrac{dy}{dt} = 1 - C\,e^{-t}$. Pravá strana:
+Derivace: $`\dfrac{dy}{dt} = 1 - C\,e^{-t}`$. Pravá strana:
 
 ```math
 t - y = t - \left(t - 1 + C\,e^{-t}\right) = 1 - C\,e^{-t}.
@@ -307,21 +307,21 @@ t - y = t - \left(t - 1 + C\,e^{-t}\right) = 1 - C\,e^{-t}.
 
 Obě strany se rovnají, takže je to řešení.
 
-a) $y(0) = 0 - 1 + C = 2$, tedy $C = 3$ a $y = t - 1 + 3\,e^{-t}$.
+a) $y(0) = 0 - 1 + C = 2$, tedy $C = 3$ a $`y = t - 1 + 3\,e^{-t}`$.
 
-b) Pro $C = 0$ dostaneme přímku $y = t - 1$. U ostatních řešení se od ní liší člen $C\,e^{-t}$,
+b) Pro $C = 0$ dostaneme přímku $y = t - 1$. U ostatních řešení se od ní liší člen $`C\,e^{-t}`$,
 a ten s rostoucím časem rychle mizí (třeba $e^{-5} \approx 0{,}007$). Proto se všechna řešení
 k přímce $y = t - 1$ přimknou. V programu je to červené řešení s $y(0) = -1$.
 
 c) Minimum je tam, kde je sklon nulový: $dy/dt = t - y = 0$, tedy $y = t$. Zároveň
-$dy/dt = 1 - 3\,e^{-t} = 0$, tedy $e^{-t} = 1/3$ a $t = \ln 3 \approx 1{,}10$. Pak
+$`dy/dt = 1 - 3\,e^{-t} = 0`$, tedy $e^{-t} = 1/3$ a $t = \ln 3 \approx 1{,}10$. Pak
 $y = t = \ln 3 \approx 1{,}10$. Minimum leží v bodě $(\ln 3, \ln 3)$. Ověř si to v programu:
 fialové řešení s $y(0) = 2$ má nejnižší bod kousek vpravo od $t = 1$ ve výšce asi $1{,}1$.
 
 </details>
 
 **3.** Bez programu: nakresli si na papír směrové pole rovnice $dy/dt = -y$ v bodech, kde
-$t \in \{0, 1, 2\}$ a $y \in \{-1, 0, 1, 2\}$. Načrtni několik řešení a odhadni jejich vzorec.
+$`t \in \{0, 1, 2\}`$ a $`y \in \{-1, 0, 1, 2\}`$. Načrtni několik řešení a odhadni jejich vzorec.
 
 <details><summary>Řešení</summary>
 
@@ -332,12 +332,12 @@ Sklon je $-y$ a nezávisí na $t$, takže v každém sloupci je stejný:
 | sklon | $-2$ | $-1$ | $0$ | $1$ |
 
 Nad osou úsečky klesají, pod osou stoupají, na ose jsou vodorovné. Všechna řešení se proto
-blíží k nule, a čím jsou blíž, tím pomaleji. Podle cvičení 1 s $k = -1$ je to $y = C\,e^{-t}$.
-V programu si to ověříš rovnicí $dy/dt = k\,y$ s $k = -1$.
+blíží k nule, a čím jsou blíž, tím pomaleji. Podle cvičení 1 s $k = -1$ je to $`y = C\,e^{-t}`$.
+V programu si to ověříš rovnicí $`dy/dt = k\,y`$ s $k = -1$.
 
 </details>
 
-**4.** Účet se spořením se řídí rovnicí $dy/dt = 0{,}05\,y$, kde $y$ je zůstatek v korunách
+**4.** Účet se spořením se řídí rovnicí $`dy/dt = 0{,}05\,y`$, kde $y$ je zůstatek v korunách
 a $t$ čas v letech.
 
 a) V jakých jednotkách je $dy/dt$? Jakou rychlostí roste účet se zůstatkem 1000 Kč a jakou se
@@ -349,7 +349,7 @@ b) Na začátku je na účtu 1000 Kč. Kolik tam bude za 10 let?
 a) $dy/dt$ je v korunách za rok (Kč lomeno rok, jak napovídá Leibnizův zápis). Při 1000 Kč je
 $dy/dt = 0{,}05 \cdot 1000 = 50$ Kč za rok, při 2000 Kč je to 100 Kč za rok.
 
-b) Řešení s $y(0) = 1000$ je $y = 1000\,e^{0{,}05 t}$, takže
+b) Řešení s $y(0) = 1000$ je $`y = 1000\,e^{0{,}05 t}`$, takže
 
 ```math
 y(10) = 1000\,e^{0{,}5} \approx 1648{,}72\ \text{Kč}.
@@ -402,7 +402,7 @@ největší, $0{,}25$, a u jedničky klesá k nule. Proto tvar písmene S.)
 
 - **Diferenciální rovnice** je rovnice pro neznámou funkci, ve které vystupuje její derivace.
   Rovnice prvního řádu má tvar $\dfrac{dy}{dt} = f(t, y)$, infinitezimálně
-  $dy = f(t, y)\,dt$.
+  $`dy = f(t, y)\,dt`$.
 - **Řešení** je funkce, která rovnici splní v každém okamžiku. Ověřuje se dosazením.
 - Rovnice má obvykle nekonečně mnoho řešení. Jedno vybere **počáteční podmínka** $y(t_0) = y_0$.
 - **Směrové pole** ukazuje v každém bodě sklon $f(t, y)$. Graf řešení se úseček pole dotýká;
@@ -410,8 +410,8 @@ největší, $0{,}25$, a u jedničky klesá k nule. Proto tvar písmene S.)
 - Konstantní řešení (**rovnovážné stavy**) leží tam, kde je pravá strana pro všechna $t$ nulová.
 - Rovnice bez $t$ na pravé straně je **autonomní**: pole je v každém sloupci stejné.
 - Dvě různá řešení se nekříží.
-- $\dfrac{d}{dt}\left(C\,e^{kt}\right) = k\,C\,e^{kt}$, takže $y = C\,e^{kt}$ řeší
-  $\dfrac{dy}{dt} = k\,y$.
+- $`\dfrac{d}{dt}\left(C\,e^{kt}\right) = k\,C\,e^{kt}`$, takže $`y = C\,e^{kt}`$ řeší
+  $`\dfrac{dy}{dt} = k\,y`$.
 
 ---
 

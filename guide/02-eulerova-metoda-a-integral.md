@@ -6,7 +6,7 @@ nekonečně malých kroků integrál.*
 ## Úvod
 
 V lekci 1 jsme viděli, že se řešení nechává unášet směrovým polem: z bodu $(t, y)$ se za
-okamžik $dt$ posune do bodu $(t + dt,\; y + f(t, y)\,dt)$. Počítač ani člověk s tužkou ale
+okamžik $dt$ posune do bodu $`(t + dt,\; y + f(t, y)\,dt)`$. Počítač ani člověk s tužkou ale
 nekonečně malé kroky dělat neumí. Co kdybychom místo $dt$ vzali malý, ale obyčejný krok
 $\Delta t$? Dostaneme **Eulerovu metodu**, nejjednodušší způsob, jak diferenciální rovnici
 vyřešit numericky.
@@ -35,7 +35,7 @@ V novém bodě se znovu zeptáme rovnice na sklon a uděláme další krok. Obec
 >
 > Nová hodnota = stará hodnota + sklon × délka kroku.
 
-Je to přesně vzorec $f(x + dx) = f(x) + f'(x)\,dx$ z lekce 0, jen s konečným krokem místo
+Je to přesně vzorec $`f(x + dx) = f(x) + f'(x)\,dx`$ z lekce 0, jen s konečným krokem místo
 nekonečně malého. Proto je výsledek jen přibližný: během kroku se sklon mění, ale Eulerova metoda
 počítá celý krok se sklonem ze začátku.
 
@@ -58,7 +58,7 @@ sčítají.
 ## 2.2 Menší kroky
 
 Zmenšeme krok. Pro rovnici $dy/dt = y$ s $y(0) = 1$ násobí každý Eulerův krok hodnotu číslem
-$1 + \Delta t$ (protože $y_{n+1} = y_n + y_n\,\Delta t = (1 + \Delta t)\,y_n$). Do času $1$ vede
+$1 + \Delta t$ (protože $`y_{n+1} = y_n + y_n\,\Delta t = (1 + \Delta t)\,y_n`$). Do času $1$ vede
 $1/\Delta t$ kroků, takže
 
 ```math
@@ -107,7 +107,7 @@ rovnice $dy/dt = t$.) Eulerova metoda z času $a$ do času $b$ v $N$ krocích d�
 y_N = y_0 + f(t_0)\,\Delta t + f(t_1)\,\Delta t + \dots + f(t_{N-1})\,\Delta t.
 ```
 
-Každý člen $f(t_n)\,\Delta t$ je výška krát šířka, tedy **plocha obdélníčku** se šířkou
+Každý člen $`f(t_n)\,\Delta t`$ je výška krát šířka, tedy **plocha obdélníčku** se šířkou
 $\Delta t$ a výškou $f(t_n)$. Celková změna $y_N - y_0$ je součet ploch obdélníčků pod grafem
 funkce $f$. S menšími kroky přiléhají obdélníčky ke grafu čím dál lépe a součet se blíží ploše
 pod grafem.
@@ -124,18 +124,18 @@ Pro takový nekonečný součet zavedl Leibniz zvláštní značku:
 \int_a^b f(t)\,dt
 ```
 
-čti „integrál od $a$ do $b$ z $f(t)\,dt$“. Znak $\int$ je protažené písmeno S jako *summa*,
-součet. Výraz $f(t)\,dt$ za ním je jeden typický sčítanec: nekonečně tenký obdélníček na místě
+čti „integrál od $a$ do $b$ z $`f(t)\,dt`$“. Znak $\int$ je protažené písmeno S jako *summa*,
+součet. Výraz $`f(t)\,dt`$ za ním je jeden typický sčítanec: nekonečně tenký obdélníček na místě
 $t$. Meze $a$ a $b$ říkají, od kterého $t$ do kterého sčítáme.
 
-> **Definice (integrál).** $\displaystyle\int_a^b f(t)\,dt$ je součet všech výrazů $f(t)\,dt$
+> **Definice (integrál).** $`\displaystyle\int_a^b f(t)\,dt`$ je součet všech výrazů $`f(t)\,dt`$
 > pro $t$ od $a$ do $b$, kde $dt$ je nekonečně malé.
 
 **Plocha pod grafem.** Pokud je $f$ kladná, je integrál plocha mezi grafem a osou $t$. Kde je
-$f$ záporná, je i obdélníček $f(t)\,dt$ záporný. Plochy pod osou se tedy **odečítají**.
+$f$ záporná, je i obdélníček $`f(t)\,dt`$ záporný. Plochy pod osou se tedy **odečítají**.
 
 **Nejen plocha.** Integrál sčítá cokoli, co jde rozložit na nekonečně malé kousky. Když auto
-jede rychlostí $v(t)$ kilometrů za hodinu, ujede za okamžik $dt$ (hodin) dráhu $v(t)\,dt$
+jede rychlostí $v(t)$ kilometrů za hodinu, ujede za okamžik $dt$ (hodin) dráhu $`v(t)\,dt`$
 (kilometrů). Během okamžiku se rychlost nestihne změnit, je *lokálně konstantní*. Celá dráha
 od času $a$ do času $b$ je součet:
 
@@ -147,16 +147,16 @@ Celý postup integrálního počtu je vždycky stejný: **rozlož** celek na nek
 na kterých je všechno konstantní a snadno spočitatelné, a pak je zase **slož** dohromady
 integrálem.
 
-**Příklad.** $\int_0^2 t\,dt$ je plocha pod přímkou $f(t) = t$ od $0$ do $2$. To je
+**Příklad.** $`\int_0^2 t\,dt`$ je plocha pod přímkou $f(t) = t$ od $0$ do $2$. To je
 pravoúhlý trojúhelník s odvěsnami $2$ a $2$, takže integrál je $\frac{2 \cdot 2}{2} = 2$.
 
-U trojúhelníku jsme měli štěstí. Jak ale spočítat třeba $\int_0^1 t^2\,dt$, plochu pod
+U trojúhelníku jsme měli štěstí. Jak ale spočítat třeba $`\int_0^1 t^2\,dt`$, plochu pod
 parabolou?
 
 ## 2.5 Hlavní věta: jak spočítat nekonečný součet
 
 Představ si, že znáš funkci $F$, jejíž derivace je $f$, tedy $F'(t) = f(t)$. Pak
-$dF = F'(t)\,dt = f(t)\,dt$. Každý nekonečně tenký obdélníček v integrálu je tedy nekonečně
+$`dF = F'(t)\,dt = f(t)\,dt`$. Každý nekonečně tenký obdélníček v integrálu je tedy nekonečně
 malá změna funkce $F$:
 
 ```math
@@ -178,7 +178,7 @@ rozdíl nadmořských výšek cíle a startu.
 Funkci $F$ s derivací $F' = f$ se říká **primitivní funkce** k $f$. Najít ji znamená derivovat
 pozpátku.
 
-**Příklad.** $\int_0^1 t^2\,dt$. Primitivní funkce k $t^2$ je $t^3/3$ (ověř derivováním). Takže
+**Příklad.** $`\int_0^1 t^2\,dt`$. Primitivní funkce k $t^2$ je $t^3/3$ (ověř derivováním). Takže
 
 ```math
 \int_0^1 t^2\,dt = \frac{1^3}{3} - \frac{0^3}{3} = \frac13.
@@ -196,7 +196,7 @@ funkcí je jen tabulka derivací čtená pozpátku:
 | $t^n$ (pro $n \neq -1$) | $\dfrac{t^{n+1}}{n+1}$ |
 | $1/t$ (pro $t > 0$) | $\ln t$ |
 | $e^t$ | $e^t$ |
-| $e^{kt}$ | $\dfrac{1}{k}\,e^{kt}$ |
+| $e^{kt}$ | $`\dfrac{1}{k}\,e^{kt}`$ |
 | $\cos t$ | $\sin t$ |
 | $\sin t$ | $-\cos t$ |
 
@@ -219,7 +219,7 @@ Slovy: hodnota v čase $t$ = počáteční hodnota + součet všech přírůstk�
 
 **Jsou to všechna řešení?** V lekci 1 (cvičení 5) jsme slíbili, že rovnice $dy/dt = t$ nemá
 jiná řešení než $y = t^2/2 + C$. Teď to vidíme: libovolné řešení splňuje
-$y(t) = y(0) + \int_0^t s\,ds = y(0) + t^2/2$. Jinak řečeno: dvě funkce se stejnou derivací se
+$`y(t) = y(0) + \int_0^t s\,ds = y(0) + t^2/2`$. Jinak řečeno: dvě funkce se stejnou derivací se
 liší jen o konstantu, protože jejich rozdíl má derivaci nulovou, a funkce, která se v žádném
 okamžiku nemění, je konstantní. (Auto, jehož rychloměr ukazuje pořád nulu, stojí na místě.)
 
@@ -291,7 +291,7 @@ takže výpočet bude trvat asi desetkrát déle.
 
 </details>
 
-**4.** Co znamená výraz $f(t)\,dt$ uvnitř integrálu?
+**4.** Co znamená výraz $`f(t)\,dt`$ uvnitř integrálu?
 
 <details><summary>Řešení</summary>
 
@@ -300,7 +300,7 @@ Integrál je součet všech takových obdélníčků.
 
 </details>
 
-**5.** Kolik je $\int_0^3 5\,dt$?
+**5.** Kolik je $`\int_0^3 5\,dt`$?
 
 <details><summary>Řešení</summary>
 
@@ -310,11 +310,11 @@ je $5t$, takže $5 \cdot 3 - 5 \cdot 0 = 15$.
 </details>
 
 **6.** Funkce $v(t)$ je rychlost auta v km/h a $t$ čas v hodinách. Co znamená
-$\int_1^3 v(t)\,dt$ a v jakých je to jednotkách?
+$`\int_1^3 v(t)\,dt`$ a v jakých je to jednotkách?
 
 <details><summary>Řešení</summary>
 
-Dráhu, kterou auto ujede mezi první a třetí hodinou. Každý kousek $v(t)\,dt$ je v km/h krát h,
+Dráhu, kterou auto ujede mezi první a třetí hodinou. Každý kousek $`v(t)\,dt`$ je v km/h krát h,
 tedy v kilometrech, a jejich součet taky.
 
 </details>
@@ -333,7 +333,7 @@ celková změna, tedy $F(b) - F(a)$. Mezilehlé hodnoty se v součtu navzájem v
 <details><summary>Řešení</summary>
 
 Ano, protože derivace konstanty je nula, takže $(F + 7)' = F' = f$. Proto se k primitivní
-funkci připisuje „$+\,C$“.
+funkci připisuje „$`+\,C`$“.
 
 </details>
 
@@ -379,7 +379,7 @@ krokem dává přesné řešení.
 
 </details>
 
-**3.** Spočítej $\int_0^3 t^2\,dt$ hlavní větou. Pak spočítej součet tří obdélníčků šířky $1$
+**3.** Spočítej $`\int_0^3 t^2\,dt`$ hlavní větou. Pak spočítej součet tří obdélníčků šířky $1$
 s výškou na levém kraji. Proč je součet menší?
 
 <details><summary>Řešení</summary>
@@ -411,7 +411,7 @@ průměr počáteční rychlosti $10$ a konečné $18$.)
 
 </details>
 
-**5.** Spočítej $\int_{-2}^{2} t\,dt$ a vysvětli výsledek pomocí ploch. V programu nastav
+**5.** Spočítej $`\int_{-2}^{2} t\,dt`$ a vysvětli výsledek pomocí ploch. V programu nastav
 $f(t) = t$ od $-2$ do $2$ a zapiš součty obdélníčků pro $n = 4$ a $n = 100$.
 
 <details><summary>Řešení</summary>
@@ -436,9 +436,9 @@ b) $dy/dt = e^{t}$, $y(0) = 0$.
 
 <details><summary>Řešení</summary>
 
-a) $y(t) = y(0) + \int_0^t \cos s\,ds = 1 + \big[\sin s\big]_0^t = 1 + \sin t$.
+a) $`y(t) = y(0) + \int_0^t \cos s\,ds = 1 + \big[\sin s\big]_0^t = 1 + \sin t`$.
 
-b) $y(t) = 0 + \int_0^t e^s\,ds = \big[e^s\big]_0^t = e^t - 1$.
+b) $`y(t) = 0 + \int_0^t e^s\,ds = \big[e^s\big]_0^t = e^t - 1`$.
 
 Ověř dosazením: $\frac{d}{dt}(1 + \sin t) = \cos t$ a $1 + \sin 0 = 1$. Podobně
 $\frac{d}{dt}(e^t - 1) = e^t$ a $e^0 - 1 = 0$.
@@ -447,18 +447,18 @@ $\frac{d}{dt}(e^t - 1) = e^t$ a $e^0 - 1 = 0$.
 
 ## Shrnutí
 
-- **Eulerova metoda:** $y_{n+1} = y_n + f(t_n, y_n)\,\Delta t$. Je to krok po tečně s konečným
+- **Eulerova metoda:** $`y_{n+1} = y_n + f(t_n, y_n)\,\Delta t`$. Je to krok po tečně s konečným
   krokem.
 - Chyba Eulerovy metody je zhruba úměrná kroku $\Delta t$ (metoda prvního řádu).
 - S nekonečně malým krokem $dt$ je Eulerův krok přesný: řešení je nekonečně mnoho nekonečně
   malých kroků po směrovém poli.
-- **Integrál** $\displaystyle\int_a^b f(t)\,dt$ je součet nekonečně mnoha nekonečně tenkých
-  obdélníčků $f(t)\,dt$. Je to plocha pod grafem (pod osou záporně), ale i dráha z rychlosti
+- **Integrál** $`\displaystyle\int_a^b f(t)\,dt`$ je součet nekonečně mnoha nekonečně tenkých
+  obdélníčků $`f(t)\,dt`$. Je to plocha pod grafem (pod osou záporně), ale i dráha z rychlosti
   nebo jakýkoli celkový přírůstek z rychlosti růstu.
-- **Hlavní věta:** je-li $F' = f$, pak $\displaystyle\int_a^b f(t)\,dt = \int_a^b dF = F(b) - F(a)$.
+- **Hlavní věta:** je-li $F' = f$, pak $`\displaystyle\int_a^b f(t)\,dt = \int_a^b dF = F(b) - F(a)`$.
   Součet všech nekonečně malých změn je celková změna.
 - **Primitivní funkce** je funkce se zadanou derivací; je určená až na konstantu $C$.
-- Rovnice $\dfrac{dy}{dt} = f(t)$ má řešení $y(t) = y(0) + \displaystyle\int_0^t f(s)\,ds$.
+- Rovnice $\dfrac{dy}{dt} = f(t)$ má řešení $`y(t) = y(0) + \displaystyle\int_0^t f(s)\,ds`$.
 
 ---
 

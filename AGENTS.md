@@ -101,6 +101,13 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 
 - Markdown pro GitHub. Vzorce v textu `$...$`, samostatné vzorce v bloku ` ```math `
   (spolehlivější než `$$` na GitHubu).
+- Inline vzorec, který obsahuje backslash a za ním interpunkci (`\,`, `\;`, `\!`, `\{`, …),
+  se píše jako `` $`...`$ ``, celý na jednom řádku. Jinak GitHub tuto dvojici zpracuje jako
+  markdownovou escape sekvenci a místo úzké mezery `\,` zobrazí čárku. V blocích ` ```math `
+  se nic měnit nemusí. Hlídá to test `guide_check`.
+- Násobení se v učebnici zapisuje tak, že činitelé stojí vedle sebe, oddělení úzkou mezerou `\,`
+  ($`k\,y`$, $`f(x)\,dx`$). Středová tečka `\cdot` se dává mezi čísla ($2 \cdot 3{,}5$) a tam,
+  kde by bez ní zápis nebyl jasný.
 - GitHub nepovoluje makro `\operatorname`. Názvy funkcí a operátorů se píšou přes `\mathrm`
   (`\mathrm{Var}[X]`, `\mathrm{arctg}`).
 - Jeden soubor na lekci: `guide/NN-nazev-bez-diakritiky.md`. Obsah je v `guide/README.md`.
@@ -136,19 +143,19 @@ nic necituje ani nepřekládá. Všechny výklady, příklady a cvičení jsou v
   Pod mikroskopem je hladká křivka rovná čára.
 - **Diferenciál jako rozdíl.** $d(f(x)) = f(x + dx) - f(x)$. Derivaci počítáme jako podíl
   dvou infinitezimálních změn $dy/dx$.
-- **Zanedbávání vyšších řádů.** Infinitezimály druhého a vyššího řádu ($(dx)^2$, $du\,dv$) vedle
+- **Zanedbávání vyšších řádů.** Infinitezimály druhého a vyššího řádu ($(dx)^2$, $`du\,dv`$) vedle
   infinitezimálů prvního řádu zahazujeme, jako by to byly nuly. Například
-  $(x+dx)^2 = x^2 + 2x\,dx$. (Tohle pravidlo se v lekci o Itôově lemmatu záměrně a dramaticky
+  $`(x+dx)^2 = x^2 + 2x\,dx`$. (Tohle pravidlo se v lekci o Itôově lemmatu záměrně a dramaticky
   „poruší“: $dW$ je řádu $\sqrt{dt}$, takže $(dW)^2 = dt$ je prvního řádu a zahodit se nesmí.
   Na tento rozdíl je třeba výslovně upozornit a dobře ho vysvětlit.)
 - **Leibnizova notace** ($dy/dx$, $dy/dt$) má přednost. Čárková notace ($y'$) se používá jako
   zkratka. U druhé derivace upozornit, že $d^2y/dx^2$ není skutečný podíl.
-- **Integrál jako nekonečný součet.** $\int_a^b f(x)\,dx$ je součet nekonečně mnoha
-  nekonečně tenkých obdélníčků $f(x)\,dx$; znak $\int$ je protažené S („součet“). Myšlenka:
+- **Integrál jako nekonečný součet.** $`\int_a^b f(x)\,dx`$ je součet nekonečně mnoha
+  nekonečně tenkých obdélníčků $`f(x)\,dx`$; znak $\int$ je protažené S („součet“). Myšlenka:
   rozbít celek na infinitezimální kousky, na nich je všechno *lokálně konstantní*, a pak je
   zase sečíst (rozložit a znovu složit). Integrál neslouží jen k výpočtu plochy (dráha z rychlosti,
   celkový přírůstek z rychlosti růstu…).
-- **Hlavní věta** v podobě „změna akumulační funkce za okamžik $dx$ je obdélníček $f(x)\,dx$“,
+- **Hlavní věta** v podobě „změna akumulační funkce za okamžik $dx$ je obdélníček $`f(x)\,dx`$“,
   tedy derivace akumulace je původní funkce, a odtud $\int_a^b dF = F(b) - F(a)$.
 - **Číslo $e$** je základ té exponenciály, jejíž sklon v nule je 1; odtud $e = (1 + dx)^{1/dx}$
   a $(1 + x/r)^r \approx e^x$ pro velké $r$ (most ke spojitému úročení).

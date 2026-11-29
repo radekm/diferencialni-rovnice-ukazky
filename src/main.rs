@@ -1,6 +1,7 @@
 //! Diffeq Lab: interaktivní vizualizace k učebnici diferenciálních rovnic.
 
 mod app;
+mod guide_check;
 mod lessons;
 mod math;
 mod screenshot;

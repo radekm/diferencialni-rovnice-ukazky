@@ -5,7 +5,7 @@ v rybníce a jak vyřešit rovnici, kterou nejde rozdělit na dvě strany.*
 
 ## Úvod
 
-V lekci 3 jsme vyřešili rovnici $dy/dt = k\,y$. Její řešení buď roste nade všechny meze, nebo
+V lekci 3 jsme vyřešili rovnici $`dy/dt = k\,y`$. Její řešení buď roste nade všechny meze, nebo
 mizí k nule. Ve skutečném světě se ale spousta věcí neblíží k nule, ani neroste donekonečna:
 blíží se k nějaké **rovnováze**. Čaj chladne k teplotě pokoje, ne k nule. Ryby v rybníce se
 množí, dokud jim stačí potrava. Lék z kapačky se v krvi ustálí na nějaké hladině.
@@ -22,17 +22,17 @@ Než začneme chladit čaj, potřebujeme dva pojmy z fyziky. Oba znáš z každo
 jen je trochu zpřesníme.
 
 **Teplota** říká, jak je něco teplé nebo studené. Měří se teploměrem, u nás ve stupních
-Celsia ($^\circ\mathrm{C}$): voda mrzne při $0\,^\circ\mathrm{C}$, vaří se při
-$100\,^\circ\mathrm{C}$, zdravý člověk má asi $37\,^\circ\mathrm{C}$ a v pokoji bývá kolem
-$20\,^\circ\mathrm{C}$.
+Celsia ($^\circ\mathrm{C}$): voda mrzne při $`0\,^\circ\mathrm{C}`$, vaří se při
+$`100\,^\circ\mathrm{C}`$, zdravý člověk má asi $`37\,^\circ\mathrm{C}`$ a v pokoji bývá kolem
+$`20\,^\circ\mathrm{C}`$.
 
 **Teplo** je něco jiného než teplota. Je to energie, která sama od sebe **přetéká z teplejší
 věci do studenější**. Když chytíš do studených rukou horký hrnek, teplo přetéká z hrnku do
 rukou: ruce se ohřívají a hrnek chladne. Opačně to samo od sebe nikdy nejde. Teplo se měří
 v joulech, ale jednotky teď potřebovat nebudeme.
 
-Rozdíl mezi teplotou a teplem dobře ukazuje vana a hrnek. Vana vody o $40\,^\circ\mathrm{C}$
-a hrnek vody o $40\,^\circ\mathrm{C}$ mají stejnou teplotu, ale ve vaně je mnohem víc tepla.
+Rozdíl mezi teplotou a teplem dobře ukazuje vana a hrnek. Vana vody o $`40\,^\circ\mathrm{C}`$
+a hrnek vody o $`40\,^\circ\mathrm{C}`$ mají stejnou teplotu, ale ve vaně je mnohem víc tepla.
 Abys hrnek ohřál o jeden stupeň, stačí ho chvilku podržet nad plamenem; vanu takhle ohřeješ
 jen těžko. Kolik tepla je potřeba na ohřátí o jeden stupeň, se jmenuje **tepelná kapacita**.
 Velká věc nebo hodně vody má velkou tepelnou kapacitu.
@@ -42,9 +42,9 @@ Potřebujeme dvě pozorování:
 1. **Teplo mění teplotu.** Když věc za okamžik $dt$ přijme malé množství tepla $dQ$, změní se
    její teplota o $dT = dQ / C$, kde $C$ je její tepelná kapacita. Když teplo odevzdá
    ($dQ < 0$), teplota klesne.
-2. **Teplo teče tím rychleji, čím větší je rozdíl teplot.** Hrnek o $90\,^\circ\mathrm{C}$
-   v pokoji o $20\,^\circ\mathrm{C}$ ztrácí teplo zhruba dvakrát rychleji než hrnek
-   o $55\,^\circ\mathrm{C}$ (rozdíl $70$ proti $35$ stupňům). Tohle si všiml už Isaac Newton
+2. **Teplo teče tím rychleji, čím větší je rozdíl teplot.** Hrnek o $`90\,^\circ\mathrm{C}`$
+   v pokoji o $`20\,^\circ\mathrm{C}`$ ztrácí teplo zhruba dvakrát rychleji než hrnek
+   o $`55\,^\circ\mathrm{C}`$ (rozdíl $70$ proti $35$ stupňům). Tohle si všiml už Isaac Newton
    a pro hrnek na stole to platí docela dobře.
 
 ## 4.2 Newtonův zákon ochlazování
@@ -77,7 +77,7 @@ naznačili:
 
 Konstanta $k$ je velká u malého hrnku s tenkou stěnou (malá kapacita, teplo teče snadno)
 a malá u velkého hrnce nebo termosky. Má jednotku „za minutu“ (nebo „za hodinu“), protože
-$k\,(T - T_o)$ musí vyjít ve stupních za minutu.
+$`k\,(T - T_o)`$ musí vyjít ve stupních za minutu.
 
 **Řešení.** Rovnici bychom mohli řešit separací, ale je tu hezčí trik. Nezajímá nás tolik
 teplota sama, jako spíš **rozdíl** $u = T - T_o$ od teploty okolí. Protože $T_o$ je konstanta,
@@ -87,7 +87,7 @@ je $du = dT$, a rovnice se změní na
 \frac{du}{dt} = -k\,u.
 ```
 
-To je rovnice z lekce 3! Rozdíl teplot tedy klesá exponenciálně: $u = u_0\,e^{-kt}$. Vrátíme
+To je rovnice z lekce 3! Rozdíl teplot tedy klesá exponenciálně: $`u = u_0\,e^{-kt}`$. Vrátíme
 se k teplotě:
 
 ```math
@@ -97,16 +97,16 @@ T(t) = T_o + (T_0 - T_o)\,e^{-kt},
 kde $T_0$ je počáteční teplota. (Pozor na značení: $T_o$ s písmenkem „o“ je okolí, $T_0$
 s nulou je začátek.)
 
-**Příklad.** Čaj o $90\,^\circ\mathrm{C}$ v pokoji o $20\,^\circ\mathrm{C}$, $k = 0{,}1$ za
+**Příklad.** Čaj o $`90\,^\circ\mathrm{C}`$ v pokoji o $`20\,^\circ\mathrm{C}`$, $k = 0{,}1$ za
 minutu. Pak
 
 ```math
 T(t) = 20 + 70\,e^{-0{,}1 t}.
 ```
 
-Po deseti minutách je $T(10) = 20 + 70\,e^{-1} \approx 45{,}75\,^\circ\mathrm{C}$, po půl
-hodině $20 + 70\,e^{-3} \approx 23{,}49\,^\circ\mathrm{C}$. A kdy bude mít čaj příjemných
-$60\,^\circ\mathrm{C}$? Řešíme $20 + 70\,e^{-0{,}1 t} = 60$, tedy $e^{-0{,}1 t} = 40/70$:
+Po deseti minutách je $`T(10) = 20 + 70\,e^{-1} \approx 45{,}75\,^\circ\mathrm{C}`$, po půl
+hodině $`20 + 70\,e^{-3} \approx 23{,}49\,^\circ\mathrm{C}`$. A kdy bude mít čaj příjemných
+$`60\,^\circ\mathrm{C}`$? Řešíme $`20 + 70\,e^{-0{,}1 t} = 60`$, tedy $e^{-0{,}1 t} = 40/70$:
 
 ```math
 t = \frac{\ln(70/40)}{0{,}1} \approx 5{,}60\ \text{minuty}.
@@ -119,24 +119,24 @@ stejně jako radioaktivní látka z lekce 3.
 ## 4.3 Rovnice dy/dt = a·y + b
 
 Newtonův zákon je zvláštní případ obecnější rovnice. Roznásob pravou stranu:
-$-k\,(T - T_o) = -k\,T + k\,T_o$. To je „číslo krát $T$ plus konstanta“. Obecně:
+$`-k\,(T - T_o) = -k\,T + k\,T_o`$. To je „číslo krát $T$ plus konstanta“. Obecně:
 
 ```math
 \frac{dy}{dt} = a\,y + b.
 ```
 
 **Rovnovážný stav.** Konstantní řešení $y = y^*$ má nulovou derivaci, takže musí platit
-$a\,y^* + b = 0$:
+$`a\,y^* + b = 0`$:
 
 ```math
 y^* = -\frac{b}{a} \qquad (a \neq 0).
 ```
 
 **Řešení.** Stejný trik jako u čaje: sledujeme odchylku od rovnováhy, $u = y - y^*$. Protože
-$b = -a\,y^*$, je $a\,y + b = a\,(y - y^*) = a\,u$, a tedy $du/dt = a\,u$.
+$`b = -a\,y^*`$, je $`a\,y + b = a\,(y - y^*) = a\,u`$, a tedy $`du/dt = a\,u`$.
 
 > **Věta (lineární rovnice s konstantními koeficienty).** Řešení rovnice
-> $\dfrac{dy}{dt} = a\,y + b$ s počáteční podmínkou $y(0) = y_0$ je
+> $`\dfrac{dy}{dt} = a\,y + b`$ s počáteční podmínkou $y(0) = y_0$ je
 >
 > ```math
 > y(t) = y^* + (y_0 - y^*)\,e^{at}, \qquad y^* = -\frac{b}{a}.
@@ -154,13 +154,13 @@ zhruba $0{,}2$ (tedy 20 %) toho, co v krvi je. Množství léku $L$ se řídí r
 ```
 
 Rovnováha je $L^* = 3 / 0{,}2 = 15$ mg. Tam přítok přesně vyrovná odbourávání. Na začátku je
-v krvi nula, takže $L(t) = 15 - 15\,e^{-0{,}2 t}$. Devadesáti procent rovnováhy ($13{,}5$ mg)
+v krvi nula, takže $`L(t) = 15 - 15\,e^{-0{,}2 t}`$. Devadesáti procent rovnováhy ($13{,}5$ mg)
 dosáhne, když $e^{-0{,}2 t} = 0{,}1$, tedy za $\ln 10 / 0{,}2 \approx 11{,}51$ hodiny.
 Zajímavost: tahle doba nezávisí na rychlosti kapání. Dvojnásobná rychlost dá dvojnásobnou
 rovnováhu, ale stejně rychlé přiblížení. Lékaři to vědí: ustálení trvá několik poločasů léku,
 ať kapou jakkoli.
 
-**Účet, ze kterého se vybírá.** Na účtu je spojité úročení $5\,\%$ ročně a každý rok z něj
+**Účet, ze kterého se vybírá.** Na účtu je spojité úročení $`5\,\%`$ ročně a každý rok z něj
 vybíráš (rovnoměrně během roku) $50$ Kč:
 
 ```math
@@ -169,8 +169,8 @@ vybíráš (rovnoměrně během roku) $50$ Kč:
 
 Rovnováha je $y^* = 50 / 0{,}05 = 1000$ Kč: úroky z tisícikoruny jsou přesně $50$ Kč ročně
 a ty vybíráš. Tady je ale $a = 0{,}05 > 0$, takže odchylka od rovnováhy **roste**. Kdo začne
-s $1200$ Kč, má za deset let $1000 + 200\,e^{0{,}5} \approx 1329{,}74$ Kč a dál bohatne. Kdo
-začne s $800$ Kč, má $y = 1000 - 200\,e^{0{,}05 t}$, a ten se dostane na nulu, když
+s $1200$ Kč, má za deset let $`1000 + 200\,e^{0{,}5} \approx 1329{,}74`$ Kč a dál bohatne. Kdo
+začne s $800$ Kč, má $`y = 1000 - 200\,e^{0{,}05 t}`$, a ten se dostane na nulu, když
 $e^{0{,}05 t} = 5$, tedy za $\ln 5 / 0{,}05 \approx 32{,}19$ let. Stejná rovnováha, a přitom
 úplně jiný charakter než u kapačky.
 
@@ -182,7 +182,7 @@ Ten rozdíl má jméno.
 > něj, k němu časem vracejí. Je **nestabilní**, když od něj řešení začínající libovolně blízko
 > (ale ne přímo v něm) utíkají.
 
-U rovnice $dy/dt = a\,y + b$ to vidíme přímo ze vzorce: odchylka je $(y_0 - y^*)\,e^{at}$.
+U rovnice $`dy/dt = a\,y + b`$ to vidíme přímo ze vzorce: odchylka je $`(y_0 - y^*)\,e^{at}`$.
 
 - $a < 0$: odchylka mizí, rovnováha je **stabilní** (čaj, kapačka).
 - $a > 0$: odchylka roste, rovnováha je **nestabilní** (účet s výběry).
@@ -232,12 +232,12 @@ s $k = f'(y^*)$. Odtud jednoduchý test:
 > Když $f'(y^*) = 0$, test nerozhodne a je potřeba se podívat na znaménko $f$ po obou stranách.
 
 Číslo $|f'(y^*)|$ navíc říká, jak rychle se řešení k rovnováze vrací (nebo od ní utíká).
-U čaje je $f(T) = -k\,(T - T_o)$, $f'(T_o) = -k$: čím větší $k$, tím rychleji čaj vychladne.
+U čaje je $`f(T) = -k\,(T - T_o)`$, $f'(T_o) = -k$: čím větší $k$, tím rychleji čaj vychladne.
 
 ## 4.6 Logistický růst
 
 V rybníce žijí ryby. Kdyby měly potravy a místa nekonečně, množily by se podle lekce 3:
-$dN/dt = r\,N$, kde $N$ je počet ryb a $r$ jejich rychlost množení. Za pár let by jich byl
+$`dN/dt = r\,N`$, kde $N$ je počet ryb a $r$ jejich rychlost množení. Za pár let by jich byl
 plný oceán. To se neděje, protože rybník uživí jen určitý počet ryb, říkejme mu $K$
 (**kapacita prostředí**). Čím víc se rybník plní, tím víc se množení zpomaluje.
 
@@ -251,14 +251,14 @@ Nejjednodušší rovnice, která tohle popisuje, přidá k růstu brzdu $(1 - N/
 
 Brzda je skoro $1$, dokud je ryb málo ($N \ll K$), a růst je skoro exponenciální. Když se
 $N$ blíží ke $K$, brzda se blíží k nule a růst se zastaví. Nad $K$ je brzda záporná a ryb
-ubývá (nemají co jíst). Je to stejná rovnice jako $dy/dt = y\,(1 - y)$ z lekce 1, jen s obecným
+ubývá (nemají co jíst). Je to stejná rovnice jako $`dy/dt = y\,(1 - y)`$ z lekce 1, jen s obecným
 $r$ a $K$. Už to není lineární rovnice ($N$ se v ní násobí samo sebou), ale fázová přímka
 funguje i tak.
 
-**Fázová přímka.** $f(N) = r\,N\,(1 - N/K)$ je parabola s nulovými body $N = 0$ a $N = K$.
+**Fázová přímka.** $`f(N) = r\,N\,(1 - N/K)`$ je parabola s nulovými body $N = 0$ a $N = K$.
 Mezi nimi je kladná, jinde záporná. Šipky: pod nulou doleva, mezi $0$ a $K$ doprava, nad $K$
 doleva. Takže **$K$ je stabilní** (šipky k ní z obou stran) a **$0$ je nestabilní** (pár ryb
-v prázdném rybníce se rozmnoží). Linearizace to potvrdí: $f'(N) = r\,(1 - 2N/K)$, takže
+v prázdném rybníce se rozmnoží). Linearizace to potvrdí: $`f'(N) = r\,(1 - 2N/K)`$, takže
 $f'(0) = r > 0$ a $f'(K) = -r < 0$.
 
 Ještě jedna věc je vidět z paraboly: největší je $f$ uprostřed, v $N = K/2$, kde
@@ -294,9 +294,9 @@ Když $t$ roste, $e^{-rt}$ mizí a $N(t)$ se blíží ke $K$. Graf má tvar pís
 říká **logistická křivka**: pomalý začátek, prudký růst kolem $K/2$, pomalé dojíždění ke $K$.
 
 **Příklad.** Do rybníka s kapacitou $K = 1000$ ryb vypustíme $N_0 = 50$ ryb, $r = 1$ za rok.
-Pak $N(t) = 1000 / (1 + 19\,e^{-t})$. Po roce je v rybníce asi $125$ ryb, po pěti letech
-asi $887$. Polovinu kapacity ($500$) mají ryby v čase, kdy $19\,e^{-t} = 1$, tedy
-$t = \ln 19 \approx 2{,}94$ roku. Bez omezení by jich po pěti letech bylo $50\,e^5 \approx 7421$.
+Pak $`N(t) = 1000 / (1 + 19\,e^{-t})`$. Po roce je v rybníce asi $125$ ryb, po pěti letech
+asi $887$. Polovinu kapacity ($500$) mají ryby v čase, kdy $`19\,e^{-t} = 1`$, tedy
+$t = \ln 19 \approx 2{,}94$ roku. Bez omezení by jich po pěti letech bylo $`50\,e^5 \approx 7421`$.
 
 ### Odlov
 
@@ -308,7 +308,7 @@ Rybář chce z rybníka každý rok vylovit $h$ ryb. Rovnice dostane navíc úby
 
 Na fázové přímce to znamená, že parabolu posuneme o $h$ dolů. Pro $K = 1000$, $r = 1$
 a $h = 160$ ryb za rok hledáme rovnováhy z $N - N^2/1000 = 160$, tedy
-$N^2 - 1000\,N + 160\,000 = 0$:
+$`N^2 - 1000\,N + 160\,000 = 0`$:
 
 ```math
 N^* = 500 \pm \sqrt{250\,000 - 160\,000} = 500 \pm 300.
@@ -337,7 +337,7 @@ je součet, ne součin. Patří ale do rodiny **lineárních rovnic prvního ř�
 
 „Lineární“ znamená, že $y$ i $dy/dt$ se v ní vyskytují jen samotné (ne na druhou, ne pod
 odmocninou, ne násobené mezi sebou), nanejvýš vynásobené funkcemi času. Rovnice
-$dy/dt = a\,y + b$ je zvláštní případ s $p = -a$ a $q = b$. Rovnice $dy/dt = t - y$ je
+$`dy/dt = a\,y + b`$ je zvláštní případ s $p = -a$ a $q = b$. Rovnice $dy/dt = t - y$ je
 $dy/dt + y = t$, tedy $p = 1$, $q = t$.
 
 **Nápad.** Zapiš rovnici infinitezimálně, vynásobením $dt$:
@@ -347,22 +347,22 @@ dy + p\,y\,dt = q\,dt.
 ```
 
 Levá strana trochu připomíná diferenciál součinu. Z lekce 0 víme, že
-$d(\mu\,y) = \mu\,dy + y\,d\mu$. Co kdybychom celou rovnici vynásobili nějakou šikovně zvolenou
+$`d(\mu\,y) = \mu\,dy + y\,d\mu`$. Co kdybychom celou rovnici vynásobili nějakou šikovně zvolenou
 funkcí $\mu(t)$?
 
 ```math
 \mu\,dy + \mu\,p\,y\,dt = \mu\,q\,dt.
 ```
 
-Levá strana by byla přesně $d(\mu\,y) = \mu\,dy + y\,d\mu$, kdyby platilo
-$y\,d\mu = \mu\,p\,y\,dt$, tedy
+Levá strana by byla přesně $`d(\mu\,y) = \mu\,dy + y\,d\mu`$, kdyby platilo
+$`y\,d\mu = \mu\,p\,y\,dt`$, tedy
 
 ```math
 d\mu = p\,\mu\,dt.
 ```
 
-A tuhle rovnici pro $\mu$ už umíme! Je to $d\mu/dt = p\,\mu$ z lekce 3 (s proměnným $p$,
-ale separace funguje stejně: $d\mu/\mu = p\,dt$). Řešení je
+A tuhle rovnici pro $\mu$ už umíme! Je to $`d\mu/dt = p\,\mu`$ z lekce 3 (s proměnným $p$,
+ale separace funguje stejně: $`d\mu/\mu = p\,dt`$). Řešení je
 
 ```math
 \mu(t) = e^{P(t)}, \qquad P(t) = \int_0^t p(s)\,ds.
@@ -377,16 +377,16 @@ d\big(\mu\,y\big) = \mu\,q\,dt.
 ```
 
 To je tvar „nekonečně malá změna = obdélníček“ z lekce 2. Sečteme všechny okamžiky od $0$ do
-$t$ a podle hlavní věty dostaneme celkovou změnu součinu $\mu\,y$ (a protože $\mu(0) = e^0 = 1$):
+$t$ a podle hlavní věty dostaneme celkovou změnu součinu $`\mu\,y`$ (a protože $\mu(0) = e^0 = 1$):
 
 ```math
 \mu(t)\,y(t) - y(0) = \int_0^t \mu(s)\,q(s)\,ds.
 ```
 
-> **Postup (integrační faktor).** Rovnici $\dfrac{dy}{dt} + p(t)\,y = q(t)$ řešíme takto:
+> **Postup (integrační faktor).** Rovnici $`\dfrac{dy}{dt} + p(t)\,y = q(t)`$ řešíme takto:
 > 1. Spočítej $\mu(t) = e^{P(t)}$, kde $P$ je primitivní funkce k $p$.
-> 2. Rovnice se změní na $d(\mu\,y) = \mu\,q\,dt$.
-> 3. Zintegruj obě strany: $\mu(t)\,y(t) = y(0) + \displaystyle\int_0^t \mu(s)\,q(s)\,ds$.
+> 2. Rovnice se změní na $`d(\mu\,y) = \mu\,q\,dt`$.
+> 3. Zintegruj obě strany: $`\mu(t)\,y(t) = y(0) + \displaystyle\int_0^t \mu(s)\,q(s)\,ds`$.
 > 4. Vyděl $\mu(t)$.
 
 **Příklad: rovnice dy/dt = t − y s y(0) = 2.** Tady $p = 1$, $q = t$, $\mu = e^t$. Rovnice se
@@ -396,9 +396,9 @@ změní na
 d\big(e^t\,y\big) = t\,e^t\,dt.
 ```
 
-Potřebujeme primitivní funkci k $t\,e^t$. V tabulce z lekce 2 není, ale můžeme ji uhodnout
-a ověřit. Derivace součinu $t\,e^t$ je $e^t + t\,e^t$, tedy o $e^t$ víc, než chceme. Zkusíme
-odečíst $e^t$: funkce $(t - 1)\,e^t$ má derivaci $e^t + (t - 1)\,e^t = t\,e^t$. Sedí. Takže
+Potřebujeme primitivní funkci k $`t\,e^t`$. V tabulce z lekce 2 není, ale můžeme ji uhodnout
+a ověřit. Derivace součinu $`t\,e^t`$ je $`e^t + t\,e^t`$, tedy o $e^t$ víc, než chceme. Zkusíme
+odečíst $e^t$: funkce $`(t - 1)\,e^t`$ má derivaci $`e^t + (t - 1)\,e^t = t\,e^t`$. Sedí. Takže
 
 ```math
 e^t\,y(t) - 2 = \Big[(s - 1)\,e^s\Big]_0^t = (t - 1)\,e^t + 1,
@@ -416,15 +416,15 @@ Teď jsme ho odvodili.
 ### Jiný pohled: každý příspěvek slábne
 
 Pro konstantní $p = k$ se dá výsledek přepsat do tvaru, který stojí za zapamatování.
-Z $e^{kt}\,y(t) = y(0) + \int_0^t e^{ks}\,q(s)\,ds$ po vydělení $e^{kt}$ dostaneme
+Z $`e^{kt}\,y(t) = y(0) + \int_0^t e^{ks}\,q(s)\,ds`$ po vydělení $e^{kt}$ dostaneme
 
 ```math
 y(t) = y(0)\,e^{-kt} + \int_0^t e^{-k\,(t - s)}\,q(s)\,ds.
 ```
 
 Přečti si to po infinitezimálních kouscích. V okamžiku $s$ přibude do $y$ maličký příspěvek
-$q(s)\,ds$. Od té chvíle ho rovnice $dy/dt = -k\,y$ nechává exponenciálně slábnout, a do času
-$t$ (za dobu $t - s$) z něj zbude $e^{-k(t - s)}\,q(s)\,ds$. Řešení je součet všech těch
+$`q(s)\,ds`$. Od té chvíle ho rovnice $`dy/dt = -k\,y`$ nechává exponenciálně slábnout, a do času
+$t$ (za dobu $t - s$) z něj zbude $`e^{-k(t - s)}\,q(s)\,ds`$. Řešení je součet všech těch
 zeslabených příspěvků plus zeslabená počáteční hodnota. Rozložit a znovu složit, jako vždycky.
 (Připomíná to současnou hodnotu z lekce 3, jen se nediskontuje do minulosti, ale „zapomíná“
 do budoucnosti.)
@@ -439,12 +439,12 @@ konstantní, ale během dne kolísá:
 \frac{dT}{dt} + k\,T = k\,T_{\text{venku}}(t).
 ```
 
-To je lineární rovnice s $p = k$ a $q(t) = k\,T_{\text{venku}}(t)$. Teplota v domě je podle
+To je lineární rovnice s $p = k$ a $`q(t) = k\,T_{\text{venku}}(t)`$. Teplota v domě je podle
 předchozího vzorce vážený průměr venkovních teplot z minulosti, ve kterém mají nedávné hodiny
 největší váhu. Proto v domě teplota kolísá **méně** než venku (průměr vyhlazuje) a **se
 zpožděním** (dům si pamatuje odpolední horko ještě večer). Necháme-li venkovní teplotu kolísat
-mezi $5$ a $25\,^\circ\mathrm{C}$ s maximem ve 14 hodin a dům má $k = 0{,}2$ za hodinu, ustálí
-se teplota v domě na kolísání $\pm 6{,}07\,^\circ\mathrm{C}$ kolem průměru $15\,^\circ\mathrm{C}$
+mezi $5$ a $`25\,^\circ\mathrm{C}`$ s maximem ve 14 hodin a dům má $k = 0{,}2$ za hodinu, ustálí
+se teplota v domě na kolísání $`\pm 6{,}07\,^\circ\mathrm{C}`$ kolem průměru $`15\,^\circ\mathrm{C}`$
 a nejtepleji je v domě o $3{,}51$ hodiny později, kolem půl šesté večer. (Integrál, který to
 přesně spočítá, obsahuje goniometrické funkce a vynecháme ho. Pro zvídavé: při denní
 úhlové rychlosti $\omega = 2\pi/24$ je poměr kolísání $1/\sqrt{1 + (\omega/k)^2}$ a zpoždění
@@ -454,36 +454,36 @@ $\mathrm{arctg}(\omega/k)/\omega$. Program obojí ověřuje numerickým řešen�
 
 V programu vyber lekci **4. Lineární rovnice a rovnováha**. Nahoře přepínáš mezi čtyřmi režimy.
 
-**1. Ochlazování.** V režimu *Ochlazování* je nastaven čaj o $90\,^\circ\mathrm{C}$ v pokoji
-o $20\,^\circ\mathrm{C}$, $k = 0{,}1$ za minutu, a cílová teplota $60\,^\circ\mathrm{C}$.
+**1. Ochlazování.** V režimu *Ochlazování* je nastaven čaj o $`90\,^\circ\mathrm{C}`$ v pokoji
+o $`20\,^\circ\mathrm{C}`$, $k = 0{,}1$ za minutu, a cílová teplota $`60\,^\circ\mathrm{C}`$.
 
 ![Ochlazování čaje z 90 °C v pokoji o 20 °C](img/l04-ochlazovani.png)
 
-Zelený bod ukazuje, kdy má čaj $60\,^\circ\mathrm{C}$: za $5{,}60$ minuty. V tabulce vpravo
+Zelený bod ukazuje, kdy má čaj $`60\,^\circ\mathrm{C}`$: za $5{,}60$ minuty. V tabulce vpravo
 najdeš $T(10) = 45{,}75$ a $T(30) = 23{,}49$ z oddílu 4.2. Zkus zmenšit $k$ (termoska): křivka
-se natáhne, ale pořád míří k červené čáře. Nastav cílovou teplotu na $15\,^\circ\mathrm{C}$:
+se natáhne, ale pořád míří k červené čáře. Nastav cílovou teplotu na $`15\,^\circ\mathrm{C}`$:
 program napíše, že jí čaj nedosáhne nikdy.
 
 **2. Stabilita.** Zaškrtni *ukázat i jiné počáteční teploty*.
 
 ![Ochlazování a ohřívání z různých počátečních teplot](img/l04-ochlazovani-stabilita.png)
 
-Šedé křivky začínají v teplotách $0, 10, \ldots, 100\,^\circ\mathrm{C}$. Teplé nápoje chladnou,
+Šedé křivky začínají v teplotách $`0, 10, \ldots, 100\,^\circ\mathrm{C}`$. Teplé nápoje chladnou,
 studené se ohřívají, a všechny se slévají do teploty pokoje. To je stabilní rovnováha. Křivky
 se nikde nekříží a žádná nepřekročí červenou čáru.
 
 **3. Fázová přímka lineární rovnice.** Přepni na režim *Fázová přímka*. Je zvolena rovnice
-$dy/dt = a\,y + b$ s $a = -0{,}5$ a $b = 1$.
+$`dy/dt = a\,y + b`$ s $a = -0{,}5$ a $b = 1$.
 
 ![Fázová přímka rovnice dy/dt = −0,5 y + 1](img/l04-fazova-linearni.png)
 
-Vlevo je graf pravé strany $f(y) = -0{,}5\,y + 1$. Protíná osu v $y^* = 2$, a šipky na ose
+Vlevo je graf pravé strany $`f(y) = -0{,}5\,y + 1`$. Protíná osu v $y^* = 2$, a šipky na ose
 z obou stran míří k zelenému puntíku. Vpravo jsou řešení z různých počátečních hodnot: všechna
 se blíží ke dvojce. Teď posuň $a$ na $0{,}5$ a $b$ na $-1$. Rovnováha zůstane ve dvojce, ale
 přímka $f$ se obrátí, šipky začnou mířit od puntíku (který zčervená a zprázdní se) a řešení
 se od dvojky rozbíhají. Tak vypadá účet s výběry z oddílu 4.3.
 
-**4. Logistická rovnice.** V nabídce *Rovnice* vyber $dy/dt = r\,y\,(1 - y/K) - h$. Je nastaveno
+**4. Logistická rovnice.** V nabídce *Rovnice* vyber $`dy/dt = r\,y\,(1 - y/K) - h`$. Je nastaveno
 $r = 1$, $K = 1000$ a odlov $h = 0$.
 
 ![Fázová přímka logistické rovnice](img/l04-fazova-logisticka.png)
@@ -509,26 +509,26 @@ $r = 1$ za rok a $K = 1000$.
 
 ![Logistický růst ryb v rybníce a srovnání s exponenciálou](img/l04-logisticky-rust.png)
 
-Modrá logistická křivka a oranžová exponenciála $50\,e^t$ jdou zpočátku skoro spolu, ale asi
+Modrá logistická křivka a oranžová exponenciála $`50\,e^t`$ jdou zpočátku skoro spolu, ale asi
 od druhého roku se logistická křivka začne brzdit. Červený bod je polovina kapacity v čase
 $2{,}94$: tady roste populace nejrychleji (křivka je nejstrmější) a mění se z „zrychlování“ na
 „zpomalování“. V tabulce porovnej $N(5) = 886{,}5$ s $7421$ rybami bez omezení.
 
 **7. Proměnné okolí.** Přepni na režim *Proměnné okolí*. Dům má $k = 0{,}2$ za hodinu, na
-začátku $15\,^\circ\mathrm{C}$, a venku teplota kolísá mezi $5$ a $25\,^\circ\mathrm{C}$.
+začátku $`15\,^\circ\mathrm{C}`$, a venku teplota kolísá mezi $5$ a $`25\,^\circ\mathrm{C}`$.
 
 ![Teplota v domě při kolísání venkovní teploty](img/l04-dum.png)
 
-Po prvním dni se teplota v domě ustálí na pravidelném kolísání $\pm 6{,}07\,^\circ\mathrm{C}$
+Po prvním dni se teplota v domě ustálí na pravidelném kolísání $`\pm 6{,}07\,^\circ\mathrm{C}`$
 a její maximum (modrá tečkovaná čára) je o $3{,}51$ hodiny za maximem venku (oranžová).
-Zmenši $k$ na $0{,}05$ (dobře izolovaný dům): kolísání klesne na $\pm 1{,}88\,^\circ\mathrm{C}$
+Zmenši $k$ na $0{,}05$ (dobře izolovaný dům): kolísání klesne na $`\pm 1{,}88\,^\circ\mathrm{C}`$
 a zpoždění vzroste na $5{,}28$ hodiny. Zvětši $k$ na $1$ (stan): teplota uvnitř skoro kopíruje
 venkovní.
 
 ## Kontrolní otázky
 
 **1.** Které z rovnic jsou lineární?
-a) $dy/dt = 3y - 2$, b) $dy/dt = y^2$, c) $dy/dt = t^2\,y + \sin t$, d) $dy/dt = y\,(1 - y)$.
+a) $dy/dt = 3y - 2$, b) $dy/dt = y^2$, c) $`dy/dt = t^2\,y + \sin t`$, d) $`dy/dt = y\,(1 - y)`$.
 
 <details><summary>Řešení</summary>
 
@@ -547,8 +547,8 @@ $e^{-2t}$ a rovnováha je stabilní.
 
 </details>
 
-**3.** V pokoji o $20\,^\circ\mathrm{C}$ stojí čaj o $90\,^\circ\mathrm{C}$ a limonáda
-o $5\,^\circ\mathrm{C}$, obojí s $k = 0{,}1$ za minutu. Co se na začátku mění rychleji
+**3.** V pokoji o $`20\,^\circ\mathrm{C}`$ stojí čaj o $`90\,^\circ\mathrm{C}`$ a limonáda
+o $`5\,^\circ\mathrm{C}`$, obojí s $k = 0{,}1$ za minutu. Co se na začátku mění rychleji
 a jakou rychlostí?
 
 <details><summary>Řešení</summary>
@@ -564,17 +564,17 @@ teploty pokoje dál. (Limonáda se ohřívá, proto kladné znaménko.)
 <details><summary>Řešení</summary>
 
 Teplota pokoje $T = T_o$ je konstantní řešení rovnice a různá řešení se nekříží (lekce 1).
-Ve vzorci: $T - T_o = (T_0 - T_o)\,e^{-kt}$ má pořád stejné znaménko jako na začátku, jen se
+Ve vzorci: $`T - T_o = (T_0 - T_o)\,e^{-kt}`$ má pořád stejné znaménko jako na začátku, jen se
 zmenšuje. Na teplotu pokoje se čaj dostane „až za nekonečně dlouho“; prakticky po pár
 desítkách minut už rozdíl nepoznáš.
 
 </details>
 
-**5.** Nakresli fázovou přímku rovnice $dy/dt = y\,(2 - y)$. Které rovnováhy má a jaké jsou?
+**5.** Nakresli fázovou přímku rovnice $`dy/dt = y\,(2 - y)`$. Které rovnováhy má a jaké jsou?
 
 <details><summary>Řešení</summary>
 
-$f(y) = y\,(2 - y)$ je nulová v $0$ a $2$. Mezi nimi je kladná (šipky doprava), pod nulou
+$`f(y) = y\,(2 - y)`$ je nulová v $0$ a $2$. Mezi nimi je kladná (šipky doprava), pod nulou
 i nad dvojkou záporná (šipky doleva). Nula je tedy nestabilní, dvojka stabilní. Linearizací:
 $f'(y) = 2 - 2y$, $f'(0) = 2 > 0$, $f'(2) = -2 < 0$.
 
@@ -584,17 +584,17 @@ $f'(y) = 2 - 2y$, $f'(0) = 2 > 0$, $f'(2) = -2 < 0$.
 
 <details><summary>Řešení</summary>
 
-Při $N = K/2$, kde má parabola $f(N) = r\,N\,(1 - N/K)$ vrchol. Rychlost je
+Při $N = K/2$, kde má parabola $`f(N) = r\,N\,(1 - N/K)`$ vrchol. Rychlost je
 $f(K/2) = r \cdot \frac{K}{2} \cdot \frac12 = rK/4$.
 
 </details>
 
-**7.** Co udělá integrační faktor s levou stranou rovnice $dy + p\,y\,dt = q\,dt$?
+**7.** Co udělá integrační faktor s levou stranou rovnice $`dy + p\,y\,dt = q\,dt`$?
 
 <details><summary>Řešení</summary>
 
-Po vynásobení $\mu = e^{P(t)}$ se levá strana stane diferenciálem součinu, $d(\mu\,y)$. Pak už
-stačí sečíst obdélníčky $\mu\,q\,dt$ na pravé straně (integrál) a vydělit $\mu$.
+Po vynásobení $\mu = e^{P(t)}$ se levá strana stane diferenciálem součinu, $`d(\mu\,y)`$. Pak už
+stačí sečíst obdélníčky $`\mu\,q\,dt`$ na pravé straně (integrál) a vydělit $\mu$.
 
 </details>
 
@@ -610,9 +610,9 @@ velký hrnec polévky (velké $C$) chladnou pomalu.
 
 ## Cvičení
 
-**1. Detektivka.** Ve 23:00 našli v pokoji o $20\,^\circ\mathrm{C}$ tělo, které mělo teplotu
-$29\,^\circ\mathrm{C}$. O hodinu později mělo $27\,^\circ\mathrm{C}$. Živý člověk má
-$37\,^\circ\mathrm{C}$. Kdy zhruba zemřel?
+**1. Detektivka.** Ve 23:00 našli v pokoji o $`20\,^\circ\mathrm{C}`$ tělo, které mělo teplotu
+$`29\,^\circ\mathrm{C}`$. O hodinu později mělo $`27\,^\circ\mathrm{C}`$. Živý člověk má
+$`37\,^\circ\mathrm{C}`$. Kdy zhruba zemřel?
 
 <details><summary>Řešení</summary>
 
@@ -623,7 +623,7 @@ klesl z $9$ na $7$, takže $e^{-k \cdot 1} = 7/9$ a
 k = \ln\frac{9}{7} \approx 0{,}2513\ \text{za hodinu}.
 ```
 
-Od smrti klesl rozdíl ze $17$ na $9$. Hledáme $t$ s $17\,e^{-kt} = 9$:
+Od smrti klesl rozdíl ze $17$ na $9$. Hledáme $t$ s $`17\,e^{-kt} = 9`$:
 
 ```math
 t = \frac{\ln(17/9)}{k} = \frac{\ln(17/9)}{\ln(9/7)} \approx 2{,}53\ \text{hodiny}.
@@ -635,25 +635,25 @@ pomaleji. Myšlenka je ale stejná.)
 
 </details>
 
-**2. Renta.** Máš $1\,000\,000$ Kč na účtu se spojitým úročením $4\,\%$ ročně a chceš z něj
+**2. Renta.** Máš $`1\,000\,000`$ Kč na účtu se spojitým úročením $`4\,\%`$ ročně a chceš z něj
 rovnoměrně vybírat $s$ korun ročně.
 
 a) Napiš diferenciální rovnici a najdi rovnováhu.
 b) Kolik nejvíc můžeš vybírat, aby peníze nikdy nedošly?
-c) Za jak dlouho peníze dojdou, když vybíráš $50\,000$ Kč ročně?
+c) Za jak dlouho peníze dojdou, když vybíráš $`50\,000`$ Kč ročně?
 
 <details><summary>Řešení</summary>
 
-a) $dy/dt = 0{,}04\,y - s$. Rovnováha $y^* = s / 0{,}04 = 25\,s$. Protože $a = 0{,}04 > 0$,
+a) $`dy/dt = 0{,}04\,y - s`$. Rovnováha $`y^* = s / 0{,}04 = 25\,s`$. Protože $a = 0{,}04 > 0$,
 je nestabilní.
 
-b) Řešení je $y = y^* + (1\,000\,000 - y^*)\,e^{0{,}04 t}$. Když je $1\,000\,000 \geq y^*$,
-druhý člen je nezáporný a $y$ nikdy neklesne pod $y^*$. Když je $1\,000\,000 < y^*$, druhý člen
+b) Řešení je $`y = y^* + (1\,000\,000 - y^*)\,e^{0{,}04 t}`$. Když je $`1\,000\,000 \geq y^*`$,
+druhý člen je nezáporný a $y$ nikdy neklesne pod $y^*$. Když je $`1\,000\,000 < y^*`$, druhý člen
 je záporný, exponenciálně roste a dřív či později stáhne $y$ na nulu. Peníze tedy nedojdou,
-právě když $25\,s \leq 1\,000\,000$, tedy $s \leq 40\,000$ Kč ročně. To jsou přesně úroky
+právě když $`25\,s \leq 1\,000\,000`$, tedy $`s \leq 40\,000`$ Kč ročně. To jsou přesně úroky
 z milionu: kdo vybírá jen úroky, jistinu nikdy nespotřebuje.
 
-c) $s = 50\,000$: $y^* = 1\,250\,000$ a $y = 1\,250\,000 - 250\,000\,e^{0{,}04 t}$. Nula nastane
+c) $`s = 50\,000`$: $`y^* = 1\,250\,000`$ a $`y = 1\,250\,000 - 250\,000\,e^{0{,}04 t}`$. Nula nastane
 pro $e^{0{,}04 t} = 5$:
 
 ```math
@@ -673,30 +673,30 @@ $p = 2$, $\mu = e^{2t}$. Rovnice se změní na
 d\big(e^{2t}\,y\big) = e^{2t} \cdot e^{-t}\,dt = e^t\,dt.
 ```
 
-Integrací od $0$ do $t$: $e^{2t}\,y - 3 = e^t - 1$, takže $e^{2t}\,y = e^t + 2$ a
+Integrací od $0$ do $t$: $`e^{2t}\,y - 3 = e^t - 1`$, takže $`e^{2t}\,y = e^t + 2`$ a
 
 ```math
 y(t) = e^{-t} + 2\,e^{-2t}.
 ```
 
-Kontrola: $y(0) = 1 + 2 = 3$. Derivace $dy/dt = -e^{-t} - 4\,e^{-2t}$ a
-$2y = 2\,e^{-t} + 4\,e^{-2t}$. Součet $dy/dt + 2y = e^{-t}$. Sedí.
+Kontrola: $y(0) = 1 + 2 = 3$. Derivace $`dy/dt = -e^{-t} - 4\,e^{-2t}`$ a
+$`2y = 2\,e^{-t} + 4\,e^{-2t}`$. Součet $dy/dt + 2y = e^{-t}$. Sedí.
 
 </details>
 
-**4.** Rovnici $\dfrac{dy}{dt} = 2t\,(1 - y)$ s $y(0) = 0$ vyřeš dvěma způsoby: separací
+**4.** Rovnici $`\dfrac{dy}{dt} = 2t\,(1 - y)`$ s $y(0) = 0$ vyřeš dvěma způsoby: separací
 proměnných a integračním faktorem. Kolik je $y(1)$?
 
 <details><summary>Řešení</summary>
 
-**Separace.** $\dfrac{dy}{1 - y} = 2t\,dt$. Primitivní funkce k $1/(1 - y)$ je $-\ln|1 - y|$
+**Separace.** $`\dfrac{dy}{1 - y} = 2t\,dt`$. Primitivní funkce k $1/(1 - y)$ je $-\ln|1 - y|$
 (ověř řetízkovým pravidlem), takže $-\ln|1 - y| = t^2 + C$. Z $y(0) = 0$ je $C = 0$, tedy
 $1 - y = e^{-t^2}$ a $y = 1 - e^{-t^2}$.
 
-**Integrační faktor.** Přepíšeme na $\dfrac{dy}{dt} + 2t\,y = 2t$, takže $p = 2t$, $P = t^2$
-a $\mu = e^{t^2}$. Rovnice se změní na $d\big(e^{t^2}\,y\big) = 2t\,e^{t^2}\,dt$. Primitivní
-funkce k $2t\,e^{t^2}$ je $e^{t^2}$ (derivace řetízkovým pravidlem). Takže
-$e^{t^2}\,y - 0 = e^{t^2} - 1$ a $y = 1 - e^{-t^2}$. Stejný výsledek.
+**Integrační faktor.** Přepíšeme na $`\dfrac{dy}{dt} + 2t\,y = 2t`$, takže $p = 2t$, $P = t^2$
+a $\mu = e^{t^2}$. Rovnice se změní na $`d\big(e^{t^2}\,y\big) = 2t\,e^{t^2}\,dt`$. Primitivní
+funkce k $`2t\,e^{t^2}`$ je $e^{t^2}$ (derivace řetízkovým pravidlem). Takže
+$`e^{t^2}\,y - 0 = e^{t^2} - 1`$ a $y = 1 - e^{-t^2}$. Stejný výsledek.
 
 $y(1) = 1 - e^{-1} \approx 0{,}632$.
 
@@ -711,7 +711,7 @@ c) Ověř obojí v programu (režim *Fázová přímka*, logistická rovnice, $h
 
 <details><summary>Řešení</summary>
 
-a) $N - N^2/1000 = 210$, tedy $N^2 - 1000\,N + 210\,000 = 0$ a
+a) $N - N^2/1000 = 210$, tedy $`N^2 - 1000\,N + 210\,000 = 0`$ a
 
 ```math
 N^* = 500 \pm \sqrt{250\,000 - 210\,000} = 500 \pm 200.
@@ -737,7 +737,7 @@ c) Ověř v programu (režim *Fázová přímka*, rovnice $dy/dt = y - y^3$).
 
 <details><summary>Řešení</summary>
 
-a) $y - y^3 = y\,(1 - y)(1 + y) = 0$ pro $y \in \{-1, 0, 1\}$. Derivace $f'(y) = 1 - 3y^2$:
+a) $`y - y^3 = y\,(1 - y)(1 + y) = 0`$ pro $`y \in \{-1, 0, 1\}`$. Derivace $f'(y) = 1 - 3y^2$:
 $f'(-1) = -2$ (stabilní), $f'(0) = 1$ (nestabilní), $f'(1) = -2$ (stabilní).
 
 b) Znaménko $f$: pro $y < -1$ kladné (doprava), mezi $-1$ a $0$ záporné (doleva), mezi $0$
@@ -755,21 +755,21 @@ nulou jdou k jedničce, pod nulou k minus jedničce.
 
 - **Teplota** říká, jak je něco teplé; **teplo** je energie, která samovolně teče z teplejšího
   do studenějšího. **Tepelná kapacita** říká, kolik tepla je potřeba na ohřátí o jeden stupeň.
-- **Newtonův zákon ochlazování:** $\dfrac{dT}{dt} = -k\,(T - T_o)$, řešení
-  $T(t) = T_o + (T_0 - T_o)\,e^{-kt}$.
-- Rovnice $\dfrac{dy}{dt} = a\,y + b$ má **rovnovážný stav** $y^* = -b/a$ a řešení
-  $y = y^* + (y_0 - y^*)\,e^{at}$. Trik: sleduj odchylku od rovnováhy.
+- **Newtonův zákon ochlazování:** $`\dfrac{dT}{dt} = -k\,(T - T_o)`$, řešení
+  $`T(t) = T_o + (T_0 - T_o)\,e^{-kt}`$.
+- Rovnice $`\dfrac{dy}{dt} = a\,y + b`$ má **rovnovážný stav** $y^* = -b/a$ a řešení
+  $`y = y^* + (y_0 - y^*)\,e^{at}`$. Trik: sleduj odchylku od rovnováhy.
 - Rovnováha je **stabilní**, když se k ní řešení vracejí, a **nestabilní**, když od ní utíkají.
 - **Fázová přímka** autonomní rovnice $dy/dt = f(y)$: osa $y$ se šipkami podle znaménka $f$
   a puntíky v nulových bodech $f$.
-- **Linearizace:** kolem rovnováhy je $du/dt \approx f'(y^*)\,u$. Je-li $f'(y^*) < 0$,
+- **Linearizace:** kolem rovnováhy je $`du/dt \approx f'(y^*)\,u`$. Je-li $f'(y^*) < 0$,
   rovnováha je stabilní, je-li $f'(y^*) > 0$, nestabilní.
-- **Logistická rovnice** $\dfrac{dN}{dt} = r\,N\,(1 - N/K)$: nula nestabilní, kapacita $K$
+- **Logistická rovnice** $`\dfrac{dN}{dt} = r\,N\,(1 - N/K)`$: nula nestabilní, kapacita $K$
   stabilní, nejrychlejší růst $rK/4$ při $N = K/2$, řešení
-  $N = \dfrac{K}{1 + \frac{K - N_0}{N_0}\,e^{-rt}}$. Odlov nad $rK/4$ vede k vyhynutí.
-- **Lineární rovnice** $\dfrac{dy}{dt} + p(t)\,y = q(t)$ se řeší **integračním faktorem**
-  $\mu = e^{\int p\,dt}$: z rovnice se stane $d(\mu\,y) = \mu\,q\,dt$.
-- Pro konstantní $p = k$: $y(t) = y(0)\,e^{-kt} + \int_0^t e^{-k(t - s)}\,q(s)\,ds$.
+  $`N = \dfrac{K}{1 + \frac{K - N_0}{N_0}\,e^{-rt}}`$. Odlov nad $rK/4$ vede k vyhynutí.
+- **Lineární rovnice** $`\dfrac{dy}{dt} + p(t)\,y = q(t)`$ se řeší **integračním faktorem**
+  $`\mu = e^{\int p\,dt}`$: z rovnice se stane $`d(\mu\,y) = \mu\,q\,dt`$.
+- Pro konstantní $p = k$: $`y(t) = y(0)\,e^{-kt} + \int_0^t e^{-k(t - s)}\,q(s)\,ds`$.
   Každý příspěvek exponenciálně slábne; systém si pamatuje hlavně nedávnou minulost.
 
 ---

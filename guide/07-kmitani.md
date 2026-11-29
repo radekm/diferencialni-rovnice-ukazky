@@ -28,7 +28,7 @@ v sekundách.
 v = \frac{dx}{dt}.
 ```
 
-Za okamžik $dt$ urazí závaží $dx = v\,dt$. Jednotkou rychlosti je metr za sekundu (m/s). Rychlost
+Za okamžik $dt$ urazí závaží $`dx = v\,dt`$. Jednotkou rychlosti je metr za sekundu (m/s). Rychlost
 má znaménko: kladná znamená pohyb doprava, záporná doleva. (Rychloměr v autě ukazuje jen
 velikost rychlosti, směr nezná.)
 
@@ -44,8 +44,8 @@ Brzdění je záporné zrychlení (když jedeš doprava).
 
 **Pozor na zápis.** Symbol $\dfrac{d^2x}{dt^2}$ je **druhá derivace** a není to skutečný podíl
 dvou čísel. Je to zkratka pro „derivace derivace“: napřed spočítáš $v = dx/dt$ a pak $dv/dt$.
-Pod mikroskopem to vypadá takhle: za okamžik $dt$ se poloha změní o $dx = v\,dt$ a rychlost
-o $dv = a\,dt$. Dvojka nahoře a dole jen připomíná, že se derivuje dvakrát. Zkráceně píšeme
+Pod mikroskopem to vypadá takhle: za okamžik $dt$ se poloha změní o $`dx = v\,dt`$ a rychlost
+o $`dv = a\,dt`$. Dvojka nahoře a dole jen připomíná, že se derivuje dvakrát. Zkráceně píšeme
 $x''$ (dvě čárky).
 
 ## 7.2 Síla, hmotnost a Newtonův zákon
@@ -125,7 +125,7 @@ kosinus a sinus. Pro $x = \cos(\omega t)$ je podle řetízkového pravidla
 To je naše rovnice, když $\omega^2 = k/m$. Stejně to funguje pro $\sin(\omega t)$ (ověř si to)
 a pro jejich součet s libovolnými koeficienty.
 
-> **Věta (harmonický oscilátor).** Řešení rovnice $m\,x'' = -k\,x$ s počátečními podmínkami
+> **Věta (harmonický oscilátor).** Řešení rovnice $`m\,x'' = -k\,x`$ s počátečními podmínkami
 > $x(0) = x_0$, $v(0) = v_0$ je
 >
 > ```math
@@ -135,7 +135,7 @@ a pro jejich součet s libovolnými koeficienty.
 > ```
 
 (Ověř počáteční podmínky: v $t = 0$ je $\cos 0 = 1$, $\sin 0 = 0$, takže $x(0) = x_0$; derivace
-je $-x_0\,\omega\sin(\omega t) + v_0\cos(\omega t)$, tedy $v(0) = v_0$.)
+je $`-x_0\,\omega\sin(\omega t) + v_0\cos(\omega t)`$, tedy $v(0) = v_0$.)
 
 Kosinus se opakuje, když $\omega t$ vzroste o $2\pi$. Závaží se tedy vrací do stejného stavu
 s **periodou**
@@ -191,7 +191,7 @@ posune). Měří se v joulech (J). Pro náš oscilátor:
 E = \underbrace{\tfrac12\,m\,v^2}_{\text{pohybová}} + \underbrace{\tfrac12\,k\,x^2}_{\text{v pružině}}.
 ```
 
-Ověříme pod mikroskopem, že se nemění. Diferenciál (podle $d(u^2) = 2u\,du$):
+Ověříme pod mikroskopem, že se nemění. Diferenciál (podle $`d(u^2) = 2u\,du`$):
 
 ```math
 dE = m\,v\,dv + k\,x\,dx = m\,v\left(-\frac{k}{m}\,x\,dt\right) + k\,x\,(v\,dt) = 0.
@@ -205,13 +205,13 @@ elipsy.
 **Příklad.** Závaží z předchozího příkladu vytažené o $0{,}2$ m má energii
 $\tfrac12 \cdot 4 \cdot 0{,}2^2 = 0{,}08$ J. Při průchodu rovnováhou je to všechno pohybová
 energie: $\tfrac12 \cdot 1 \cdot v^2 = 0{,}08$, takže $v = 0{,}4$ m/s. To je největší rychlost,
-kterou závaží má, a souhlasí se vzorcem: $x_0\,\omega = 0{,}2 \cdot 2 = 0{,}4$.
+kterou závaží má, a souhlasí se vzorcem: $`x_0\,\omega = 0{,}2 \cdot 2 = 0{,}4`$.
 
 ## 7.6 Tlumení
 
 Skutečné kmity časem ustanou. Závaží brzdí vzduch, tření, a v tlumiči auta píst, který se
 musí prodírat olejem. Nejjednodušší model brzdné síly: je úměrná rychlosti a míří proti pohybu,
-$F = -c\,v$. Konstanta $c$ (v kg/s) je **tlumení**. Newtonův zákon teď zahrne obě síly:
+$`F = -c\,v`$. Konstanta $c$ (v kg/s) je **tlumení**. Newtonův zákon teď zahrne obě síly:
 
 > **Tlumený oscilátor.**
 >
@@ -225,7 +225,7 @@ Energie se už nezachovává. Stejný výpočet jako výše dá
 \frac{dE}{dt} = -c\,v^2 \leq 0,
 ```
 
-(ověř si to: do $dv$ teď přibude člen $-\frac{c}{m}\,v\,dt$). Tlumení energii odebírá (mění ji
+(ověř si to: do $dv$ teď přibude člen $`-\frac{c}{m}\,v\,dt`$). Tlumení energii odebírá (mění ji
 v teplo) tím rychleji, čím rychleji se závaží pohybuje.
 
 **Hledání řešení.** U rovnic tohoto typu se osvědčuje hádat exponenciálu $x = e^{\lambda t}$.
@@ -238,7 +238,7 @@ m\,\lambda^2 + c\,\lambda + k = 0.
 
 Z diferenciální rovnice se stala obyčejná kvadratická rovnice, **charakteristická rovnice**.
 Její diskriminant je $c^2 - 4mk$ a o všem rozhodne srovnání $c$ s **kritickým tlumením**
-$c_{\text{krit}} = 2\sqrt{k\,m}$. Pro naše závaží ($m = 1$, $k = 4$) je $c_{\text{krit}} = 4$ kg/s.
+$`c_{\text{krit}} = 2\sqrt{k\,m}`$. Pro naše závaží ($m = 1$, $k = 4$) je $c_{\text{krit}} = 4$ kg/s.
 
 **Silné tlumení** ($c > c_{\text{krit}}$). Charakteristická rovnice má dva záporné kořeny
 $\lambda_1, \lambda_2$ a řešení je $x = C_1 e^{\lambda_1 t} + C_2 e^{\lambda_2 t}$: součet dvou
@@ -247,8 +247,8 @@ $\lambda = -5 \pm \sqrt{21}$, tedy $-0{,}417$ a $-9{,}583$. Rychlý člen brzy z
 pomalý, $e^{-0{,}417 t}$: závaží se do rovnováhy vrací dlouho, jako by se brodilo medem.
 
 **Kritické tlumení** ($c = c_{\text{krit}}$). Kvadratická rovnice má jediný (dvojnásobný) kořen
-$\lambda = -c/(2m)$. Druhé řešení je pak $t\,e^{\lambda t}$ (ověříš v cvičení 3). Pro
-$c = 4$ a závaží vytažené o $0{,}2$ m z klidu vyjde $x = (0{,}2 + 0{,}4\,t)\,e^{-2t}$.
+$\lambda = -c/(2m)$. Druhé řešení je pak $`t\,e^{\lambda t}`$ (ověříš v cvičení 3). Pro
+$c = 4$ a závaží vytažené o $0{,}2$ m z klidu vyjde $`x = (0{,}2 + 0{,}4\,t)\,e^{-2t}`$.
 
 **Slabé tlumení** ($c < c_{\text{krit}}$). Diskriminant je záporný a charakteristická rovnice
 nemá žádné reálné řešení. (Kdo zná komplexní čísla, ví, že tu jsou komplexní kořeny; my je
@@ -266,7 +266,7 @@ x(t) = e^{-\alpha t}\big(A\cos(\omega_d t) + B\sin(\omega_d t)\big),
 Ve fázové rovině je to spirála z lekce 5. Pro $c = 0{,}4$: $\alpha = 0{,}2$,
 $\omega_d = \sqrt{4 - 0{,}04} \approx 1{,}99$, perioda $2\pi/\omega_d \approx 3{,}157$ s (o kousek
 delší než bez tlumení). Za každou periodu klesne rozkmit na $e^{-0{,}2 \cdot 3{,}157} \approx
-0{,}532$, skoro na polovinu, a po deseti sekundách je obálka kmitů $0{,}2\,e^{-2} \approx 0{,}027$ m.
+0{,}532$, skoro na polovinu, a po deseti sekundách je obálka kmitů $`0{,}2\,e^{-2} \approx 0{,}027`$ m.
 
 **K čemu je to dobré.** Kolo auta je závaží na pružině. Bez tlumičů by auto po každém výmolu
 dlouho poskakovalo. Se silným tlumením by kolo po přejetí hrbolu nestihlo včas sjet zpátky na
@@ -299,7 +299,7 @@ Zkus i jiný počáteční rozkmit: perioda se nezmění.
 
 ![Tlumené kmity s c = 0,4 kg/s](img/l07-tlumeni.png)
 
-Kmity se zmenšují a vejdou se do oranžové obálky $\pm A\,e^{-\alpha t}$. Ve fázové rovině je
+Kmity se zmenšují a vejdou se do oranžové obálky $`\pm A\,e^{-\alpha t}`$. Ve fázové rovině je
 spirála. Perioda tlumených kmitů je $3{,}157$ s. Na 1 % počátečního rozkmitu (2 mm) se kmity
 zmenší až za $22{,}40$ s. V čase $2$ s má závaží jen polovinu původní energie.
 
@@ -328,7 +328,7 @@ znamená brzdění (při jízdě v kladném směru).
 
 </details>
 
-**2.** Proč potřebuje rovnice $m\,x'' = -k\,x$ dvě počáteční podmínky?
+**2.** Proč potřebuje rovnice $`m\,x'' = -k\,x`$ dvě počáteční podmínky?
 
 <details><summary>Řešení</summary>
 
@@ -367,11 +367,11 @@ energie v pružině.
 
 </details>
 
-**6.** Převeď rovnici $x'' = -9\,x$ na soustavu prvního řádu.
+**6.** Převeď rovnici $`x'' = -9\,x`$ na soustavu prvního řádu.
 
 <details><summary>Řešení</summary>
 
-S $v = x'$: $\dfrac{dx}{dt} = v$, $\dfrac{dv}{dt} = -9\,x$.
+S $v = x'$: $\dfrac{dx}{dt} = v$, $`\dfrac{dv}{dt} = -9\,x`$.
 
 </details>
 
@@ -379,7 +379,7 @@ S $v = x'$: $\dfrac{dx}{dt} = v$, $\dfrac{dv}{dt} = -9\,x$.
 
 <details><summary>Řešení</summary>
 
-Ubývá rychlostí $c\,v^2$ (mění se v teplo). Nejrychleji ve chvílích, kdy je rychlost
+Ubývá rychlostí $`c\,v^2`$ (mění se v teplo). Nejrychleji ve chvílích, kdy je rychlost
 největší, tedy při průchodu rovnováhou. V krajních polohách ($v = 0$) na okamžik neubývá vůbec.
 
 </details>
@@ -395,7 +395,7 @@ a závaží bude kmitat s ubývajícím rozkmitem.
 
 ## Cvičení
 
-**1.** Vyřeš $x'' = -9\,x$ s $x(0) = 0$, $v(0) = 0{,}6$. Jaký je rozkmit a perioda?
+**1.** Vyřeš $`x'' = -9\,x`$ s $x(0) = 0$, $v(0) = 0{,}6$. Jaký je rozkmit a perioda?
 
 <details><summary>Řešení</summary>
 
@@ -412,17 +412,17 @@ $\tfrac12 \cdot 9 \cdot 0{,}2^2 = 0{,}18$, s $m = 1$, $k = 9$.)
 </details>
 
 **2. Kolo auta.** Na jedno kolo připadá čtvrtina auta, $m = 250$ kg, a pružina má tuhost
-$k = 25\,000$ N/m. Jaká je perioda kmitů bez tlumiče? Jaké tlumení by bylo kritické?
+$`k = 25\,000`$ N/m. Jaká je perioda kmitů bez tlumiče? Jaké tlumení by bylo kritické?
 
 <details><summary>Řešení</summary>
 
-$\omega = \sqrt{25\,000/250} = \sqrt{100} = 10$ za sekundu, perioda $T = 2\pi/10 \approx 0{,}628$ s.
+$`\omega = \sqrt{25\,000/250} = \sqrt{100} = 10`$ za sekundu, perioda $T = 2\pi/10 \approx 0{,}628$ s.
 Auto bez tlumičů by po výmolu poskakovalo asi třikrát za dvě sekundy. Kritické tlumení:
-$2\sqrt{25\,000 \cdot 250} = 2\sqrt{6\,250\,000} = 2 \cdot 2500 = 5000$ kg/s.
+$`2\sqrt{25\,000 \cdot 250} = 2\sqrt{6\,250\,000} = 2 \cdot 2500 = 5000`$ kg/s.
 
 </details>
 
-**3.** Ověř, že při kritickém tlumení ($m = 1$, $k = 4$, $c = 4$) je $x = t\,e^{-2t}$ řešením
+**3.** Ověř, že při kritickém tlumení ($m = 1$, $k = 4$, $c = 4$) je $`x = t\,e^{-2t}`$ řešením
 rovnice $x'' + 4x' + 4x = 0$. Jaké má počáteční podmínky?
 
 <details><summary>Řešení</summary>
@@ -448,7 +448,7 @@ vyjede kousek doprava (nejdál v $t = 0{,}5$, kde $x' = 0$) a vrátí se bez př
 
 **4.** Ověř, že $x = e^{-\alpha t}\cos(\omega_d t)$ řeší tlumenou rovnici, když
 $\alpha = c/(2m)$ a $\omega_d^2 = k/m - \alpha^2$. (Nápověď: vyděl rovnici $m$, takže má tvar
-$x'' + 2\alpha\,x' + \omega_0^2\,x = 0$ s $\omega_0^2 = k/m$.)
+$`x'' + 2\alpha\,x' + \omega_0^2\,x = 0`$ s $\omega_0^2 = k/m$.)
 
 <details><summary>Řešení</summary>
 
@@ -510,19 +510,19 @@ o desítky sekund za den místo o čtvrthodiny.
 
 - **Rychlost** $v = dx/dt$, **zrychlení** $a = dv/dt = d^2x/dt^2$ (druhá derivace, ne skutečný
   podíl).
-- **Newtonův zákon:** $F = m\,a$. Síla mění rychlost, ne polohu.
-- **Hookův zákon:** pružina působí silou $-k\,x$.
-- **Harmonický oscilátor** $m\,x'' = -k\,x$: řešení $x = x_0\cos(\omega t) + \frac{v_0}{\omega}
+- **Newtonův zákon:** $`F = m\,a`$. Síla mění rychlost, ne polohu.
+- **Hookův zákon:** pružina působí silou $`-k\,x`$.
+- **Harmonický oscilátor** $`m\,x'' = -k\,x`$: řešení $x = x_0\cos(\omega t) + \frac{v_0}{\omega}
   \sin(\omega t)$, $\omega = \sqrt{k/m}$, perioda $T = 2\pi\sqrt{m/k}$ nezávisí na rozkmitu.
 - Rovnice druhého řádu potřebuje **dvě počáteční podmínky** a převede se na **soustavu**
   $x' = v$, $v' = \ldots$
 - **Energie** $\tfrac12 m v^2 + \tfrac12 k x^2$ se bez tlumení zachovává; trajektorie ve fázové
   rovině jsou elipsy.
-- **Tlumený oscilátor** $m\,x'' + c\,x' + k\,x = 0$: charakteristická rovnice
+- **Tlumený oscilátor** $`m\,x'' + c\,x' + k\,x = 0`$: charakteristická rovnice
   $m\lambda^2 + c\lambda + k = 0$, kritické tlumení $c_{\text{krit}} = 2\sqrt{km}$.
   Slabé tlumení: tlumené kmity s obálkou $e^{-\alpha t}$, $\alpha = c/(2m)$. Kritické: nejslabší
   tlumení bez překmitnutí. Silné: pomalý návrat bez kmitů.
-- Energie tlumeného oscilátoru ubývá rychlostí $c\,v^2$.
+- Energie tlumeného oscilátoru ubývá rychlostí $`c\,v^2`$.
 
 ---
 

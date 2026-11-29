@@ -30,8 +30,8 @@ Soustava dvou rovnic prvního řádu vypadá takto:
 ```
 
 Neznámé jsou teď **dvě funkce** $x(t)$ a $y(t)$. Rychlost změny každé z nich závisí na
-současných hodnotách obou. Infinitezimálně: za okamžik $dt$ se $x$ změní o $f(x, y)\,dt$
-a $y$ o $g(x, y)\,dt$.
+současných hodnotách obou. Infinitezimálně: za okamžik $dt$ se $x$ změní o $`f(x, y)\,dt`$
+a $y$ o $`g(x, y)\,dt`$.
 
 **Řešení** je dvojice funkcí, která splní obě rovnice v každém okamžiku. **Počáteční podmínka**
 musí určit obě hodnoty na začátku, $x(0)$ i $y(0)$.
@@ -50,7 +50,7 @@ Tvrdím, že řešením je $x = \cos t$, $y = \sin t$. Ověř dosazením: $\frac
 -\sin t = -y$ a $\frac{d}{dt}\sin t = \cos t = x$. A v čase $0$ je $\cos 0 = 1$, $\sin 0 = 0$.
 
 Bod $(x, y) = (\cos t, \sin t)$ obíhá po kružnici s poloměrem $1$. Proč, je vidět i bez vzorců.
-Bod $(x, y)$ se za okamžik posune o $(-y\,dt,\ x\,dt)$. Ten posun je **kolmý** na spojnici
+Bod $(x, y)$ se za okamžik posune o $`(-y\,dt,\ x\,dt)`$. Ten posun je **kolmý** na spojnici
 s počátkem $(x, y)$ (skalární součin $x \cdot (-y) + y \cdot x = 0$, nebo si to nakresli:
 pro bod $(1, 0)$ je posun $(0, dt)$, přímo nahoru). Kdo se v každém okamžiku pohybuje kolmo
 ke směru od středu, ten se od středu nevzdaluje ani nepřibližuje. Obíhá po kružnici, jako
@@ -93,7 +93,7 @@ Fázová rovina má stejné výhody jako směrové pole:
 U kroužení je jedinou rovnováhou počátek $(0, 0)$ a trajektorie kolem něj jsou kružnice.
 Rovnováha v rovině ale může vypadat i jinak:
 
-- **Spirála** (stabilní): soustava $dx/dt = -0{,}2\,x - y$, $dy/dt = x - 0{,}2\,y$ je kroužení
+- **Spirála** (stabilní): soustava $`dx/dt = -0{,}2\,x - y`$, $`dy/dt = x - 0{,}2\,y`$ je kroužení
   s malou brzdou. Trajektorie krouží a zároveň se stahují do počátku. (Tohle uvidíme v lekci 7
   u tlumeného kmitání.)
 - **Sedlo** (nestabilní): soustava $dx/dt = x$, $dy/dt = -y$. Ve směru $y$ trajektorie
@@ -114,14 +114,13 @@ y_{n+1} = y_n + g(x_n, y_n)\,\Delta t.
 Obě složky se posunou naráz, obě podle starých hodnot. Program tak (jen přesnější metodou)
 kreslí všechny trajektorie v této lekci.
 
-**Pozor na Eulera u kroužení.** Krok z bodu $(x, y)$ vede do bodu $(x - y\,\Delta t,\ y +
-x\,\Delta t)$. Jak daleko je od počátku? Podle Pythagorovy věty
+**Pozor na Eulera u kroužení.** Krok z bodu $(x, y)$ vede do bodu $`(x - y\,\Delta t,\ y + x\,\Delta t)`$. Jak daleko je od počátku? Podle Pythagorovy věty
 
 ```math
 (x - y\,\Delta t)^2 + (y + x\,\Delta t)^2 = (x^2 + y^2)\,(1 + \Delta t^2)
 ```
 
-(roznásob a ověř si to: smíšené členy $-2xy\,\Delta t$ a $+2xy\,\Delta t$ se vyruší). Každý
+(roznásob a ověř si to: smíšené členy $`-2xy\,\Delta t`$ a $`+2xy\,\Delta t`$ se vyruší). Každý
 krok tedy vzdálenost od středu zvětší $\sqrt{1 + \Delta t^2}$-krát. Euler jde po tečně
 a tečna se od kružnice vždycky trochu vzdálí. Místo kružnice vyjde spirála ven.
 
@@ -140,19 +139,19 @@ s desetiletou periodou, a vrcholy rysů přicházejí pár let po vrcholech zaj�
 
 Sestavíme jednoduchý model. Ať $x$ je počet zajíců a $y$ počet rysů (obojí třeba v tisících).
 
-**Zajíci.** Bez rysů by se zajíci množili exponenciálně (trávy je dost): $dx/dt = a\,x$.
+**Zajíci.** Bez rysů by se zajíci množili exponenciálně (trávy je dost): $`dx/dt = a\,x`$.
 Rysi ale zajíce loví. Kolik zajíců za okamžik padne? To záleží na tom, jak často se rys se
 zajícem potká. Když je zajíců dvakrát víc, každý rys potká dvakrát víc zajíců. Když je dvakrát
-víc rysů, je i dvakrát víc setkání. Počet setkání je tedy úměrný **součinu** $x\,y$. Ulovených
-zajíců je za okamžik $b\,x\,y\,dt$, kde $b$ říká, jak dobří jsou rysi lovci:
+víc rysů, je i dvakrát víc setkání. Počet setkání je tedy úměrný **součinu** $`x\,y`$. Ulovených
+zajíců je za okamžik $`b\,x\,y\,dt`$, kde $b$ říká, jak dobří jsou rysi lovci:
 
 ```math
 \frac{dx}{dt} = a\,x - b\,x\,y.
 ```
 
-**Rysi.** Bez potravy rysi hynou, opět exponenciálně: $dy/dt = -d\,y$. Z každého snědeného
+**Rysi.** Bez potravy rysi hynou, opět exponenciálně: $`dy/dt = -d\,y`$. Z každého snědeného
 zajíce ale vyroste kousek nového rysa (rysice odchová víc mláďat, když má co jíst). Přírůstek
-rysů je tedy úměrný počtu ulovených zajíců, tedy zase $x\,y$:
+rysů je tedy úměrný počtu ulovených zajíců, tedy zase $`x\,y`$:
 
 ```math
 \frac{dy}{dt} = c\,x\,y - d\,y.
@@ -224,7 +223,7 @@ To je rovnice, kterou jde separovat (lekce 3)! Převedeme všechno s $y$ doleva 
 \left(\frac{a}{y} - b\right) dy = \left(c - \frac{d}{x}\right) dx.
 ```
 
-Integrací: $a \ln y - b\,y = c\,x - d \ln x + C$. Neboli:
+Integrací: $`a \ln y - b\,y = c\,x - d \ln x + C`$. Neboli:
 
 > **Věta (neměnná veličina).** Podél každé trajektorie modelu dravec–kořist (s $x, y > 0$)
 > je konstantní veličina
@@ -246,8 +245,7 @@ Pro start $(40, 10)$ program spočítá:
 - rysi mají maximum asi $1{,}86$ roku po maximu zajíců. Dravci se zpožďují za kořistí,
   přesně jak to ukazují kožešinové záznamy.
 
-Smyčky blízko rovnováhy jsou skoro elipsy a jejich perioda je skoro $2\pi/\sqrt{a\,d} \approx
-8{,}89$ roku (proč, uvidíš v cvičení 4). Větší smyčky trvají o něco déle.
+Smyčky blízko rovnováhy jsou skoro elipsy a jejich perioda je skoro $`2\pi/\sqrt{a\,d} \approx 8{,}89`$ roku (proč, uvidíš v cvičení 4). Větší smyčky trvají o něco déle.
 
 ## 5.6 Průměry a rybolov
 
@@ -401,7 +399,7 @@ do druhé $2x = 2$. Rovnováha je $(1, 1)$.
 
 </details>
 
-**3.** Proč je v modelu dravec–kořist člen $x\,y$ (součin) a ne třeba $x + y$?
+**3.** Proč je v modelu dravec–kořist člen $`x\,y`$ (součin) a ne třeba $x + y$?
 
 <details><summary>Řešení</summary>
 
@@ -445,7 +443,7 @@ středu se každým krokem zvětší $\sqrt{1 + \Delta t^2}$-krát a tyhle malé
 
 <details><summary>Řešení</summary>
 
-S $y = 0$ zbude $dx/dt = a\,x$: zajíci rostou exponenciálně donekonečna. Realistické to není,
+S $y = 0$ zbude $`dx/dt = a\,x`$: zajíci rostou exponenciálně donekonečna. Realistické to není,
 protože by jim časem došla potrava. Model nemá žádnou kapacitu prostředí (lekce 4).
 
 </details>
@@ -462,7 +460,7 @@ $(d + \varepsilon)/c$.
 ## Cvičení
 
 **1.** Ověř, že $x = e^{-0{,}2t}\cos t$, $y = e^{-0{,}2t}\sin t$ je řešením spirály
-$dx/dt = -0{,}2\,x - y$, $dy/dt = x - 0{,}2\,y$ s počátečním stavem $(1, 0)$. Kolik zbude
+$`dx/dt = -0{,}2\,x - y`$, $`dy/dt = x - 0{,}2\,y`$ s počátečním stavem $(1, 0)$. Kolik zbude
 ze vzdálenosti od středu po dvou otáčkách ($t = 4\pi$)?
 
 <details><summary>Řešení</summary>
@@ -487,15 +485,15 @@ a přitom se vzdálenost zmenšuje jako u rozpadu z lekce 3.
 **2.** Soustava sedla $dx/dt = x$, $dy/dt = -y$.
 
 a) Vyřeš ji s počátečním stavem $(x_0, y_0)$. (Nápověď: rovnice spolu nesouvisí.)
-b) Ukaž, že součin $x\,y$ se podél trajektorie nemění. Jaké křivky jsou trajektorie?
+b) Ukaž, že součin $`x\,y`$ se podél trajektorie nemění. Jaké křivky jsou trajektorie?
 c) Které trajektorie dojdou do rovnováhy $(0, 0)$?
 
 <details><summary>Řešení</summary>
 
-a) Každá rovnice je rovnice z lekce 3: $x = x_0\,e^{t}$, $y = y_0\,e^{-t}$.
+a) Každá rovnice je rovnice z lekce 3: $`x = x_0\,e^{t}`$, $`y = y_0\,e^{-t}`$.
 
-b) $x\,y = x_0\,e^t \cdot y_0\,e^{-t} = x_0\,y_0$, konstanta. Trajektorie leží na křivkách
-$x\,y = \text{konst.}$, což jsou hyperboly (graf funkce $y = k/x$). Pro $x_0 y_0 = 0$ jsou to
+b) $`x\,y = x_0\,e^t \cdot y_0\,e^{-t} = x_0\,y_0`$, konstanta. Trajektorie leží na křivkách
+$`x\,y = \text{konst.}`$, což jsou hyperboly (graf funkce $y = k/x$). Pro $x_0 y_0 = 0$ jsou to
 osy.
 
 c) Do počátku dojde $x$ jen pro $x_0 = 0$ (jinak $x_0 e^t$ roste nade všechny meze). Do
@@ -526,9 +524,9 @@ $(\cos 1, \sin 1) \approx (0{,}54;\ 0{,}84)$, stále ve vzdálenosti $1$.
 **4. Malé kmity.** Model dravec–kořist s $a = 1$, $b = 0{,}1$, $c = 0{,}02$, $d = 0{,}5$.
 Označ odchylky od rovnováhy $u = x - 25$, $v = y - 10$.
 
-a) Ukaž, že pro malé odchylky je $du/dt \approx -2{,}5\,v$ a $dv/dt \approx 0{,}2\,u$.
+a) Ukaž, že pro malé odchylky je $`du/dt \approx -2{,}5\,v`$ a $`dv/dt \approx 0{,}2\,u`$.
 b) Ověř, že $u = A\cos(\omega t)$, $v = B\sin(\omega t)$ s $\omega = \sqrt{0{,}5}$
-a $B = A\,\omega / 2{,}5$ tyto přibližné rovnice splňuje. Jaká je perioda?
+a $`B = A\,\omega / 2{,}5`$ tyto přibližné rovnice splňuje. Jaká je perioda?
 
 <details><summary>Řešení</summary>
 
@@ -542,21 +540,18 @@ a) Dosadíme $x = 25 + u$, $y = 10 + v$:
 \frac{dv}{dt} = (10 + v)\,\big(0{,}02\,(25 + u) - 0{,}5\big) = (10 + v)(0{,}02\,u) = 0{,}2\,u + 0{,}02\,u\,v.
 ```
 
-Pro malé odchylky je součin $u\,v$ malý vedle $u$ a $v$ samotných (jako $du\,dv$ vedle $du$
+Pro malé odchylky je součin $`u\,v`$ malý vedle $u$ a $v$ samotných (jako $`du\,dv`$ vedle $du$
 pod mikroskopem), takže ho zanedbáme. To je linearizace z lekce 4, jen pro dvě veličiny.
 
-b) $\dfrac{du}{dt} = -A\,\omega\sin(\omega t)$ a $-2{,}5\,v = -2{,}5\,B\sin(\omega t) =
--A\,\omega\sin(\omega t)$. Sedí. $\dfrac{dv}{dt} = B\,\omega\cos(\omega t) =
-\dfrac{A\,\omega^2}{2{,}5}\cos(\omega t) = \dfrac{0{,}5}{2{,}5}\,A\cos(\omega t) = 0{,}2\,u$.
+b) $`\dfrac{du}{dt} = -A\,\omega\sin(\omega t)`$ a $`-2{,}5\,v = -2{,}5\,B\sin(\omega t) = -A\,\omega\sin(\omega t)`$. Sedí. $`\dfrac{dv}{dt} = B\,\omega\cos(\omega t) = \dfrac{A\,\omega^2}{2{,}5}\cos(\omega t) = \dfrac{0{,}5}{2{,}5}\,A\cos(\omega t) = 0{,}2\,u`$.
 Sedí taky.
 
 Funkce $\cos(\omega t)$ se opakuje, když $\omega t$ vzroste o $2\pi$, takže perioda je
-$2\pi/\omega = 2\pi/\sqrt{0{,}5} \approx 8{,}89$ roku. Obecně $\omega^2 = b\,x^* \cdot c\,y^* =
-b\,\frac{d}{c} \cdot c\,\frac{a}{b} = a\,d$, odtud vzorec $2\pi/\sqrt{a\,d}$ z oddílu 5.5.
+$2\pi/\omega = 2\pi/\sqrt{0{,}5} \approx 8{,}89$ roku. Obecně $`\omega^2 = b\,x^* \cdot c\,y^* = b\,\frac{d}{c} \cdot c\,\frac{a}{b} = a\,d`$, odtud vzorec $`2\pi/\sqrt{a\,d}`$ z oddílu 5.5.
 
 </details>
 
-**5.** Ověř přímo derivováním, že $V(x, y) = c\,x - d\ln x + b\,y - a\ln y$ se podél řešení
+**5.** Ověř přímo derivováním, že $`V(x, y) = c\,x - d\ln x + b\,y - a\ln y`$ se podél řešení
 modelu dravec–kořist nemění.
 
 <details><summary>Řešení</summary>
@@ -568,14 +563,14 @@ dV = c\,dx - \frac{d}{x}\,dx + b\,dy - \frac{a}{y}\,dy
 = \left(c - \frac{d}{x}\right) dx + \left(b - \frac{a}{y}\right) dy.
 ```
 
-Dosadíme $dx = x\,(a - b\,y)\,dt$ a $dy = y\,(c\,x - d)\,dt$:
+Dosadíme $`dx = x\,(a - b\,y)\,dt`$ a $`dy = y\,(c\,x - d)\,dt`$:
 
 ```math
 dV = (c\,x - d)(a - b\,y)\,dt + (b\,y - a)(c\,x - d)\,dt = 0.
 ```
 
-(V prvním členu jsme roznásobili $\left(c - \frac{d}{x}\right) x = c\,x - d$, ve druhém
-$\left(b - \frac{a}{y}\right) y = b\,y - a$. Druhý člen je přesně minus první.)
+(V prvním členu jsme roznásobili $`\left(c - \frac{d}{x}\right) x = c\,x - d`$, ve druhém
+$`\left(b - \frac{a}{y}\right) y = b\,y - a`$. Druhý člen je přesně minus první.)
 
 </details>
 
@@ -602,9 +597,9 @@ V programu nastav *lov ε* na $0{,}5$: rovnováha v tabulce i průměry za cyklu
   kružnicemi (kroužení), spirálou dovnitř (stabilní) nebo vypadat jako sedlo (nestabilní).
 - **Eulerova metoda** pro soustavy posouvá všechny složky naráz. U kroužení každým krokem
   zvětší vzdálenost od středu $\sqrt{1 + \Delta t^2}$-krát, takže z kružnice udělá spirálu.
-- **Model dravec–kořist:** $\dfrac{dx}{dt} = a\,x - b\,x\,y$, $\dfrac{dy}{dt} = c\,x\,y - d\,y$.
+- **Model dravec–kořist:** $`\dfrac{dx}{dt} = a\,x - b\,x\,y`$, $`\dfrac{dy}{dt} = c\,x\,y - d\,y`$.
   Rovnováha $(d/c,\ a/b)$.
-- Veličina $V = c\,x - d\ln x + b\,y - a\ln y$ se nemění, takže trajektorie jsou uzavřené
+- Veličina $`V = c\,x - d\ln x + b\,y - a\ln y`$ se nemění, takže trajektorie jsou uzavřené
   smyčky a populace kolísají periodicky. Dravci se zpožďují za kořistí.
 - **Průměry za cyklus** jsou přesně rovnovážné hodnoty $d/c$ a $a/b$.
 - **Volterrův princip:** rybolov úměrný oběma populacím zvýší průměr kořisti a sníží průměr

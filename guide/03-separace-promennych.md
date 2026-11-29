@@ -38,7 +38,7 @@ Vynásob $dt$ a vyděl $h(y)$:
 Všechno s $y$ je vlevo, všechno s $t$ vpravo. Proměnné jsme **oddělili** (separovali).
 
 Co ta rovnost znamená? V každém okamžiku se změní čas o $dt$ a hodnota o $dy$. Levá strana je
-nekonečně malý kousek $dy/h(y)$, pravá kousek $g(t)\,dt$, a ty dva jsou v každém okamžiku
+nekonečně malý kousek $dy/h(y)$, pravá kousek $`g(t)\,dt`$, a ty dva jsou v každém okamžiku
 stejné. Když je sečteme přes všechny okamžiky od začátku ($t = 0$, hodnota $y_0$) až do času
 $t$ (hodnota $y(t)$), musí být stejné i součty:
 
@@ -53,7 +53,7 @@ V praxi se meze často vynechávají, obě strany se zintegrují „neurčitě�
 z počáteční podmínky:
 
 > **Postup (separace proměnných).**
-> 1. Převeď rovnici na tvar $\dfrac{dy}{h(y)} = g(t)\,dt$.
+> 1. Převeď rovnici na tvar $`\dfrac{dy}{h(y)} = g(t)\,dt`$.
 > 2. Najdi primitivní funkce obou stran a přidej jednu konstantu $C$.
 > 3. Vyjádři $y$.
 > 4. Konstantu $C$ urči z počáteční podmínky.
@@ -69,7 +69,7 @@ $\ln(e^x) = x$, $\ln(ab) = \ln a + \ln b$ a $\ln(a^b) = b \ln a$. V lekci 0 jsme
 $d(\ln y) = dy/y$ (pro $y > 0$). Pro záporné $y$ platí totéž s $\ln|y|$ (ověř si derivací
 $\ln(-y)$ řetízkovým pravidlem). Primitivní funkce k $1/y$ je tedy $\ln|y|$.
 
-Teď separace. Z $dy/dt = k\,y$ dostaneme
+Teď separace. Z $`dy/dt = k\,y`$ dostaneme
 
 ```math
 \frac{dy}{y} = k\,dt
@@ -77,12 +77,12 @@ Teď separace. Z $dy/dt = k\,y$ dostaneme
 \ln|y| = k\,t + C.
 ```
 
-Umocníme $e$ na obě strany: $|y| = e^{kt + C} = e^C\,e^{kt}$. Číslo $e^C$ je nějaká kladná
-konstanta, a když dovolíme i znaménko, můžeme psát $y = A\,e^{kt}$. (Dělili jsme $y$, takže
+Umocníme $e$ na obě strany: $`|y| = e^{kt + C} = e^C\,e^{kt}`$. Číslo $e^C$ je nějaká kladná
+konstanta, a když dovolíme i znaménko, můžeme psát $`y = A\,e^{kt}`$. (Dělili jsme $y$, takže
 jsme přišli o řešení $y = 0$. To ale dostaneme volbou $A = 0$.) Z počáteční podmínky
 $y(0) = y_0$ je $A = y_0$:
 
-> **Věta (exponenciální růst a rozpad).** Řešení rovnice $\dfrac{dy}{dt} = k\,y$ s počáteční
+> **Věta (exponenciální růst a rozpad).** Řešení rovnice $`\dfrac{dy}{dt} = k\,y`$ s počáteční
 > podmínkou $y(0) = y_0$ je
 >
 > ```math
@@ -109,14 +109,14 @@ y = \frac{1}{1 - t}.
 
 V čase $t = 0{,}5$ je $y = 2$, v čase $0{,}9$ je $y = 10$, v čase $0{,}99$ je $y = 100$, a v čase
 $t = 1$ řešení **uteče do nekonečna**. Čím víc $y$, tím rychleji roste ($y^2$ roste rychleji než
-$y$), a to tak prudce, že nekonečna dosáhne za konečný čas. U $dy/dt = k\,y$ se to stát nemůže:
+$y$), a to tak prudce, že nekonečna dosáhne za konečný čas. U $`dy/dt = k\,y`$ se to stát nemůže:
 exponenciála roste rychle, ale konečná je v každém čase. Diferenciální rovnice umí překvapit
 a dobrá metoda se vyplatí, i když se nám nic takového nestane.
 
 ## 3.3 Doba zdvojení a poločas
 
-U rovnice $dy/dt = k\,y$ s $k > 0$ si polož otázku: za jak dlouho se hodnota zdvojnásobí?
-Hledáme $T$, pro které $y(t + T) = 2\,y(t)$:
+U rovnice $`dy/dt = k\,y`$ s $k > 0$ si polož otázku: za jak dlouho se hodnota zdvojnásobí?
+Hledáme $T$, pro které $`y(t + T) = 2\,y(t)`$:
 
 ```math
 y_0\,e^{k(t + T)} = 2\,y_0\,e^{kt}
@@ -141,9 +141,9 @@ druh atomu a přitom vyzáří kousek energie. Tomu se říká **radioaktivní r
 uhlík 14, který vzniká v atmosféře a dostává se do všech živých organismů.
 
 Klíčová vlastnost: každý takový atom má v každém okamžiku *stejnou* malou šanci, že se rozpadne,
-bez ohledu na to, jak je starý. Šance, že se rozpadne během okamžiku $dt$, je $\lambda\,dt$
+bez ohledu na to, jak je starý. Šance, že se rozpadne během okamžiku $dt$, je $`\lambda\,dt`$
 (řecké písmeno lambda, nějaká konstanta). Máme-li $N$ atomů, rozpadne se jich za okamžik
-v průměru $\lambda N\,dt$, takže
+v průměru $`\lambda N\,dt`$, takže
 
 ```math
 dN = -\lambda\,N\,dt.
@@ -174,8 +174,8 @@ z 1050 Kč, ne z 1000. Dostaneš $52{,}50$ Kč, tedy i úrok z loňského úroku
 **složené úročení**. Za $t$ let máš $1000 \cdot 1{,}05^t$ Kč.
 
 **Častější připisování.** Banka může úrok připisovat i častěji, třeba měsíčně. Pak každý měsíc
-přidá dvanáctinu sazby, $5\,\% / 12$, ale úrok z úroku začne vydělávat dřív. Při připisování
-$n$-krát ročně a sazbě $r$ (jako desetinné číslo, $5\,\% = 0{,}05$) je zůstatek po $t$ letech
+přidá dvanáctinu sazby, $`5\,\% / 12`$, ale úrok z úroku začne vydělávat dřív. Při připisování
+$n$-krát ročně a sazbě $r$ (jako desetinné číslo, $`5\,\% = 0{,}05`$) je zůstatek po $t$ letech
 
 ```math
 P \left(1 + \frac{r}{n}\right)^{n t},
@@ -184,7 +184,7 @@ P \left(1 + \frac{r}{n}\right)^{n t},
 kde $P$ je počáteční vklad.
 
 **Spojité úročení.** A co kdyby banka připisovala úrok v každém okamžiku? Za okamžik $dt$
-přibude úrok $r\,y\,dt$ ze současného zůstatku $y$:
+přibude úrok $`r\,y\,dt`$ ze současného zůstatku $y$:
 
 ```math
 dy = r\,y\,dt
@@ -192,7 +192,7 @@ dy = r\,y\,dt
 \frac{dy}{dt} = r\,y.
 ```
 
-To je naše rovnice s $k = r$, takže zůstatek je $P\,e^{rt}$. Stejný výsledek dává i vzorec pro
+To je naše rovnice s $k = r$, takže zůstatek je $`P\,e^{rt}`$. Stejný výsledek dává i vzorec pro
 $n$-krát ročně s nekonečně velkým $n$: podle lekce 0 je $(1 + r/n)^n \approx e^r$.
 
 Pro 1000 Kč při 5 % na 10 let:
@@ -206,7 +206,7 @@ Pro 1000 Kč při 5 % na 10 let:
 | spojitě | 1648,72 Kč |
 
 Častější připisování pomáhá, ale čím dál méně. Spojité úročení je strop, přes který se nedostaneš.
-Za jeden rok přinese spojité úročení s $r = 5\,\%$ přírůstek $e^{0{,}05} - 1 \approx 5{,}127\,\%$.
+Za jeden rok přinese spojité úročení s $`r = 5\,\%`$ přírůstek $`e^{0{,}05} - 1 \approx 5{,}127\,\%`$.
 
 **Historická poznámka.** Přesně touhle otázkou se v roce 1683 zabýval Jacob Bernoulli: kolik
 získám za rok z jedné koruny (tehdy samozřejmě ne koruny) při úroku 100 %, když budu úrok
@@ -214,7 +214,7 @@ připisovat čím dál častěji? Ročně dostane 2, měsíčně $2{,}61$, denn�
 $e \approx 2{,}718$. Tak bylo číslo $e$ objeveno.
 
 **Pohled dozadu: diskontování.** Kolik musím uložit dnes, abych měl za $t$ let částku $K$? Při
-spojitém úročení $P\,e^{rt} = K$, takže $P = K\,e^{-rt}$. Tomu se říká **současná hodnota**
+spojitém úročení $`P\,e^{rt} = K`$, takže $`P = K\,e^{-rt}`$. Tomu se říká **současná hodnota**
 budoucí částky a v lekcích 13 a 14 o opcích ji budeme potřebovat pořád.
 
 ## Vyzkoušej v programu
@@ -252,7 +252,7 @@ Ročně $2$, čtvrtletně $2{,}44$, měsíčně $2{,}61$, denně $2{,}71$, spoji
 ## Kontrolní otázky
 
 **1.** Které z rovnic jde řešit separací proměnných?
-a) $dy/dt = t\,y^2$, b) $dy/dt = t + y$, c) $dy/dt = e^{t + y}$.
+a) $`dy/dt = t\,y^2`$, b) $dy/dt = t + y$, c) $dy/dt = e^{t + y}$.
 
 <details><summary>Řešení</summary>
 
@@ -295,12 +295,12 @@ $y_0$ i $t$.
 
 <details><summary>Řešení</summary>
 
-Spojité úročení se sazbou $4{,}9\,\%$ dá za rok $e^{0{,}049} - 1 \approx 5{,}022\,\%$, což je
-víc než $5\,\%$. Výhodnější je tedy spojité úročení se sazbou 4,9 %.
+Spojité úročení se sazbou $`4{,}9\,\%`$ dá za rok $`e^{0{,}049} - 1 \approx 5{,}022\,\%`$, což je
+víc než $`5\,\%`$. Výhodnější je tedy spojité úročení se sazbou 4,9 %.
 
 </details>
 
-**6.** Co se stane s řešením $y = y_0\,e^{kt}$ pro $k < 0$, když čas poroste nade všechny meze?
+**6.** Co se stane s řešením $`y = y_0\,e^{kt}`$ pro $k < 0$, když čas poroste nade všechny meze?
 
 <details><summary>Řešení</summary>
 
@@ -308,24 +308,24 @@ Blíží se k nule (ale nikdy jí nedosáhne, pokud $y_0 \neq 0$).
 
 </details>
 
-**7.** Při separaci $dy/dt = k\,y$ jsme dělili $y$. O které řešení jsme tím mohli přijít
+**7.** Při separaci $`dy/dt = k\,y`$ jsme dělili $y$. O které řešení jsme tím mohli přijít
 a proč nám nakonec neuteklo?
 
 <details><summary>Řešení</summary>
 
-O řešení $y = 0$ (tam bychom dělili nulou). Ve výsledku $y = A\,e^{kt}$ ho ale dostaneme volbou
+O řešení $y = 0$ (tam bychom dělili nulou). Ve výsledku $`y = A\,e^{kt}`$ ho ale dostaneme volbou
 $A = 0$.
 
 </details>
 
 ## Cvičení
 
-**1.** Vyřeš rovnici $dy/dt = t\,y$ s počáteční podmínkou $y(0) = 2$ a spočítej $y(2)$.
+**1.** Vyřeš rovnici $`dy/dt = t\,y`$ s počáteční podmínkou $y(0) = 2$ a spočítej $y(2)$.
 
 <details><summary>Řešení</summary>
 
-Separace: $\dfrac{dy}{y} = t\,dt$. Integrací $\ln|y| = \dfrac{t^2}{2} + C$, tedy
-$y = A\,e^{t^2/2}$. Z $y(0) = A = 2$:
+Separace: $`\dfrac{dy}{y} = t\,dt`$. Integrací $\ln|y| = \dfrac{t^2}{2} + C$, tedy
+$`y = A\,e^{t^2/2}`$. Z $y(0) = A = 2$:
 
 ```math
 y = 2\,e^{t^2/2},
@@ -333,7 +333,7 @@ y = 2\,e^{t^2/2},
 y(2) = 2\,e^{2} \approx 14{,}78.
 ```
 
-Ověř dosazením: $\dfrac{dy}{dt} = 2\,e^{t^2/2} \cdot t = t\,y$.
+Ověř dosazením: $`\dfrac{dy}{dt} = 2\,e^{t^2/2} \cdot t = t\,y`$.
 
 </details>
 
@@ -398,7 +398,7 @@ množství léku $L(t)$ v krvi a vyřeš ji. Kolik léku zbude po 10 hodinách?
 <details><summary>Řešení</summary>
 
 Rovnice: $dL/dt = -\lambda L$, kde $\lambda = \ln 2 / 4 \approx 0{,}173$ za hodinu. Řešení
-$L(t) = 200\,e^{-\lambda t}$, nebo hezčeji pomocí poločasu:
+$`L(t) = 200\,e^{-\lambda t}`$, nebo hezčeji pomocí poločasu:
 
 ```math
 L(t) = 200 \cdot \left(\tfrac12\right)^{t/4}.
@@ -411,17 +411,17 @@ Po 10 hodinách: $200 \cdot 2^{-2{,}5} \approx 35{,}4$ mg.
 
 ## Shrnutí
 
-- **Separace proměnných:** z $\dfrac{dy}{dt} = g(t)\,h(y)$ udělej $\dfrac{dy}{h(y)} = g(t)\,dt$
+- **Separace proměnných:** z $`\dfrac{dy}{dt} = g(t)\,h(y)`$ udělej $`\dfrac{dy}{h(y)} = g(t)\,dt`$
   a obě strany zintegruj. Pozor na body, kde $h(y) = 0$: tam jsou konstantní řešení.
 - $\displaystyle\int \frac{dy}{y} = \ln|y| + C$.
-- Rovnice $\dfrac{dy}{dt} = k\,y$ má řešení $y = y_0\,e^{kt}$: růst pro $k > 0$, rozpad pro
+- Rovnice $`\dfrac{dy}{dt} = k\,y`$ má řešení $`y = y_0\,e^{kt}`$: růst pro $k > 0$, rozpad pro
   $k < 0$.
 - **Doba zdvojení / poločas** $T = \dfrac{\ln 2}{|k|}$ nezávisí na tom, kolik toho je.
   Pravidlo 70: při růstu $p$ % ročně je $T \approx 70/p$ let.
-- Radioaktivní rozpad a odbourávání léků se řídí $dN = -\lambda N\,dt$.
-- **Úročení** $n$-krát ročně: $P(1 + r/n)^{nt}$. **Spojité úročení:** $\dfrac{dy}{dt} = r\,y$,
-  zůstatek $P\,e^{rt}$.
-- **Současná hodnota** částky $K$ splatné za $t$ let je $K\,e^{-rt}$.
+- Radioaktivní rozpad a odbourávání léků se řídí $`dN = -\lambda N\,dt`$.
+- **Úročení** $n$-krát ročně: $P(1 + r/n)^{nt}$. **Spojité úročení:** $`\dfrac{dy}{dt} = r\,y`$,
+  zůstatek $`P\,e^{rt}`$.
+- **Současná hodnota** částky $K$ splatné za $t$ let je $`K\,e^{-rt}`$.
 - Řešení může utéct do nekonečna za konečný čas (např. $dy/dt = y^2$).
 
 ---
