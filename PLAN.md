@@ -234,12 +234,19 @@ Praktické zkušenosti z lekcí 0–14, aby je další práce nemusela objevovat
 - **Čas animace a krok:** `floor(t/Δt)` potřebuje malou rezervu (`+1e-9`), jinak 3/0,15
   vyjde jako 19 kroků.
 - **Kontrola celé učebnice** (listopad 2026, po dokončení všech lekcí) probíhá ve třech částech:
-  README a lekce 0–4 (hotovo), 5–9, 10–14. Kontroluje se matematika (přepočítat i kroky „ověř
-  si“), čísla a screenshoty proti programu, zápis pro GitHub, návaznost a odkazy, slovníček,
-  jazyk a historické poznámky. Opravy se commitují po lekcích. Nová kontrola v `guide_check`:
+  README a lekce 0–4 (hotovo), 5–9 (hotovo), 10–14. Kontroluje se matematika (přepočítat i kroky
+  „ověř si“), čísla a screenshoty proti programu, zápis pro GitHub, návaznost a odkazy, slovníček,
+  jazyk a historické poznámky. Opravy se commitují po lekcích. Nové kontroly v `guide_check`:
   části úloh „a) … b) …“ musí být oddělené prázdným řádkem, jinak je GitHub slije do jednoho
-  odstavce. Pro další části zbývá ověřit, jak GitHub vykreslí nadpis oddílu 12.3,
-  který obsahuje vzorec, a jestli na něj vedou odkazy.
+  odstavce; v bloku ```math nesmí být vzorec `$…$` uvnitř `\text{…}`. V lekcích 5–9 byly
+  typické nálezy: nepřesné vysvětlení „proč nekonečně mnoho chyb druhého řádu nevadí“ (doplněno
+  v 5.3 a 8.1), překlepy ve výpočtech v řešeních (milion a půl, ne „a třičtvrtě“), obrácená logika
+  v jedné větě a přehnaná historická tvrzení (Jenner, Huygens, Fourierova cena 1812, F = m·a
+  až od Eulera). Program v lekci 5 teď s rybolovem píše rovnováhu jako (d+ε)/c, (a−ε)/b.
+  Pro část 10–14 zbývá ověřit, jak GitHub vykreslí nadpis oddílu 12.3, který obsahuje vzorec,
+  a jestli na něj vedou odkazy; přepočítat simulace (semínko 1) proti testům a prohlédnout
+  screenshoty lekcí 10–14; zkontrolovat historické poznámky (Brown, Einstein, Bachelier, Itô,
+  Black, Scholes, Merton) a slovníček lekcí 10–14.
 - **Pozor na hromadné úpravy skriptem:** `cargo fmt` přeformátuje kód a pozdější textová náhrada
   pak tiše nenajde cíl. Po úpravě vždy ověřit (`grep`), že se změna provedla.
 
