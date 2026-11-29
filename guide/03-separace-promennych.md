@@ -215,7 +215,7 @@ $e \approx 2{,}718$. Tak bylo číslo $e$ objeveno.
 
 **Pohled dozadu: diskontování.** Kolik musím uložit dnes, abych měl za $t$ let částku $K$? Při
 spojitém úročení $P\,e^{rt} = K$, takže $P = K\,e^{-rt}$. Tomu se říká **současná hodnota**
-budoucí částky a v lekcích 12 a 13 o opcích ji budeme potřebovat pořád.
+budoucí částky a v lekcích 13 a 14 o opcích ji budeme potřebovat pořád.
 
 ## Vyzkoušej v programu
 

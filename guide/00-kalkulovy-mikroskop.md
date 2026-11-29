@@ -107,7 +107,7 @@ Při každém zmenšení $\Delta x$ desetkrát se první člen zmenší desetkr�
 Druhý člen proto v součtu hraje čím dál menší roli. Infinitezimály jsou tenhle trend dotažený
 do konce: druhý člen je vedle prvního nekonečněkrát menší.
 
-> **Upozornění do budoucna.** Tohle pravidlo budeme používat v celé učebnici. V lekci 11
+> **Upozornění do budoucna.** Tohle pravidlo budeme používat v celé učebnici. V lekci 12
 > ale potkáme náhodné procesy, u kterých se změna za okamžik $dt$ chová jako $\sqrt{dt}$.
 > Její druhá mocnina je pak $dt$, tedy infinitezimál *prvního* řádu, a ten zahodit nesmíme.
 > Na tomhle drobném rozdílu stojí celý model Black–Scholes. Zatím si jen zapamatuj, že
@@ -282,7 +282,7 @@ odchylka křivky od tečny je zhruba
 ```
 
 Proto se při zmenšení kroku desetkrát odchylka zmenší asi stokrát. Odkud se tam bere ta
-$\tfrac12$, pochopíme v lekci 11. Teď si jen všimni, že odchylka je úměrná $(\Delta x)^2$,
+$\tfrac12$, pochopíme v lekci 12. Teď si jen všimni, že odchylka je úměrná $(\Delta x)^2$,
 tedy „druhého řádu“.
 
 ## Vyzkoušej v programu
@@ -562,7 +562,7 @@ počátku souřadnic. (Ověř si to v programu: $y = e^x$, $x_0 = 1$, zvětšen�
   ho nevidíme, kalkulovým mikroskopem ano.
 - **Diferenciál:** $d\big(f(x)\big) = f(x + dx) - f(x)$.
 - **Vyšší řády zahazujeme:** $(dx)^2$, $du\,dv$ apod. jsou vedle infinitezimálů prvního řádu
-  nekonečně malé, počítáme s nimi jako s nulou. (Výjimku potkáme v lekci 11.)
+  nekonečně malé, počítáme s nimi jako s nulou. (Výjimku potkáme v lekci 12.)
 - **Derivace** je podíl $\dfrac{dy}{dx}$. Když je proměnnou čas, je to rychlost změny.
 - **Pod mikroskopem je křivka přímka:**
 
