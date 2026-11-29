@@ -45,9 +45,7 @@ přesně popisuje, co se děje „teď“.
 **Další příklady** (zatím jen pro představu; každému se budeme věnovat později):
 
 - Hrnek čaje o teplotě $`T`$ (ve stupních Celsia) v pokoji s teplotou $`20\,^\circ\mathrm{C}`$:
-  ```math
-  \frac{dT}{dt} = -k\,(T - 20).
-  ```
+  $`\dfrac{dT}{dt} = -k\,(T - 20)`$.
   Čím je čaj teplejší než pokoj, tím rychleji chladne. Znaménko minus říká, že teplota klesá.
   (Lekce 4.)
 - Počet nakažených lidí při epidemii roste tím rychleji, čím víc je nakažených *a zároveň* čím

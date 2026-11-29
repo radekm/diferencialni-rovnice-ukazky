@@ -3,7 +3,8 @@
 //! GitHub u inline vzorců `$...$` napřed zpracuje markdown: z `\,` udělá čárku, hvězdička může
 //! zapnout kurzívu a vzorec uvnitř kurzívy se nevykreslí. Inline vzorce se proto píšou vždy
 //! jako $`...`$. Bloky ```math se nezpracovávají, tam je všechno v pořádku.
-//! GitHub také nepovoluje makro `\operatorname`; používá se `\mathrm`. Desetinná čárka se píše
+//! GitHub také nepovoluje makro `\operatorname`; používá se `\mathrm`. Blok ```math nesmí být
+//! odsazený v seznamu (GitHub ho ukáže jako kód). Desetinná čárka se píše
 //! `\text{,}`, protože u `{,}` přidá MathJax 3 na GitHubu za čárku mezeru.
 
 #[cfg(test)]
@@ -33,6 +34,14 @@ mod tests {
         let mut found = Vec::new();
         if source.replace("\\text{,}", "").contains("{,}") {
             found.push("desetinná čárka {,} (použij \\text{,})".to_owned());
+        }
+        // Blok ```math odsazený v odrážce seznamu GitHub nevykreslí, ukáže ho jako kód.
+        for line in source.lines() {
+            if line.starts_with([' ', '\t']) && line.trim_start().starts_with("```math") {
+                found.push(format!(
+                    "odsazený blok ```math (v seznamu se nevykreslí): {line}"
+                ));
+            }
         }
         if source.contains("\\operatorname") {
             found.push("\\operatorname (použij \\mathrm)".to_owned());
@@ -77,6 +86,7 @@ mod tests {
         assert_eq!(problems("$`\\operatorname{Var}`$").len(), 1);
         assert_eq!(problems("$`0{,}05`$").len(), 1);
         assert!(problems("$`0\\text{,}05`$").is_empty());
+        assert_eq!(problems("- bod:\n  ```math\n  x\n  ```\n").len(), 1);
     }
 
     #[test]

@@ -564,12 +564,7 @@ počátku souřadnic. (Ověř si to v programu: $`y = e^x`$, $`x_0 = 1`$, zvět�
 - **Vyšší řády zahazujeme:** $`(dx)^2`$, $`du\,dv`$ apod. jsou vedle infinitezimálů prvního řádu
   nekonečně malé, počítáme s nimi jako s nulou. (Výjimku potkáme v lekci 12.)
 - **Derivace** je podíl $`\dfrac{dy}{dx}`$. Když je proměnnou čas, je to rychlost změny.
-- **Pod mikroskopem je křivka přímka:**
-
-  ```math
-  f(x + dx) = f(x) + f'(x)\,dx.
-  ```
-
+- **Pod mikroskopem je křivka přímka:** $`f(x + dx) = f(x) + f'(x)\,dx`$.
 - **Číslo $`e`$:** graf $`e^x`$ má v nule sklon $`1`$, proto $`\dfrac{d}{dx}e^x = e^x`$,
   $`e^{dx} = 1 + dx`$ a $`e = (1 + dx)^{1/dx}`$. Pro velké $`n`$ je
   $`\left(1 + \frac{x}{n}\right)^n \approx e^x`$.
