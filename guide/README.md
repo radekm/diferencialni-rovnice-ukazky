@@ -133,6 +133,7 @@ Doplňuje se postupně s každou lekcí.
 | lokální chyba | chyba jednoho kroku numerické metody; u Eulera asi $`\tfrac12 y'' h^2`$ (lekce 8) |
 | celková chyba | chyba na konci výpočtu, nasčítaná ze všech kroků (lekce 8) |
 | řád metody | číslo $`p`$, pro které je celková chyba $`\approx C\,h^p`$ (lekce 8) |
+| dekadický logaritmus | $`\log_{10} x`$, exponent, na který je třeba umocnit deset: $`\log_{10} 1000 = 3`$ (lekce 8) |
 | logaritmické měřítko | osa, na které je každý dílek desetinásobek; mocnina $`C h^p`$ je v něm přímka se sklonem $`p`$ (lekce 8) |
 | Heunova metoda | metoda 2. řádu: Eulerův odhad konce kroku a krok s průměrem sklonů (lekce 8) |
 | metoda Runge–Kutta 4. řádu (RK4) | metoda 4. řádu se čtyřmi sklony s vahami 1 : 2 : 2 : 1 (lekce 8) |

@@ -43,8 +43,10 @@ Chybí mu trojúhelník se základnou $`h`$ a výškou $`y''\,h`$:
 Této chybě se říká **lokální chyba**. Je úměrná $`h^2`$: poloviční krok, čtvrtinová chyba.
 
 Pod mikroskopem, s krokem $`dt`$, je lokální chyba $`\tfrac12 y''(dt)^2`$, infinitezimál druhého
-řádu, a ten zanedbáváme. Proto je „Euler s nekonečně malým krokem“ přesný a směrové pole
-z lekce 1 opravdu určuje řešení. Se skutečným krokem se ale chyby nezanedbatelně sčítají.
+řádu. Kroků je sice nekonečně mnoho ($`T/dt`$), ale jejich chyby dají dohromady jen zhruba
+$`\frac{T}{dt} \cdot \tfrac12 y''(dt)^2 = \tfrac12 y''\,T\,dt`$, pořád infinitezimál (podrobněji v oddílu 8.2).
+Proto je „Euler s nekonečně malým krokem“ přesný a směrové pole z lekce 1 opravdu určuje řešení.
+Se skutečným krokem se ale chyby nezanedbatelně sčítají.
 
 ## 8.2 Celková chyba a řád metody
 
@@ -85,8 +87,8 @@ exponent, na který musíme umocnit deset ($`\log_{10} 1000 = 3`$, $`\log_{10} 0
 jsou pak čísla $`\ldots, 10^{-2}, 10^{-1}, 10^0, 10^1, \ldots`$ ve stejných vzdálenostech: každý
 dílek znamená **desetkrát víc**.
 
-Proč je to užitečné? Zlogaritmuj vztah chyba $`= C\,h^p`$ (podle pravidel z lekce 3,
-$`\log(ab) = \log a + \log b`$ a $`\log(h^p) = p\log h`$):
+Proč je to užitečné? Zlogaritmuj vztah chyba $`= C\,h^p`$ (podle pravidel pro $`\ln`$ z lekce 3, která platí
+pro $`\log_{10}`$ stejně: $`\log(ab) = \log a + \log b`$ a $`\log(h^p) = p\log h`$):
 
 ```math
 \log_{10}(\text{chyba}) = \log_{10} C + p\,\log_{10} h.
@@ -148,8 +150,8 @@ Pro $`dy/dt = y`$ s deseti kroky je chyba jen $`0\text{,}000\,002`$.
 
 Metodu vymysleli němečtí matematici Carl Runge (1895) a Martin Wilhelm Kutta (1901) a dodnes
 je to nejpoužívanější „obyčejná“ metoda na řešení diferenciálních rovnic. Právě ji program
-používal od lekce 1 pro všechna „přesná“ řešení, s tisíci kroky. Chyba je tak malá, že by
-v grafu nebyla vidět.
+používal od lekce 1 pro „přesná“ řešení, která nešla spočítat vzorcem, se stovkami až tisíci
+kroků. Chyba je tak malá, že by v grafu nebyla vidět.
 
 ## 8.6 Přesnost za stejnou cenu
 
@@ -199,7 +201,7 @@ Pro $`k = 20`$ je hranice $`h = 0\text{,}1`$. Heunova metoda má pro tuhle rovni
 vyjde $`0\text{,}0313`$, nepřesné, ale aspoň malé).
 
 Zrádné je, že nestabilita nemá nic společného s tím, jak zajímavé je řešení. Rovnice s velkým
-$`k`$ (rychle odumírající složkou) nutí k malým krokům po celou dobu výpočtu, i když se řešení
+$`k`$ (rychle odumírající složkou) nutí k malým krokům po celou dobu výpočtu, i když se s řešením
 dávno nic neděje. Takovým rovnicím se říká **tuhé** a existují na ně speciální metody. Přesně
 tohle se nám stane v lekci 9 u rovnice vedení tepla: příliš dlouhý krok a teplota v tyči začne
 nesmyslně skákat nahoru a dolů.
@@ -348,7 +350,7 @@ Pro chybu $`10^{-6}`$ je potřeba $`N \approx 1\text{,}358 / 10^{-6} \approx 1\t
 **RK4:** chyba $`\approx C/N^4`$, z 10 kroků $`C \approx 2\text{,}084 \cdot 10^{-6} \cdot 10^4 = 0\text{,}02084`$. Z $`C/N^4 = 10^{-6}`$ je $`N^4 \approx 20\,840`$, $`N \approx 12`$. (Přesně: s 12 kroky
 vyjde $`1\text{,}02 \cdot 10^{-6}`$, takže stačí 13.)
 
-Milion a třičtvrtě výpočtů $`f`$ proti zhruba padesáti. Proto nikdo nepočítá Eulerem.
+Skoro milion a půl výpočtů $`f`$ proti zhruba padesáti. Proto nikdo nepočítá Eulerem.
 
 </details>
 
@@ -371,7 +373,8 @@ dlouhé kroky (vpravo v grafu)?
 
 Pro $`dy/dt = t - y`$ jsou sklony zase zhruba $`1`$, $`2`$ a $`4`$: řád je vlastnost metody, ne rovnice.
 Pro $`dy/dt = -20\,y`$ jsou přímky vlevo (krátké kroky) stejně skloněné, ale vpravo, pro kroky
-nad $`0\text{,}1`$, chyba Eulera i Heuna prudce vyletí nahoru. Tam je metoda nestabilní a řád nic
+nad $`0\text{,}1`$, chyba Eulera i Heuna prudce vyletí nahoru. O kousek dál, nad $`0\text{,}14`$,
+vyletí i RK4 (oddíl 8.7). Tam je metoda nestabilní a řád nic
 neznamená: vztah chyba $`\approx C h^p`$ platí jen pro dost krátké kroky.
 
 </details>
