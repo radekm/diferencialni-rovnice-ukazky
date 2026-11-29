@@ -21,10 +21,11 @@ máš vyzkoušet.
 | 7 | [Rovnice 2. řádu: kmitání](07-kmitani.md) |
 | 8 | [Jak přesné jsou numerické metody](08-presnost-numerickych-metod.md) |
 | 9 | [Parciální derivace a rovnice vedení tepla](09-vedeni-tepla.md) |
-| 10 | Náhoda a Brownův pohyb |
-| 11 | Stochastické diferenciální rovnice a Itôovo lemma |
-| 12 | Opce |
-| 13 | Black–Scholes |
+| 10 | [Náhoda](10-nahoda.md) |
+| 11 | Náhodná procházka a Brownův pohyb |
+| 12 | Stochastické diferenciální rovnice a Itôovo lemma |
+| 13 | Opce |
+| 14 | Black–Scholes |
 
 Hotové lekce budou v tabulce odkazované.
 
@@ -146,3 +147,17 @@ Doplňuje se postupně s každou lekcí.
 | Fourierova řada | zápis profilu jako součtu vlnek $\sin(k\pi x/L)$; každá vlnka slábne svým tempem (lekce 9) |
 | mřížka, uzel | rozdělení tyče na kousky délky $\Delta x$; teplotu počítáme jen v uzlech $x_i = i\,\Delta x$ (lekce 9) |
 | explicitní schéma | $u_i^{\text{nový}} = u_i + r\,(u_{i+1} - 2u_i + u_{i-1})$, $r = D\,\Delta t/(\Delta x)^2$; stabilní pro $r \le 1/2$ (lekce 9) |
+| pokus, jev | pokus má nejistý výsledek; jev je tvrzení o výsledku, které nastane, nebo ne (lekce 10) |
+| pravděpodobnost | číslo mezi 0 a 1: jak často jev nastane při mnoha opakováních (lekce 10) |
+| nezávislé pokusy | výsledek jednoho neovlivňuje druhý; pravděpodobnosti se násobí (lekce 10) |
+| náhodná veličina | číslo, které závisí na výsledku pokusu, např. číslo na kostce (lekce 10) |
+| střední hodnota | $E[X] = \sum x_k p_k$, dlouhodobý průměr; spravedlivá cena sázky (lekce 10) |
+| rozptyl | $\operatorname{Var}[X] = E[(X - \mu)^2]$; u nezávislých veličin se rozptyly sčítají (lekce 10) |
+| směrodatná odchylka | $\sigma = \sqrt{\operatorname{Var}[X]}$, typická velikost odchylky od střední hodnoty (lekce 10) |
+| pravidlo odmocniny | součet $n$ nezávislých veličin kolísá o $\sigma\sqrt{n}$, jejich průměr o $\sigma/\sqrt{n}$ (lekce 10) |
+| zákon velkých čísel | průměr mnoha nezávislých opakování se blíží ke střední hodnotě (lekce 10) |
+| centrální limitní věta | součet mnoha nezávislých náhod má přibližně normální rozdělení (lekce 10) |
+| hustota | funkce $f$ s $P(x \le X \le x + dx) = f(x)\,dx$; pravděpodobnost je plocha pod ní (lekce 10) |
+| normální (Gaussovo) rozdělení | hustota $\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$, zvonová křivka; pravidlo 68–95–99,7 (lekce 10) |
+| distribuční funkce $\Phi$ | $\Phi(z) = P(Z \le z)$ pro standardní normální $Z$; plocha nalevo od $z$ (lekce 10) |
+| pseudonáhodná čísla, semínko | čísla z deterministického generátoru, která vypadají náhodně; semínko určuje posloupnost (lekce 10) |

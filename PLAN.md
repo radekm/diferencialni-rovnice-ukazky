@@ -5,7 +5,7 @@ Odškrtnuté položky jsou hotové.
 
 ## Výstupy
 
-1. **Učebnice** `guide/`: 14 lekcí (0–13) v Markdownu, česky, se screenshoty, kontrolními
+1. **Učebnice** `guide/`: 15 lekcí (0–14) v Markdownu, česky, se screenshoty, kontrolními
    otázkami a cvičeními s plnými řešeními.
 2. **Aplikace**: jeden Rust crate, desktopová aplikace (eframe + egui + egui_plot), v níž má každá
    lekce svou interaktivní vizualizaci. Umí taky vygenerovat screenshoty do učebnice.
@@ -31,7 +31,7 @@ src/
     finance.rs       # výplaty opcí, Black–Scholes vzorec, Monte Carlo, delta hedging
 guide/
   README.md          # obsah, jak používat program, slovníček
-  00-…md … 13-…md
+  00-…md … 14-…md
   img/               # vygenerované screenshoty
 ```
 
@@ -75,10 +75,11 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 | 7 | Rovnice 2. řádu: kmitání | fyzika od nuly (poloha, rychlost, zrychlení, síla, hmotnost, Newtonův zákon), pružina, harmonický oscilátor, tlumení, převod na soustavu 1. řádu | Animace závaží na pružině + graf polohy; posuvníky $m$, $k$, tlumení |
 | 8 | Jak přesné jsou numerické metody | chyba Eulerovy metody, řád metody, Heunova metoda, Runge–Kutta 4 | Porovnání metod na stejné rovnici; graf chyby vs. délky kroku (log–log) |
 | 9 | Parciální derivace a rovnice vedení tepla | funkce dvou proměnných, $\partial u/\partial t$, $\partial^2 u/\partial x^2$; teplo a jeho tok od nuly; odvození rovnice vedení tepla; numerické řešení na mřížce a jeho stabilita | Animace teploty v tyči z volitelného počátečního profilu; ukázka „vybuchnutí“ při příliš dlouhém kroku |
-| 10 | Náhoda a Brownův pohyb | pravděpodobnost, střední hodnota, rozptyl, normální rozdělení; náhodná procházka; Brownův pohyb; proč $dW \sim \sqrt{dt}$ | Mnoho náhodných procházek; zjemňování kroku → Brownův pohyb; histogram vs. hustota normálního rozdělení; rozptyl roste s $t$ |
-| 11 | Stochastické DR a Itôovo lemma | $dS = \mu S\,dt + \sigma S\,dW$; Taylorův rozvoj do 2. řádu; $(dW)^2 = dt$ („porušení“ pravidla o zanedbávání); geometrický Brownův pohyb a jeho řešení | Simulace cest akcie; histogram $S_T$; experiment „součet $(\Delta W)^2$ → $t$“ |
-| 12 | Opce | co je akcie, úrok, bezriziková sazba; kupní/prodejní opce, výplata; arbitráž; replikace a zajištění (delta hedging) | Grafy výplat; simulace zajištění: chyba zajištění vs. četnost přenastavení |
-| 13 | Black–Scholes | odvození PDE (Itô + zajištění + žádná arbitráž); převod na rovnici vedení tepla; vzorec; delta; srovnání s Monte Carlo | Cena opce v závislosti na $S$ a čase; Monte Carlo vs. vzorec; numerické řešení PDE vs. vzorec |
+| 10 | Náhoda | pravděpodobnost, náhodná veličina, střední hodnota, rozptyl, směrodatná odchylka; součet nezávislých náhod (rozptyly se sčítají, odchylka roste jako $\sqrt{n}$); zákon velkých čísel; centrální limitní věta; spojité veličiny a hustota (pravděpodobnost jako plocha pod křivkou); normální rozdělení; pseudonáhodná čísla | Histogram součtu kostek/mincí/rovnoměrných čísel vs. hustota normálního rozdělení; běžící průměr hodů; plocha pod normální křivkou |
+| 11 | Náhodná procházka a Brownův pohyb | náhodná procházka; zjemňování kroku → Brownův pohyb; proč $dW \sim \sqrt{dt}$; rozptyl roste s $t$; souvislost s rovnicí vedení tepla (Einstein) | Mnoho náhodných procházek; zjemňování kroku → Brownův pohyb; histogram polohy vs. hustota; rozptyl roste s $t$ |
+| 12 | Stochastické DR a Itôovo lemma | $dS = \mu S\,dt + \sigma S\,dW$; Taylorův rozvoj do 2. řádu; $(dW)^2 = dt$ („porušení“ pravidla o zanedbávání); geometrický Brownův pohyb a jeho řešení | Simulace cest akcie; histogram $S_T$; experiment „součet $(\Delta W)^2$ → $t$“ |
+| 13 | Opce | co je akcie, úrok, bezriziková sazba; kupní/prodejní opce, výplata; arbitráž; replikace a zajištění (delta hedging) | Grafy výplat; simulace zajištění: chyba zajištění vs. četnost přenastavení |
+| 14 | Black–Scholes | odvození PDE (Itô + zajištění + žádná arbitráž); převod na rovnici vedení tepla; vzorec; delta; srovnání s Monte Carlo | Cena opce v závislosti na $S$ a čase; Monte Carlo vs. vzorec; numerické řešení PDE vs. vzorec |
 
 ## Fáze a úkoly
 
@@ -103,14 +104,15 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [x] Lekce 7: Rovnice 2. řádu: kmitání
 - [x] Lekce 8: Jak přesné jsou numerické metody
 
-### Fáze 3: Parciální rovnice a náhoda (lekce 9–11)
+### Fáze 3: Parciální rovnice a náhoda (lekce 9–12)
 - [x] Lekce 9: Parciální derivace a rovnice vedení tepla
-- [ ] Lekce 10: Náhoda a Brownův pohyb
-- [ ] Lekce 11: Stochastické DR a Itôovo lemma
+- [x] Lekce 10: Náhoda
+- [ ] Lekce 11: Náhodná procházka a Brownův pohyb
+- [ ] Lekce 12: Stochastické DR a Itôovo lemma
 
-### Fáze 4: Finance (lekce 12–13)
-- [ ] Lekce 12: Opce
-- [ ] Lekce 13: Black–Scholes
+### Fáze 4: Finance (lekce 13–14)
+- [ ] Lekce 13: Opce
+- [ ] Lekce 14: Black–Scholes
 
 ### Každá lekce zahrnuje
 - [ ] numeriku v `src/math/` s testy (porovnání s přesným řešením, kde existuje)
@@ -122,9 +124,9 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 
 ## Poznámky pro pokračování
 
-Praktické zkušenosti z lekcí 0–9, aby je další práce nemusela objevovat znovu.
+Praktické zkušenosti z lekcí 0–10, aby je další práce nemusela objevovat znovu.
 
-- **Vzor lekce:** hotové lekce 0–9 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
+- **Vzor lekce:** hotové lekce 0–10 (`guide/0*.md`, `src/lessons/l0*.rs`, `src/math/*.rs`) jsou
   vzorem pro rozsah, tón a strukturu. Typicky: 4–6 oddílů výkladu, 4–5 screenshotů,
   7–8 kontrolních otázek, 6 cvičení, shrnutí, odkazy na předchozí a další lekci.
 - **Zpětná vazba autora:** styl lekcí 0–3 schválil („je to skvělé“). Do učebnice nepatří příkazy
@@ -156,7 +158,7 @@ Praktické zkušenosti z lekcí 0–9, aby je další práce nemusela objevovat 
   přesná řešení všech režimů, energie, doba ustálení), `math::methods` (Euler, Heun, RK4
   jednotným rozhraním, testovací rovnice s přesným řešením, odhad řádu).
 - **Logaritmické osy** (lekce 8): egui_plot je nemá, kreslí se hodnoty `log10` s popisky
-  `10ᵏ` (`log_label` v `l08_methods.rs`) a mřížkou po celých číslech. Drahé výpočty (graf
+  `10ᵏ` (`log_label` v `src/lessons/mod.rs`) a mřížkou po celých číslech. Drahé výpočty (graf
   chyby až se 10⁵ kroky) se v lekci kešují podle vstupu.
 - **Animace** (lekce 7): čas animace je stav lekce, posouvá se o `stable_dt` jen při
   `playing`, scény nastavují `playing = false` a pevný čas, takže screenshoty jsou
@@ -174,7 +176,7 @@ Praktické zkušenosti z lekcí 0–9, aby je další práce nemusela objevovat 
 - **Rovnice vedení tepla** (lekce 9, `math::pde`): tyč 10 cm, $D = 1$ cm²/s, 20 kousků
   ($\Delta x = 0{,}5$), krok 0,1 s ($r = 0{,}4$), hranice stability 0,125 s. `Simulation`
   ukládá všechny stavy, `mode_factor` a `mode_decay_rate` dávají zesílení vlnky za krok
-  numericky a přesně, `exact_sine_series` přesné řešení pro součet sinů. Lekce 13 může
+  numericky a přesně, `exact_sine_series` přesné řešení pro součet sinů. Lekce 14 může
   explicitní schéma znovu použít pro Black–Scholes (po převodu na rovnici vedení tepla).
   Profil „horký střed“ má na hranách skoku průměrnou hodnotu (60 °C), aby průměr na mřížce
   vyšel přesně 36 °C.
@@ -184,6 +186,17 @@ Praktické zkušenosti z lekcí 0–9, aby je další práce nemusela objevovat 
   kdyby je potřebovala další lekce, přesunout do `lessons/mod.rs`.
 - **Kreslení myší do grafu** (lekce 9): uvnitř `show` vrátit `plot_ui.pointer_coordinate()`,
   když `plot_ui.response().is_pointer_button_down_on()`; mezi body tahu doplnit úsečku.
+- **Náhoda** (lekce 10): `math::rng::Rng` (xoshiro256** se SplitMix64, `uniform`, `die`,
+  `coin`, `standard_normal` Box–Mullerem) a `math::stats` (průměr, rozptyl, `Histogram`
+  s hustotou, `normal_pdf`, `standard_normal_cdf` Simpsonem, `normal_probability`,
+  `Experiment`, přesné rozdělení součtu konvolucí, `simulate_sums`, `running_die_means`).
+  Čísla ze simulací v textu jsou vždy pro semínko 1 a 10 000 opakování a hlídá je test.
+  Rozptyl dělí počtem hodnot n (ne n − 1), text o tom nemluví.
+- **Mřížka os ve vysokých grafech** (lekce 10): u hustot by standardní mřížka popsala každou
+  setinu; `coarse_spacer` v `l10_chance.rs` dělá hlavní čáry po čtvrtinách rozsahu a vedlejší po
+  pětinách (polovina kroku 0,05 by dala popisek 0,025 zaokrouhlený na 0,03).
+- **Plocha pod křivkou** (lekce 10): `egui_plot::FilledArea` (přidává se `plot_ui.add`).
+  Polygon by u nekonvexního tvaru nefungoval.
 - **Čas animace a krok:** `floor(t/Δt)` potřebuje malou rezervu (`+1e-9`), jinak 3/0,15
   vyjde jako 19 kroků.
 - **Pozor na hromadné úpravy skriptem:** `cargo fmt` přeformátuje kód a pozdější textová náhrada
@@ -194,5 +207,6 @@ Praktické zkušenosti z lekcí 0–9, aby je další práce nemusela objevovat 
 - **Webová verze (WASM):** eframe s wgpu umí běžet i v prohlížeči (WebGPU, případně WebGL).
   Až na to dojde, bude potřeba doplnit vstupní bod pro web a pár závislostí (po domluvě);
   režim screenshotů a příkazová řádka zůstanou jen na desktopu.
-- **Rozsah lekcí 9–13** je matematicky nejnáročnější. Pokud se ukáže, že některá lekce je
+- **Rozsah lekcí 9–14** je matematicky nejnáročnější. Původní lekce 10 (Náhoda a Brownův pohyb)
+  se po domluvě s autorem rozdělila na lekce 10 a 11, další lekce se posunuly. Pokud se ukáže, že některá lekce je
   na jeden soubor moc velká, rozdělí se (po domluvě s autorem).

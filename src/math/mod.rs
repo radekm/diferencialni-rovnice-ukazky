@@ -10,6 +10,8 @@ pub mod ode;
 pub mod oscillator;
 pub mod pde;
 pub mod phase_line;
+pub mod rng;
 pub mod sir;
 pub mod slope_field;
+pub mod stats;
 pub mod systems;

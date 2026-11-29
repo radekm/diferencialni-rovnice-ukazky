@@ -20,8 +20,8 @@ Pak ji budeme řešit dvěma způsoby. Způsobem francouzského matematika Josep
 ji objevil, a numericky na počítači, rozdělením tyče na kousky. A tady splníme slib z oddílu 8.7:
 uvidíme, jak teplota v tyči při příliš dlouhém kroku „vybuchne“.
 
-Rovnice vedení tepla je pro nás víc než fyzikální zajímavost. V lekci 10 ji potkáme u náhodného
-pohybu a v lekci 13 se na ni převede i rovnice Black–Scholes pro cenu opce.
+Rovnice vedení tepla je pro nás víc než fyzikální zajímavost. V lekci 11 ji potkáme u náhodného
+pohybu a v lekci 14 se na ni převede i rovnice Black–Scholes pro cenu opce.
 
 ## 9.1 Funkce dvou proměnných
 
@@ -147,7 +147,7 @@ a vynásobený $dx$ dá infinitezimál druhého řádu, který zahodíme. Výsle
 > Celková změna je součet změn způsobených každou proměnnou zvlášť.
 
 Pod mikroskopem tedy funkce dvou proměnných vypadá jako rovina se dvěma sklony. Tenhle vzorec
-si dobře zapamatuj. V lekci 11 ho budeme potřebovat, a uvidíme, že když je jedna z proměnných
+si dobře zapamatuj. V lekci 12 ho budeme potřebovat, a uvidíme, že když je jedna z proměnných
 náhodná, zahodit druhý řád nesmíme.
 
 ## 9.3 Druhá derivace podle x: prohnutí profilu
@@ -209,7 +209,7 @@ Odtud pochází i zápis druhé derivace. Čitatel je rozdíl dvou sousedních p
 $\big[u(x + dx) - u(x)\big] - \big[u(x) - u(x - dx)\big]$, tedy „diferenciál diferenciálu“
 $d(du)$, zkráceně $d^2u$. Jmenovatel je $(dx)^2$, zkráceně $dx^2$. (Ověř si to na $u = x^3$:
 roznásob $(x + dx)^3 - 2x^3 + (x - dx)^3$ a dostaneš přesně $6x\,(dx)^2$, kde $6x$ je druhá
-derivace $x^3$.) Na tohle zpřesnění pravidla si vzpomeň v lekci 11. Tam se nám jeden člen,
+derivace $x^3$.) Na tohle zpřesnění pravidla si vzpomeň v lekci 12. Tam se nám jeden člen,
 který vypadá jako člen druhého řádu, zahodit nepodaří.
 
 V příkladu z tyče je $\frac{\partial^2 u}{\partial x^2} = -\left(\frac{\pi}{10}\right)^2
@@ -806,4 +806,4 @@ dodržení hranice by to bylo dvakrát víc uzlů a čtyřikrát víc kroků, te
 ---
 
 Předchozí lekce: [8. Jak přesné jsou numerické metody](08-presnost-numerickych-metod.md) ·
-Další lekce: **10. Náhoda a Brownův pohyb** *(připravuje se)*
+Další lekce: [10. Náhoda](10-nahoda.md)

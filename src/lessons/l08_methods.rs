@@ -3,11 +3,9 @@
 
 use anyhow::bail;
 use egui::{Color32, RichText};
-use egui_plot::{
-    Corner, GridMark, Legend, Line, LineStyle, Plot, PlotBounds, Points, uniform_grid_spacer,
-};
+use egui_plot::{Corner, Legend, Line, LineStyle, Plot, PlotBounds, Points, uniform_grid_spacer};
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant, superscript};
+use super::{Lesson, Scene, axis_label, format_number, format_significant, log_label};
 use crate::math::methods::{self, Method, TestEquation};
 
 const SCENES: &[Scene] = &[
@@ -81,16 +79,6 @@ fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
         .allow_scroll(false)
         .allow_boxed_zoom(false)
         .allow_double_click_reset(false)
-}
-
-/// Popisek logaritmické osy: v celých číslech k napíše 10^k, jinde nic.
-fn log_label(mark: GridMark, _range: &std::ops::RangeInclusive<f64>) -> String {
-    let rounded = mark.value.round();
-    if (mark.value - rounded).abs() < 1e-9 {
-        format!("10{}", superscript(rounded as i32))
-    } else {
-        String::new()
-    }
 }
 
 /// Počty kroků pro graf chyby: 1, 1,6, 2,5, 4, 6,3, 10, … zaokrouhleno, bez opakování.

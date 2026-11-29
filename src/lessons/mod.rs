@@ -11,6 +11,7 @@ mod l06_sir;
 mod l07_oscillator;
 mod l08_methods;
 mod l09_heat;
+mod l10_chance;
 
 use anyhow::bail;
 
@@ -74,7 +75,7 @@ fn trim_zeros(text: String) -> String {
 }
 
 /// Převede celé číslo na horní index (−8 → ⁻⁸).
-fn superscript(value: i32) -> String {
+pub fn superscript(value: i32) -> String {
     value
         .to_string()
         .chars()
@@ -100,6 +101,16 @@ fn superscript(value: i32) -> String {
 pub fn axis_label(mark: egui_plot::GridMark, _range: &std::ops::RangeInclusive<f64>) -> String {
     let decimals = (-mark.step_size.log10().floor()).max(0.0) as usize;
     format_number(mark.value, decimals)
+}
+
+/// Popisek logaritmické osy (vynášíme log₁₀ hodnoty): v celých číslech k napíše 10^k, jinde nic.
+pub fn log_label(mark: egui_plot::GridMark, _range: &std::ops::RangeInclusive<f64>) -> String {
+    let rounded = mark.value.round();
+    if (mark.value - rounded).abs() < 1e-9 {
+        format!("10{}", superscript(rounded as i32))
+    } else {
+        String::new()
+    }
 }
 
 /// Mřížka s hlavními čarami zhruba po pětinách rozsahu (kroky 1, 2, 5, 10, 20, 50…) a do sebe
@@ -130,6 +141,7 @@ pub fn all_lessons() -> Vec<Box<dyn Lesson>> {
         Box::new(l07_oscillator::OscillatorLesson::default()),
         Box::new(l08_methods::MethodsLesson::default()),
         Box::new(l09_heat::HeatLesson::default()),
+        Box::new(l10_chance::ChanceLesson::default()),
     ]
 }
 
