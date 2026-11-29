@@ -51,8 +51,8 @@ $`x''`$ (dvě čárky).
 ## 7.2 Síla, hmotnost a Newtonův zákon
 
 **Síla** je to, čím do něčeho tlačíš nebo za něco táhneš. Má směr (doprava nebo doleva, u nás
-znaménko) a velikost, která se měří v **newtonech** (N). Pro představu: tabulka čokolády
-o hmotnosti 100 gramů tlačí do dlaně silou asi 1 newton.
+znaménko) a velikost, která se měří v **newtonech** (N). Pro představu: stogramová tabulka
+čokolády tlačí do dlaně silou asi 1 newton.
 
 **Hmotnost** říká, jak těžké je těleso rozpohybovat nebo zastavit. Prázdný nákupní vozík
 roztlačíš lehce, plný naložený vozík stejným strčením rozjedeš mnohem pomaleji. Měří se
@@ -66,6 +66,9 @@ Jak spolu souvisí síla a pohyb? Odpověď dal Isaac Newton v knize *Principia*
 > ```math
 > F = m\,a = m\,\frac{d^2x}{dt^2}.
 > ```
+
+(Newton to sám napsal slovy a trochu jinak. V dnešním tvaru $`F = m\,a`$ zákon zapsal až
+Leonhard Euler kolem roku 1750.)
 
 Dvojnásobná síla dává dvojnásobné zrychlení; dvojnásobná hmotnost poloviční. Jednotka newton
 je právě taková síla, která kilogramu dá zrychlení $`1\ \mathrm{m/s^2}`$.
@@ -270,8 +273,8 @@ delší než bez tlumení). Za každou periodu klesne rozkmit na $`e^{-0\text{,}
 **K čemu je to dobré.** Kolo auta je závaží na pružině. Bez tlumičů by auto po každém výmolu
 dlouho poskakovalo. Se silným tlumením by kolo po přejetí hrbolu nestihlo včas sjet zpátky na
 silnici. Tlumiče osobních aut mívají tlumení zhruba na čtvrtině až polovině kritického: kolo
-po výmolu jednou dvakrát malinko zakmitá, ale rychle se uklidní. Kritické tlumení je **nejslabší tlumení, při kterém závaží nepřekmitne**. Stejně se
-ladí zavírače dveří, ručičky měřicích přístrojů nebo kola vah. Jemnost, která se hodí znát:
+po výmolu jednou či dvakrát malinko zakmitá, ale rychle se uklidní. Kritické tlumení je **nejslabší tlumení, při kterém závaží nepřekmitne**. Stejně se
+ladí zavírače dveří nebo ručičky měřicích přístrojů a vah. Jemnost, která se hodí znát:
 o trochu slabší tlumení vrátí závaží do těsné blízkosti rovnováhy ještě o chlup dřív, za cenu
 nepatrného překmitnutí (cvičení 5).
 
@@ -500,8 +503,8 @@ L = \frac{g}{\pi^2} \approx \frac{9\text{,}81}{9\text{,}87} \approx 0\text{,}994
 ```
 
 Takovému kyvadlu se říká **sekundové** a je skoro přesně metr dlouhé. Kyvadlové hodiny
-sestrojil v roce 1656 Christiaan Huygens a byly to první opravdu přesné hodiny: zpožďovaly se
-o desítky sekund za den místo o čtvrthodiny.
+sestrojil v roce 1656 Christiaan Huygens a byly to první opravdu přesné hodiny: chybovaly
+zhruba o čtvrt minuty za den, starší hodiny o čtvrt hodiny.
 
 </details>
 
