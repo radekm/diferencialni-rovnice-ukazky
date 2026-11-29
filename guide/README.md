@@ -106,6 +106,8 @@ Doplňuje se postupně s každou lekcí.
 | pole rychlostí | šipky ve fázové rovině ve směru $`(f(x, y), g(x, y))`$; trajektorie se jich dotýkají (lekce 5) |
 | fázový portrét | fázová rovina s polem rychlostí, rovnováhami a několika trajektoriemi (lekce 5) |
 | sedlo | rovnováha v rovině, ke které trajektorie z jednoho směru přicházejí a do jiného odcházejí; nestabilní (lekce 5) |
+| spirála | rovnováha v rovině, kolem které trajektorie krouží a přitom se k ní stahují (stabilní) nebo od ní vzdalují (lekce 5) |
+| neměnná veličina | výraz ze stavu soustavy, který má podél každé trajektorie stálou hodnotu, např. $`V`$ u dravce a kořisti nebo energie pružiny (lekce 5) |
 | periodický pohyb, perioda | pohyb, který se po čase $`T`$ (perioda) přesně opakuje (lekce 5) |
 | model dravec–kořist (Lotka–Volterra) | $`dx/dt = a\,x - b\,x\,y`$, $`dy/dt = c\,x\,y - d\,y`$ (lekce 5) |
 | Volterrův princip | lov úměrný oběma populacím zvýší průměr kořisti a sníží průměr dravců (lekce 5) |

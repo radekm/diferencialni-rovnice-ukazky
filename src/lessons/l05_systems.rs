@@ -419,6 +419,16 @@ impl SystemsLesson {
         // Bez lovu pro srovnání (jen když se lovi).
         let ghost = (self.fishing > 0.0).then(|| split(&solve(base)).0);
         let equilibrium = model.equilibrium();
+        // S lovem se rovnováha posune: konstanty a, d se změní na a − ε a d + ε.
+        let (equilibrium_name, x_formula, y_formula) = if self.fishing > 0.0 {
+            (
+                "rovnováha ((d+ε)/c, (a−ε)/b)",
+                "x* = (d+ε)/c",
+                "y* = (a−ε)/b",
+            )
+        } else {
+            ("rovnováha (d/c, a/b)", "x* = d/c", "y* = a/b")
+        };
         let cycle = systems::cycle(model, start);
 
         let max_of =
@@ -487,7 +497,7 @@ impl SystemsLesson {
                             .allow_band(false),
                     );
                     plot_ui.points(
-                        Points::new("rovnováha (d/c, a/b)", vec![equilibrium])
+                        Points::new(equilibrium_name, vec![equilibrium])
                             .color(EQUILIBRIUM_COLOR)
                             .radius(5.5),
                     );
@@ -513,8 +523,10 @@ impl SystemsLesson {
                 ));
                 ui.add_space(6.0);
                 ui.label(format!(
-                    "Rovnováha: x* = d/c = {}, y* = a/b = {}",
+                    "Rovnováha: {} = {}, {} = {}",
+                    x_formula,
                     format_significant(equilibrium[0], 4),
+                    y_formula,
                     format_significant(equilibrium[1], 4)
                 ));
                 ui.add_space(6.0);

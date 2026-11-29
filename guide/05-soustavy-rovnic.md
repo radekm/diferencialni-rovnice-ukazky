@@ -125,9 +125,19 @@ a tečna se od kružnice vždycky trochu vzdálí. Místo kružnice vyjde spirá
 
 S krokem $`\Delta t = 0\text{,}1`$ potřebuje jedna otáčka ($`2\pi`$ času) asi $`63`$ kroků a vzdálenost
 od středu vzroste za ni asi $`1\text{,}368`$-krát. S krokem $`0\text{,}01`$ je to $`628`$ kroků a jen asi
-$`1\text{,}032`$-krát. Pod mikroskopem, s krokem $`dt`$, je zvětšení $`1 + (dt)^2`$, tedy o infinitezimál
-druhého řádu, a ten zanedbáváme. Proto je přesné řešení opravdu kružnice. U reálného kroku
-se ale chyby sčítají a za dlouhou dobu narostou. Jak to dělat lépe, ukáže lekce 8.
+$`1\text{,}032`$-krát.
+
+Pod mikroskopem, s krokem $`dt`$, se druhá mocnina vzdálenosti za krok zvětší
+$`(1 + (dt)^2)`$-krát, tedy jen o infinitezimál druhého řádu. Kroků na jednu otáčku je sice
+nekonečně mnoho ($`2\pi/dt`$), ale ani dohromady nenadělají skoro nic. S číslem $`e`$ z lekce 0:
+
+```math
+\big(1 + (dt)^2\big)^{2\pi/dt} = \Big(\big(1 + (dt)^2\big)^{1/(dt)^2}\Big)^{2\pi\,dt} \approx e^{2\pi\,dt} \approx 1 + 2\pi\,dt.
+```
+
+Za celou otáčku se tedy vzdálenost změní jen o infinitezimál, který pouhé oko nevidí. Proto je
+přesné řešení opravdu kružnice. U reálného kroku se ale chyby sčítají a za dlouhou dobu narostou.
+Jak to dělat lépe, ukáže lekce 8.
 
 ## 5.4 Dravec a kořist
 
@@ -240,7 +250,7 @@ s pevnou **periodou**.
 Pro start $`(40, 10)`$ program spočítá:
 
 - perioda je $`9\text{,}03`$ roku (v přírodě asi deset let, takže model není úplně mimo),
-- zajíců je mezi $`14\text{,}3`$ a $`40`$ tisíci, rysů mezi $`6\text{,}81`$ a $`14\text{,}05`$ tisíci,
+- zajíců je mezi $`14\text{,}32`$ a $`40`$ tisíci, rysů mezi $`6\text{,}81`$ a $`14\text{,}05`$ tisíci,
 - rysi mají maximum asi $`1\text{,}86`$ roku po maximu zajíců. Dravci se zpožďují za kořistí,
   přesně jak to ukazují kožešinové záznamy.
 
@@ -249,8 +259,8 @@ Smyčky blízko rovnováhy jsou skoro elipsy a jejich perioda je skoro $`2\pi/\s
 ## 5.6 Průměry a rybolov
 
 Zpátky k D'Anconově záhadě. Během první světové války se na Jadranu skoro nerybařilo. Po válce
-si D'Ancona všiml, že v úlovcích z válečných let je nápadně **víc žraloků a dravých ryb**
-a méně ryb, které jim slouží za potravu. Proč by menší rybolov měl pomoct dravcům víc než
+si D'Ancona všiml, že v úlovcích z válečných let je nápadně **větší podíl žraloků a dravých
+ryb** a menší podíl ryb, které jim slouží za potravu. Proč by menší rybolov měl pomoct dravcům víc než
 kořisti?
 
 Napřed spočítáme, kolik je zajíců a rysů **v průměru** za jeden cyklus. Trik: podívej se na
@@ -510,7 +520,7 @@ s každým krokem $`(1 + \Delta t^2)`$-krát.
 
 <details><summary>Řešení</summary>
 
-Krok 1: z $`(1, 0)`$ je rychlost $`(-0,\ 1) = (0, 1)`$, nový bod $`(1 + 0 \cdot 0\text{,}5,\ 0 + 1 \cdot 0\text{,}5) = (1;\ 0\text{,}5)`$.
+Krok 1: z $`(1;\ 0)`$ je rychlost $`(-y;\ x) = (0;\ 1)`$, nový bod $`(1 + 0 \cdot 0\text{,}5;\ 0 + 1 \cdot 0\text{,}5) = (1;\ 0\text{,}5)`$.
 
 Krok 2: z $`(1;\ 0\text{,}5)`$ je rychlost $`(-0\text{,}5;\ 1)`$, nový bod $`(1 - 0\text{,}25;\ 0\text{,}5 + 0\text{,}5) = (0\text{,}75;\ 1)`$.
 
