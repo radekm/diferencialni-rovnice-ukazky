@@ -209,6 +209,7 @@ Doplňuje se postupně s každou lekcí.
 | binomický strom | model, kde cena za krok vzroste $`u = e^{\sigma\sqrt{\Delta t}}`$-krát nebo klesne $`d = 1/u`$-krát; oceňuje se od konce (lekce 13) |
 | zajištění (hedging), delta hedging | prodávající opce drží $`\Delta`$ akcií a portfolio přenastavuje; chyba klesá jako $`1/\sqrt{N}`$ (lekce 13) |
 | Black–Scholesova rovnice | $`\frac{\partial V}{\partial t} + rS\,\frac{\partial V}{\partial S} + \frac12\sigma^2 S^2\,\frac{\partial^2 V}{\partial S^2} = rV`$ s koncovou podmínkou výplaty (lekce 14) |
+| koncová podmínka | předepsaná hodnota řešení v posledním čase, např. výplata opce v den splatnosti; rovnice se pak řeší pozpátku (lekce 14) |
 | doba do splatnosti | $`\tau = T - t`$; Black–Scholesova rovnice se řeší pozpátku v čase (lekce 14) |
 | delta, gama, théta | $`\partial V/\partial S`$, $`\partial^2 V/\partial S^2`$, $`\partial V/\partial t`$: citlivosti ceny opce (lekce 14) |
 | Black–Scholesův vzorec | $`C = S\,\Phi(d_1) - K\,e^{-r\tau}\,\Phi(d_2)`$, $`d_{1,2} = \frac{\ln(S/K) + (r \pm \frac12\sigma^2)\tau}{\sigma\sqrt\tau}`$ (lekce 14) |

@@ -45,7 +45,8 @@ Změna ceny opce má předvídatelnou část (s $`dt`$) a náhodnou část (s $`
 ```
 
 a za okamžik $`dt`$ se změní o $`d\Pi = dV - \Delta\,dS`$. (Počet akcií $`\Delta`$ během okamžiku $`dt`$ držíme
-pevný a přenastavíme ho až na jeho konci, jako v lekci 13: rozhodujeme „před hodem mincí“.)
+pevný a přenastavíme ho až na jeho konci, jako banka v lekci 13. Rozhodujeme „před hodem mincí“,
+stejně jako v Itôově počtu z oddílu 12.6.)
 Dosadíme:
 
 ```math
@@ -95,7 +96,7 @@ Black–Scholes stojí na tom, že $`(dW)^2 = dt`$.
 Myron Scholes spolu na rovnici pracovali od roku 1969. Ústřední myšlenku bezrizikového portfolia
 jim pomohl dotáhnout Robert Merton, který ji poctivě odvodil Itôovým počtem. Článek *The Pricing
 of Options and Corporate Liabilities* dva prestižní časopisy napřed odmítly. Vyšel v květnu 1973,
-měsíc po otevření chicagské opční burzy, a během několika let podle něj obchodníci počítali
+měsíc po otevření Chicagské opční burzy, a během několika let podle něj obchodníci počítali
 na kapesních kalkulačkách. V roce 1997 dostali Scholes a Merton Nobelovu cenu za ekonomii.
 Black se jí nedožil, zemřel v roce 1995.
 
@@ -505,7 +506,7 @@ C = 100\,\big(\Phi(0\text{,}1) - \Phi(-0\text{,}1)\big) = 100\,(0\text{,}5398 - 
 
 Pravidlo dává $`0\text{,}4 \cdot 0\text{,}2 \cdot 100 = 8`$. Odkud se bere? Pro malé $`\sigma\sqrt T`$ je $`\Phi(z) - \Phi(-z) \approx 2z\,\varphi(0)`$ (plocha
 úzkého proužku pod vrcholem zvonu), tedy $`C \approx S\,\sigma\sqrt{T}/\sqrt{2\pi} = 7\text{,}98`$, a $`1/\sqrt{2\pi} \approx 0\text{,}4`$.
-Cena opce „na penězích“ roste úměrně volatilitě a odmocnině z času.
+Cena opce „na penězích“ ($`S = K`$) roste úměrně volatilitě a odmocnině z času.
 
 </details>
 
