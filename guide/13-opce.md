@@ -330,7 +330,9 @@ za $`9\text{,}92`$ a portfolio přenastavuje čtyřikrát za rok.
 
 Nahoře vlevo je jedna cesta ceny akcie a černé body v okamžicích přenastavení. Uprostřed je
 hodnota opce (červeně) a hodnota zajišťovacího portfolia (zeleně), dole delta, počet držených
-akcií. Mezi přenastaveními je portfolio přímka, kdežto opce se vlní, a odchylky se nasčítají.
+akcií. Obě čáry kmitají spolu s akcií, ale ne stejně. Mezi přenastaveními se portfolio mění jen
+podle pevné delty, jako tečna, kdežto opce podle své prohnuté křivky. Zelená čára se proto od
+červené pomalu vzdaluje (třeba kolem času $`0\text{,}8`$) a odchylky se nasčítají.
 Na téhle cestě (akcie skončila na $`92\text{,}03`$) zbylo bance $`-0\text{,}99`$ Kč. Vpravo je histogram
 výsledku banky přes $`2000`$ cest. Modře se zajištěním: průměr $`-0\text{,}27`$, směrodatná odchylka $`3\text{,}31`$.
 Šedě bez zajištění: průměr $`-3\text{,}31`$, odchylka $`17\text{,}40`$. Šedý sloupec u $`+10\text{,}33`$ (prémie s úrokem)

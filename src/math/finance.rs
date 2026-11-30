@@ -212,6 +212,28 @@ impl HedgeTrace {
     pub fn result(&self) -> f64 {
         self.portfolio.last().copied().unwrap_or(0.0) - self.option.last().copied().unwrap_or(0.0)
     }
+
+    /// Hodnota portfolia podél jemné cesty `fine_stock` (stejný začátek i konec jako hrubá cesta,
+    /// počet kroků je násobkem počtu přenastavení). Mezi přenastaveními banka drží pevný počet
+    /// akcií a peníze se úročí sazbou `rate`, takže portfolio se hýbe s akcií jen podle pevné
+    /// delty (jako tečna), i když cena akcie mezitím kmitá.
+    pub fn portfolio_along(&self, rate: f64, fine_stock: &[f64]) -> Vec<f64> {
+        let n = self.times.len() - 1;
+        let fine = fine_stock.len() - 1;
+        let stride = fine / n;
+        let maturity = self.times[n];
+        fine_stock
+            .iter()
+            .enumerate()
+            .map(|(i, &s)| {
+                // Úsek k začíná přenastavením v čase t_k; poslední bod patří ke konci úseku n − 1.
+                let k = (i / stride).min(n - 1);
+                let cash = self.portfolio[k] - self.delta[k] * self.stock[k];
+                let elapsed = maturity * i as f64 / fine as f64 - self.times[k];
+                self.delta[k] * s + cash * (rate * elapsed).exp()
+            })
+            .collect()
+    }
 }
 
 /// Zajištění prodané opce: banka dostane cenu opce, nakoupí deltu akcií (zbytek uloží nebo si
@@ -390,6 +412,25 @@ mod tests {
                 assert!(close(*p, *v, 1e-9));
             }
         }
+    }
+
+    // Portfolio podél jemné cesty v okamžicích přenastavení souhlasí s hrubým výpočtem.
+    #[test]
+    fn portfolio_along_fine_path_matches_rebalancing_points() {
+        let tree = BinomialTree::new(CALL, 512);
+        let paths = stock_paths(&CALL, 0.08, 1, 512, 1);
+        let coarse = sde::coarsen(&paths[0], 512 / 4);
+        let trace = hedge(&tree, &coarse);
+        let along = trace.portfolio_along(CALL.rate, &paths[0]);
+        for (k, p) in trace.portfolio.iter().enumerate() {
+            assert!(close(along[k * 128], *p, 1e-9), "{k}");
+        }
+        // Mezi přenastaveními se portfolio mění jen s cenou akcie a úrokem.
+        let i = 200;
+        let cash = trace.portfolio[1] - trace.delta[1] * trace.stock[1];
+        let t = i as f64 / 512.0 - trace.times[1];
+        let expected = trace.delta[1] * paths[0][i] + cash * (CALL.rate * t).exp();
+        assert!(close(along[i], expected, 1e-12));
     }
 
     // Čím častěji se přenastavuje, tím menší je chyba zajištění (zhruba jako 1/√N).

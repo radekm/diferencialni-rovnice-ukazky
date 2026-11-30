@@ -573,11 +573,18 @@ impl OptionsLesson {
                 [fine_dt * i as f64, v]
             })
             .collect();
+        // Body v okamžicích přenastavení a hodnota portfolia podél jemné cesty mezi nimi.
         let portfolio_points: Vec<[f64; 2]> = trace
             .times
             .iter()
             .zip(&trace.portfolio)
             .map(|(&t, &p)| [t, p])
+            .collect();
+        let portfolio_line: Vec<[f64; 2]> = trace
+            .portfolio_along(self.rate / 100.0, &data.paths[0])
+            .into_iter()
+            .enumerate()
+            .map(|(i, p)| [fine_dt * i as f64, p])
             .collect();
         let hedged = &data.hedged[self.hedge_level as usize];
         let sd_hedged = stats::variance(hedged).sqrt();
@@ -616,12 +623,12 @@ impl OptionsLesson {
         let v_hi = option_line
             .iter()
             .map(|p| p[1])
-            .chain(trace.portfolio.iter().copied())
+            .chain(portfolio_line.iter().map(|p| p[1]))
             .fold(1.0, f64::max);
         let v_lo = option_line
             .iter()
             .map(|p| p[1])
-            .chain(trace.portfolio.iter().copied())
+            .chain(portfolio_line.iter().map(|p| p[1]))
             .fold(0.0, f64::min);
         let v_margin = 0.08 * (v_hi - v_lo);
 
@@ -687,7 +694,7 @@ impl OptionsLesson {
                                 .width(1.5),
                         );
                         plot_ui.line(
-                            Line::new("zajišťovací portfolio", portfolio_points.clone())
+                            Line::new("zajišťovací portfolio", portfolio_line.clone())
                                 .color(PORTFOLIO_COLOR)
                                 .width(2.0),
                         );
