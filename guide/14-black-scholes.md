@@ -194,8 +194,15 @@ $`\sigma\sqrt{\tau}\,Z`$ se standardně normálním $`Z`$:
 u(x, \tau) = E\Big[\text{výplata}\big(e^{x + \sigma\sqrt{\tau}\,Z}\big)\Big].
 ```
 
-(Rovnice vedení tepla je „průměrování přes sousedy“, explicitní schéma s $`r = \tfrac12`$ v lekci 11
-přesně odpovídalo náhodné procházce.) Vrátíme se k $`V`$ a $`S`$: $`e^{x + \sigma\sqrt\tau Z} = S\,e^{(r - \sigma^2/2)\tau + \sigma\sqrt\tau Z}`$,
+Proč? Rovnice vedení tepla je lineární: součet dvou řešení je zase řešení. Počáteční profil si proto
+můžeš představit jako součet mnoha úzkých „špiček“ tepla v různých místech $`y`$, každou o síle
+podle počáteční teploty v $`y`$. Každá špička se rozlévá sama za sebe do zvonu z lekce 11, takže do
+místa $`x`$ z ní doteče teplo úměrné výšce zvonu ve vzdálenosti $`x - y`$. Zvon je souměrný, takže je
+to stejná váha, s jakou by částice vyšlá z $`x`$ doputovala do $`y`$. Sečteno přes všechna $`y`$: průměr
+počáteční teploty přes cíle náhodné částice. (Je to totéž, co jsme viděli v lekci 11: explicitní
+schéma s $`r = \tfrac12`$, tedy „průměr sousedů“, přesně odpovídalo náhodné procházce.)
+
+Vrátíme se k $`V`$ a $`S`$: $`e^{x + \sigma\sqrt\tau Z} = S\,e^{(r - \sigma^2/2)\tau + \sigma\sqrt\tau Z}`$,
 takže
 
 > **Věta (cena jako střední hodnota).**
