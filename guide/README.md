@@ -155,6 +155,7 @@ Doplňuje se postupně s každou lekcí.
 | mřížka, uzel | rozdělení tyče na kousky délky $`\Delta x`$; teplotu počítáme jen v uzlech $`x_i = i\,\Delta x`$ (lekce 9) |
 | explicitní schéma | $`u_i^{\text{nový}} = u_i + r\,(u_{i+1} - 2u_i + u_{i-1})`$, $`r = D\,\Delta t/(\Delta x)^2`$; stabilní pro $`r \le 1/2`$ (lekce 9) |
 | implicitní metoda | metoda, která novou teplotu počítá ze sousedů v novém čase; v každém kroku řeší soustavu rovnic, zato je stabilní pro libovolný krok (lekce 9) |
+| akcie, burza | akcie je podíl ve firmě; obchoduje se s ní na burze (lekce 10, podrobně lekce 13) |
 | pokus, jev | pokus má nejistý výsledek; jev je tvrzení o výsledku, které nastane, nebo ne (lekce 10) |
 | pravděpodobnost | číslo mezi 0 a 1: jak často jev nastane při mnoha opakováních (lekce 10) |
 | nezávislé pokusy | výsledek jednoho neovlivňuje druhý; pravděpodobnosti se násobí (lekce 10) |
@@ -165,10 +166,12 @@ Doplňuje se postupně s každou lekcí.
 | pravidlo odmocniny | součet $`n`$ nezávislých veličin kolísá o $`\sigma\sqrt{n}`$, jejich průměr o $`\sigma/\sqrt{n}`$ (lekce 10) |
 | zákon velkých čísel | průměr mnoha nezávislých opakování se blíží ke střední hodnotě (lekce 10) |
 | centrální limitní věta | součet mnoha nezávislých náhod má přibližně normální rozdělení (lekce 10) |
+| rozdělení | jak často náhodná veličina nabývá kterých hodnot; graf pravděpodobností nebo hustoty (lekce 10) |
 | hustota | funkce $`f`$ s $`P(x \le X \le x + dx) = f(x)\,dx`$; pravděpodobnost je plocha pod ní (lekce 10) |
 | normální (Gaussovo) rozdělení | hustota $`\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}`$, zvonová křivka; pravidlo 68–95–99,7 (lekce 10) |
 | distribuční funkce $`\Phi`$ | $`\Phi(z) = P(Z \le z)`$ pro standardní normální $`Z`$; plocha nalevo od $`z`$ (lekce 10) |
 | pseudonáhodná čísla, semínko | čísla z deterministického generátoru, která vypadají náhodně; semínko určuje posloupnost (lekce 10) |
+| Box–Mullerova metoda | výroba standardně normálního čísla ze dvou rovnoměrných: $`Z = \sqrt{-2\ln U_1}\,\cos(2\pi U_2)`$ (lekce 10) |
 | náhodná procházka | pohyb po krocích $`\pm\Delta x`$ podle hodu mincí; po $`n`$ krocích typicky $`\sqrt{n}`$ kroků od začátku (lekce 11) |
 | Brownův (Wienerův) pohyb | $`W(t)`$: $`W(0) = 0`$, nezávislé přírůstky, $`W(t+s) - W(t)`$ normální s rozptylem $`s`$ (lekce 11) |
 | $`dW \sim \sqrt{dt}`$ | přírůstek Brownova pohybu za okamžik $`dt`$ má rozptyl $`dt`$, je tedy řádu $`\sqrt{dt}`$; $`(dW)^2`$ má střední hodnotu $`dt`$ (lekce 11) |
@@ -185,7 +188,6 @@ Doplňuje se postupně s každou lekcí.
 | medián | hodnota, pod kterou skončí polovina výsledků (lekce 12) |
 | logaritmicko-normální rozdělení | rozdělení veličiny, jejíž logaritmus je normální; má ho cena v geometrickém Brownově pohybu (lekce 12) |
 | Eulerova–Maruyamova metoda | $`X_{k+1} = X_k + a\,\Delta t + b\,\Delta W_k`$, $`\Delta W_k = \sqrt{\Delta t}\,Z_k`$; řád $`\tfrac12`$ (lekce 12) |
-| akcie, burza | akcie je podíl ve firmě; obchoduje se s ní na burze (lekce 13) |
 | bezriziková sazba | úrok $`r`$ z peněz, které se vrátí s jistotou; $`K`$ za dobu $`T`$ má dnes hodnotu $`K\,e^{-rT}`$ (lekce 13) |
 | kupní opce | právo koupit akcii v den splatnosti za realizační cenu $`K`$; výplata $`\max(S(T) - K, 0)`$ (lekce 13) |
 | prodejní opce | právo prodat akcii v den splatnosti za $`K`$; výplata $`\max(K - S(T), 0)`$ (lekce 13) |

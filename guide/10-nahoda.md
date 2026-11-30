@@ -7,8 +7,10 @@ křivka.*
 
 Všechno, co jsme dosud řešili, bylo **deterministické**: z počátečního stavu jednoznačně
 vyplynula budoucnost. Čaj chladne vždy stejně, závaží na pružině kmitá vždy stejně. Cena akcie
-na burze se ale takhle nechová. Zítřejší cenu nikdo nezná, a přesto se o akciích a opcích dá
-mluvit přesně. Jen se musíme naučit počítat s náhodou.
+se ale takhle nechová. (**Akcie** je malý podíl ve firmě. Kupuje se a prodává na **burze** a její
+cena se mění podle toho, kolik jsou za ni lidé zrovna ochotní zaplatit. Víc o akciích v lekci 13.)
+Zítřejší cenu nikdo nezná, a přesto se o akciích (a v lekcích 13 a 14 o opcích, smlouvách
+navázaných na cenu akcie) dá mluvit přesně. Jen se musíme naučit počítat s náhodou.
 
 Tahle lekce je celá o náhodě a o diferenciálních rovnicích v ní skoro nic nebude. Zavedeme
 **pravděpodobnost**, **střední hodnotu**, **rozptyl** a **normální rozdělení**. Uvidíme jedno
@@ -58,7 +60,7 @@ $`P(\text{součet } 7) = 6/36 = 1/6`$. Součet $`2`$ dá jen dvojice $`(1,1)`$, 
 Sedmička padá šestkrát častěji než dvojka, i když jsou kostky úplně spravedlivé. Kdo hrál
 Osadníky z Katanu, ví.
 
-**Historická poznámka.** Počet pravděpodobnosti začal u hracího stolu. Francouzský šlechtic
+**Historická poznámka.** Počet pravděpodobnosti začal u hracího stolu. Francouzský spisovatel
 a vášnivý hráč Antoine Gombaud, známý jako rytíř de Méré, se kolem roku 1654 divil: sázka, že
 ve čtyřech hodech kostkou padne aspoň jedna šestka, mu dlouhodobě vynášela. Sázka, že ve
 dvaceti čtyřech hodech dvěma kostkami padnou aspoň jednou dvě šestky, mu prodělávala. Podle
@@ -236,7 +238,8 @@ Důkaz je nad rámec učebnice. V programu se ale můžeš přesvědčit, že to
 
 Proto je zvonová křivka v přírodě všude. Chyba měření je součtem spousty drobných vlivů:
 chvění, teploty, nepřesnosti oka. Výška člověka závisí na mnoha genech a vlivech prostředí.
-A v lekci 12 uvidíme, že změna ceny akcie za rok je součtem mnoha drobných denních změn.
+A v lekci 12 uvidíme, že změna logaritmu ceny akcie za rok je součtem mnoha drobných denních
+změn.
 
 **Historická poznámka.** Zvonovou křivku jako přiblížení pro počet panen v mnoha hodech
 mincí našel Abraham de Moivre v roce 1733. Obecně ji popsal Pierre-Simon Laplace kolem roku
@@ -558,8 +561,9 @@ P_b = 1 - \left(\frac{35}{36}\right)^{24} \approx 0\text{,}4914.
 Rytíř sázel na jev a vyhrál, když jev nastal. První sázka vychází o kousek přes $`50\,\%`$,
 druhá o kousek pod. De Méré uvažoval, že šance na šestku je $`1/6`$ a čtyři hody dají „$`4/6`$“,
 šance na dvě šestky $`1/36`$ a $`24`$ hodů „$`24/36`$“, tedy taky $`4/6`$. Pravděpodobnosti jevů, které
-mohou nastat zároveň, se ale nesčítají. Rozdíl mezi $`51\text{,}8\,\%`$ a $`49\text{,}1\,\%`$ si de Méré
-všiml jen díky tomu, že hrál opravdu hodně.
+mohou nastat zároveň, se ale nesčítají. Jestli de Méré rozdíl mezi $`51\text{,}8\,\%`$ a $`49\text{,}1\,\%`$
+opravdu poznal u stolu, je sporné: na tak malý rozdíl by potřeboval tisíce her. Jisté je, že
+Pascal s Fermatem ho spočítali přesně.
 
 </details>
 
