@@ -403,9 +403,7 @@ a závaží bude kmitat s ubývajícím rozkmitem.
 
 $`\omega = \sqrt9 = 3`$. Podle věty z oddílu 7.4:
 
-```math
-x(t) = 0 \cdot \cos(3t) + \frac{0\text{,}6}{3}\sin(3t) = 0\text{,}2\sin(3t).
-```
+$`\displaystyle x(t) = 0 \cdot \cos(3t) + \frac{0\text{,}6}{3}\sin(3t) = 0\text{,}2\sin(3t).`$
 
 Rozkmit je $`0\text{,}2`$, perioda $`2\pi/3 \approx 2\text{,}09`$. Závaží startuje z rovnováhy a strčení
 ho vynese do vzdálenosti $`0\text{,}2`$. (Kontrola energií: $`\tfrac12 v_0^2 = 0\text{,}18`$ a
@@ -431,17 +429,13 @@ rovnice $`x'' + 4x' + 4x = 0`$. Jaké má počáteční podmínky?
 
 Pravidlem pro součin:
 
-```math
-x' = e^{-2t} - 2t\,e^{-2t} = (1 - 2t)\,e^{-2t},
-\qquad
-x'' = -2\,e^{-2t} - 2(1 - 2t)\,e^{-2t} = (4t - 4)\,e^{-2t}.
-```
+$`\displaystyle x' = e^{-2t} - 2t\,e^{-2t} = (1 - 2t)\,e^{-2t},`$
+
+$`\displaystyle x'' = -2\,e^{-2t} - 2(1 - 2t)\,e^{-2t} = (4t - 4)\,e^{-2t}.`$
 
 Dosazení:
 
-```math
-x'' + 4x' + 4x = \big[(4t - 4) + 4(1 - 2t) + 4t\big]\,e^{-2t} = 0.
-```
+$`\displaystyle x'' + 4x' + 4x = \big[(4t - 4) + 4(1 - 2t) + 4t\big]\,e^{-2t} = 0.`$
 
 Počáteční podmínky: $`x(0) = 0`$, $`x'(0) = 1`$. Závaží startuje z rovnováhy rychlostí $`1`$ m/s,
 vyjede kousek doprava (nejdál v $`t = 0\text{,}5`$, kde $`x' = 0`$) a vrátí se bez překmitnutí.
@@ -456,14 +450,11 @@ $`x'' + 2\alpha\,x' + \omega_0^2\,x = 0`$ s $`\omega_0^2 = k/m`$.)
 
 Označ $`E = e^{-\alpha t}`$, $`C = \cos(\omega_d t)`$, $`S = \sin(\omega_d t)`$. Pravidlem pro součin:
 
-```math
-x' = -\alpha E C - \omega_d E S,
-```
+$`\displaystyle x' = -\alpha E C - \omega_d E S,`$
 
-```math
-x'' = \alpha^2 E C + \alpha\omega_d E S + \alpha\omega_d E S - \omega_d^2 E C
-= (\alpha^2 - \omega_d^2)\,E C + 2\alpha\omega_d\,E S.
-```
+$`\displaystyle x'' = \alpha^2 E C + \alpha\omega_d E S + \alpha\omega_d E S - \omega_d^2 E C`$
+
+$`\displaystyle = (\alpha^2 - \omega_d^2)\,E C + 2\alpha\omega_d\,E S.`$
 
 Dosadíme do $`x'' + 2\alpha x' + \omega_0^2 x`$ a sečteme zvlášť členy s $`EC`$ a s $`ES`$:
 
@@ -498,9 +489,7 @@ přesně 2 sekundy (každý kyv na jednu stranu 1 sekundu)?
 
 $`T = 2\pi\sqrt{L/g} = 2`$, takže $`\sqrt{L/g} = 1/\pi`$ a
 
-```math
-L = \frac{g}{\pi^2} \approx \frac{9\text{,}81}{9\text{,}87} \approx 0\text{,}994\ \text{m}.
-```
+$`\displaystyle L = \frac{g}{\pi^2} \approx \frac{9\text{,}81}{9\text{,}87} \approx 0\text{,}994\ \text{m}.`$
 
 Takovému kyvadlu se říká **sekundové** a je skoro přesně metr dlouhé. Kyvadlové hodiny
 sestrojil v roce 1656 Christiaan Huygens a byly to první opravdu přesné hodiny: chybovaly

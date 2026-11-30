@@ -548,15 +548,11 @@ první sázka vynášela a druhá prodělávala?
 Aspoň jedna šestka je opačný jev k „žádná šestka“. Ve čtyřech nezávislých hodech je
 pravděpodobnost žádné šestky $`(5/6)^4`$ (pravidlo násobení), takže
 
-```math
-P_a = 1 - \left(\frac56\right)^4 = 1 - \frac{625}{1296} \approx 0\text{,}5177.
-```
+$`\displaystyle P_a = 1 - \left(\frac56\right)^4 = 1 - \frac{625}{1296} \approx 0\text{,}5177.`$
 
 Dvojice šestek má pravděpodobnost $`1/36`$, žádná dvojice ve $`24`$ hodech $`(35/36)^{24}`$:
 
-```math
-P_b = 1 - \left(\frac{35}{36}\right)^{24} \approx 0\text{,}4914.
-```
+$`\displaystyle P_b = 1 - \left(\frac{35}{36}\right)^{24} \approx 0\text{,}4914.`$
 
 Rytíř sázel na jev a vyhrál, když jev nastal. První sázka vychází o kousek přes $`50\,\%`$,
 druhá o kousek pod. De Méré uvažoval, že šance na šestku je $`1/6`$ a čtyři hody dají „$`4/6`$“,
@@ -574,9 +570,7 @@ Pascal s Fermatem ho spočítali přesně.
 
 Spravedlivá cena je střední hodnota výhry:
 
-```math
-E[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6} \approx 15\text{,}17\ \text{Kč}.
-```
+$`\displaystyle E[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6} \approx 15\text{,}17\ \text{Kč}.`$
 
 Kdežto $`(E[X])^2 = 3\text{,}5^2 = 12\text{,}25`$ Kč. Rozdíl je přesně rozptyl:
 $`E[X^2] - (E[X])^2 = 35/12 \approx 2\text{,}92`$ Kč. „Druhá mocnina průměru“ není „průměr druhých
@@ -593,9 +587,7 @@ nejvýš $`0\text{,}01`$?
 Odchylka průměru je $`\sigma/\sqrt{n}`$ s $`\sigma^2 = 35/12`$. Chceme $`\sigma/\sqrt{n} \le 0\text{,}01`$,
 tedy $`\sigma^2/n \le 0\text{,}0001`$:
 
-```math
-n \ge \frac{35/12}{0\text{,}0001} \approx 29\,167.
-```
+$`\displaystyle n \ge \frac{35/12}{0\text{,}0001} \approx 29\,167.`$
 
 Na každé další desetinné místo přesnosti potřebuješ stokrát víc hodů. Proto jsou simulace
 (metoda Monte Carlo, lekce 14) sice jednoduché, ale pomalé.
@@ -609,14 +601,11 @@ v intervalu $`[0, 2]`$? Spočítej integrály jeho střední hodnotu a rozptyl.
 
 Hustota je konstantní a plocha musí být $`1`$ na intervalu délky $`2`$, takže $`f(x) = \tfrac12`$.
 
-```math
-E[X] = \int_0^2 x \cdot \tfrac12\,dx = \Big[\tfrac14 x^2\Big]_0^2 = 1,
-```
+$`\displaystyle E[X] = \int_0^2 x \cdot \tfrac12\,dx = \Big[\tfrac14 x^2\Big]_0^2 = 1,`$
 
-```math
-\mathrm{Var}[X] = \int_0^2 (x - 1)^2 \cdot \tfrac12\,dx
-= \Big[\tfrac16 (x - 1)^3\Big]_0^2 = \frac16 + \frac16 = \frac13.
-```
+$`\displaystyle \mathrm{Var}[X] = \int_0^2 (x - 1)^2 \cdot \tfrac12\,dx`$
+
+$`\displaystyle = \Big[\tfrac16 (x - 1)^3\Big]_0^2 = \frac16 + \frac16 = \frac13.`$
 
 Jinak: $`X = 2U`$, kde $`U`$ je rovnoměrné na $`[0, 1]`$, takže $`E[X] = 2 \cdot \tfrac12 = 1`$
 a $`\mathrm{Var}[X] = 4 \cdot \tfrac{1}{12} = \tfrac13`$. Sedí.
@@ -631,9 +620,7 @@ $`\varphi(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}`$ mění v bodech $`z = \pm 1`$ v
 
 Řetízkovým pravidlem $`\varphi'(z) = -z\,\varphi(z)`$. Podle pravidla pro součin
 
-```math
-\varphi''(z) = -\varphi(z) - z\,\varphi'(z) = -\varphi(z) + z^2\varphi(z) = (z^2 - 1)\,\varphi(z).
-```
+$`\displaystyle \varphi''(z) = -\varphi(z) - z\,\varphi'(z) = -\varphi(z) + z^2\varphi(z) = (z^2 - 1)\,\varphi(z).`$
 
 Protože $`\varphi > 0`$, je znaménko $`\varphi''`$ stejné jako znaménko $`z^2 - 1`$: záporné pro
 $`|z| < 1`$ (kopec, vypouklý nahoru) a kladné pro $`|z| > 1`$ (chvosty prohnuté dolů). Zlom nastává
@@ -652,9 +639,7 @@ Součet má přibližně normální rozdělení s $`\mu = 0`$ a $`\sigma = 10`$.
 odpovídá ploše sloupce šířky $`2`$ (od $`-1`$ do $`1`$) pod hustotou, tedy zhruba výška hustoty
 krát šířka:
 
-```math
-P(\text{součet } 0) \approx 2 \cdot \frac{1}{10\sqrt{2\pi}} = \frac{2}{25\text{,}07} \approx 0\text{,}0798.
-```
+$`\displaystyle P(\text{součet } 0) \approx 2 \cdot \frac{1}{10\sqrt{2\pi}} = \frac{2}{25\text{,}07} \approx 0\text{,}0798.`$
 
 Normální přiblížení dá $`7\text{,}98\,\%`$ proti přesným $`7\text{,}96\,\%`$. Všimni si, že i nejpravděpodobnější
 součet má jen asi osmiprocentní šanci. Že padne přesně padesát panen ze sta, je spíš

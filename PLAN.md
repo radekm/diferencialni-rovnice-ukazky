@@ -239,7 +239,9 @@ Praktické zkušenosti z lekcí 0–14, aby je další práce nemusela objevovat
   slovníček, jazyk a historické poznámky. Opravy jsou commitnuté po lekcích. Kontroly
   v `guide_check` přidané během kontroly: části úloh „a) … b) …“ oddělené prázdným řádkem;
   v bloku ```math žádný vzorec `$…$` uvnitř `\text{…}`; žádný vzorec v nadpisu (oddíl 12.3 se
-  proto jmenuje „Itôova násobilka“); žádné svislítko `|` ve vzorci v řádku tabulky.
+  proto jmenuje „Itôova násobilka“); žádné svislítko `|` ve vzorci v řádku tabulky; žádný blok
+  ```math uvnitř `<details>` (GitHub ho tam ukáže jako kód, nefunguje ani `$$`; autor ověřil, že
+  funguje jen odstavec $`\displaystyle …`$, na který se převedlo všech 94 bloků v řešeních).
   Typické nálezy v celé učebnici: chybějící kroky ve vysvětlení (proč nekonečně mnoho chyb
   druhého řádu nevadí v 5.3 a 8.1, proč se i *vážený* součet $`(dW)^2`$ chová jako $`dt`$ v 12.3,
   proč je řešení rovnice vedení tepla průměrem přes náhodné cíle v 14.4), tvrzení, která program

@@ -575,9 +575,7 @@ rozvoje, který u hladkých funkcí zahazujeme, ale u Brownova pohybu je $`(dW)^
 
 Pro $`f = x^3`$ je $`f' = 3x^2`$, $`f'' = 6x`$, a pro $`X = W`$ je $`b = 1`$:
 
-```math
-d(W^3) = 3W^2\,dW + \tfrac12 \cdot 6W\,dt = 3W^2\,dW + 3W\,dt.
-```
+$`\displaystyle d(W^3) = 3W^2\,dW + \tfrac12 \cdot 6W\,dt = 3W^2\,dW + 3W\,dt.`$
 
 Stejně to vyjde roznásobením $`(W + dW)^3 - W^3 = 3W^2\,dW + 3W\,(dW)^2 + (dW)^3`$, kde $`(dW)^2 = dt`$
 a $`(dW)^3`$ zahodíme.
@@ -621,17 +619,13 @@ do prvního řádu (tečnou), pak do druhého. Porovnej se skutečnou hodnotou $
 
 Pro $`f(x) = \sqrt{x} = x^{1/2}`$ je
 
-```math
-f'(x) = \frac{1}{2\sqrt{x}}, \qquad f''(x) = -\frac{1}{4\,x^{3/2}}.
-```
+$`\displaystyle f'(x) = \frac{1}{2\sqrt{x}}, \qquad f''(x) = -\frac{1}{4\,x^{3/2}}.`$
 
 V bodě $`4`$: $`f = 2`$, $`f' = \tfrac14`$, $`f'' = -\tfrac{1}{4 \cdot 8} = -\tfrac{1}{32}`$. S krokem $`\Delta x = 0\text{,}1`$:
 
-```math
-\text{1. řád: } 2 + \tfrac14 \cdot 0\text{,}1 = 2\text{,}025,
-\qquad
-\text{2. řád: } 2\text{,}025 - \tfrac12 \cdot \tfrac{1}{32} \cdot 0\text{,}01 = 2\text{,}025 - 0\text{,}00015625 = 2\text{,}02484375.
-```
+$`\displaystyle \text{1. řád: } 2 + \tfrac14 \cdot 0\text{,}1 = 2\text{,}025,`$
+
+$`\displaystyle \text{2. řád: } 2\text{,}025 - \tfrac12 \cdot \tfrac{1}{32} \cdot 0\text{,}01 = 2\text{,}025 - 0\text{,}00015625 = 2\text{,}02484375.`$
 
 Tečna se spletla o $`0\text{,}000154`$, rozvoj do druhého řádu jen o $`0\text{,}0000019`$, osmdesátkrát méně.
 Druhá derivace je záporná (odmocnina je kopec), proto tečna přestřelí a oprava ubírá.
@@ -645,16 +639,12 @@ $`E[e^{W(t)}]`$. Porovnej s $`e^{E[W(t)]}`$.
 
 Pro $`f = e^x`$ je $`f' = f'' = e^x`$, a pro $`X = W`$ je $`a = 0`$, $`b = 1`$:
 
-```math
-d(e^W) = e^W\,dW + \tfrac12\,e^W\,dt.
-```
+$`\displaystyle d(e^W) = e^W\,dW + \tfrac12\,e^W\,dt.`$
 
 Střední hodnota: $`E[e^W\,dW] = 0`$ (přírůstek nezávisí na dosavadní hodnotě a má průměr nula).
 Pro $`m(t) = E[e^{W(t)}]`$ tedy platí $`dm = \tfrac12\,m\,dt`$ s $`m(0) = 1`$, a podle lekce 3
 
-```math
-E\big[e^{W(t)}\big] = e^{t/2}.
-```
+$`\displaystyle E\big[e^{W(t)}\big] = e^{t/2}.`$
 
 Kdežto $`e^{E[W(t)]} = e^0 = 1`$. Průměr exponenciály je větší než exponenciála průměru, protože
 exponenciála je prohnutá jako dolík. Odtud je taky $`E[S(t)] = S_0\,e^{(\mu - \sigma^2/2)t}\,E[e^{\sigma W(t)}] = S_0\,e^{(\mu - \sigma^2/2)t}\,e^{\sigma^2 t/2} = S_0\,e^{\mu t}`$.
@@ -670,9 +660,7 @@ $`e^{-\frac12\sigma^2 n}`$, kde $`\sigma^2 = 0\text{,}01`$ je čtverec pohybu za
 
 Každá dvojice vynásobí investici $`1\text{,}1 \cdot 0\text{,}9 = 0\text{,}99`$. Po $`50`$ dvojicích:
 
-```math
-0\text{,}99^{50} \approx 0\text{,}605.
-```
+$`\displaystyle 0\text{,}99^{50} \approx 0\text{,}605.`$
 
 Investice ztratila skoro $`40\,\%`$, přestože průměrný pohyb byl nula. Odhad:
 $`e^{-\frac12 \cdot 0\text{,}01 \cdot 100} = e^{-0\text{,}5} \approx 0\text{,}607`$. Skoro přesně. Ztráta kolísáním
@@ -688,10 +676,9 @@ na přesném řešení.
 
 Pro $`f(s) = \sqrt{s}`$ je $`f' = \frac{1}{2\sqrt{s}}`$ a $`f'' = -\frac{1}{4\,s^{3/2}}`$. Tady $`a = \mu S`$ a $`b = \sigma S`$:
 
-```math
-dY = \left(\mu S \cdot \frac{1}{2\sqrt{S}} - \frac12\,\sigma^2 S^2 \cdot \frac{1}{4\,S^{3/2}}\right) dt + \sigma S \cdot \frac{1}{2\sqrt{S}}\,dW
-= \left(\frac{\mu}{2} - \frac{\sigma^2}{8}\right) Y\,dt + \frac{\sigma}{2}\,Y\,dW.
-```
+$`\displaystyle dY = \left(\mu S \cdot \frac{1}{2\sqrt{S}} - \frac12\,\sigma^2 S^2 \cdot \frac{1}{4\,S^{3/2}}\right) dt + \sigma S \cdot \frac{1}{2\sqrt{S}}\,dW`$
+
+$`\displaystyle = \left(\frac{\mu}{2} - \frac{\sigma^2}{8}\right) Y\,dt + \frac{\sigma}{2}\,Y\,dW.`$
 
 Je to geometrický Brownův pohyb s driftem $`\mu' = \tfrac12\mu - \tfrac18\sigma^2`$ a volatilitou $`\sigma' = \tfrac12\sigma`$.
 
@@ -722,19 +709,13 @@ Porovnej s přesným řešením pro tutéž cestu a s „řešením“ bez Itôo
 
 Přírůstky Brownova pohybu jsou $`\Delta W = \sqrt{0\text{,}25}\,Z = 0\text{,}5\,Z`$, tedy $`0\text{,}5`$ a $`-0\text{,}25`$.
 
-```math
-S_1 = 100 + 100 \cdot 0\text{,}08 \cdot 0\text{,}25 + 100 \cdot 0\text{,}2 \cdot 0\text{,}5 = 100 + 2 + 10 = 112,
-```
+$`\displaystyle S_1 = 100 + 100 \cdot 0\text{,}08 \cdot 0\text{,}25 + 100 \cdot 0\text{,}2 \cdot 0\text{,}5 = 100 + 2 + 10 = 112,`$
 
-```math
-S_2 = 112 + 112 \cdot 0\text{,}02 + 112 \cdot 0\text{,}2 \cdot (-0\text{,}25) = 112 + 2\text{,}24 - 5\text{,}6 = 108\text{,}64.
-```
+$`\displaystyle S_2 = 112 + 112 \cdot 0\text{,}02 + 112 \cdot 0\text{,}2 \cdot (-0\text{,}25) = 112 + 2\text{,}24 - 5\text{,}6 = 108\text{,}64.`$
 
 Cesta skončila v $`W(0\text{,}5) = 0\text{,}5 - 0\text{,}25 = 0\text{,}25`$. Přesné řešení:
 
-```math
-S(0\text{,}5) = 100\,\exp\big(0\text{,}06 \cdot 0\text{,}5 + 0\text{,}2 \cdot 0\text{,}25\big) = 100\,e^{0\text{,}08} \approx 108\text{,}33.
-```
+$`\displaystyle S(0\text{,}5) = 100\,\exp\big(0\text{,}06 \cdot 0\text{,}5 + 0\text{,}2 \cdot 0\text{,}25\big) = 100\,e^{0\text{,}08} \approx 108\text{,}33.`$
 
 Bez opravy by vyšlo $`100\,e^{0\text{,}04 + 0\text{,}05} = 100\,e^{0\text{,}09} \approx 109\text{,}42`$. Dva hrubé kroky se od přesného
 řešení liší o $`0\text{,}31`$. Hlavní důvod: metoda si podle oddílu 12.6 „vyrobí“ opravu
@@ -768,17 +749,13 @@ je $`E[S^4] = (256 + 4 \cdot 16 + 0 + 4 \cdot 16 + 256)/16 = 40 = 3 \cdot 16 - 8
 
 Podle centrální limitní věty má $`S/\sqrt{n}`$ pro velké $`n`$ skoro standardně normální rozdělení a
 
-```math
-E\left[\left(\frac{S}{\sqrt n}\right)^4\right] = \frac{3n^2 - 2n}{n^2} = 3 - \frac2n,
-```
+$`\displaystyle E\left[\left(\frac{S}{\sqrt n}\right)^4\right] = \frac{3n^2 - 2n}{n^2} = 3 - \frac2n,`$
 
 což se pro velké $`n`$ blíží $`3`$. Proto $`E[Z^4] = 3`$.
 
 b) Pro $`f = x^4`$ je $`f' = 4x^3`$, $`f'' = 12x^2`$, a pro $`X = W`$ je $`a = 0`$, $`b = 1`$:
 
-```math
-d(W^4) = 4W^3\,dW + \tfrac12 \cdot 12\,W^2\,dt = 4W^3\,dW + 6W^2\,dt.
-```
+$`\displaystyle d(W^4) = 4W^3\,dW + \tfrac12 \cdot 12\,W^2\,dt = 4W^3\,dW + 6W^2\,dt.`$
 
 Střední hodnota prvního členu je nula. Pro $`m(t) = E[W(t)^4]`$ tedy $`dm/dt = 6\,E[W(t)^2] = 6t`$
 s $`m(0) = 0`$, takže $`m(t) = 3t^2`$. Protože $`W(t) = \sqrt{t}\,Z`$, je $`E[W(t)^4] = t^2\,E[Z^4]`$, a tedy

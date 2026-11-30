@@ -332,11 +332,9 @@ $`A = 0`$.
 Separace: $`\dfrac{dy}{y} = t\,dt`$. Integrací $`\ln|y| = \dfrac{t^2}{2} + C`$, tedy
 $`y = A\,e^{t^2/2}`$. Z $`y(0) = A = 2`$:
 
-```math
-y = 2\,e^{t^2/2},
-\qquad
-y(2) = 2\,e^{2} \approx 14\text{,}78.
-```
+$`\displaystyle y = 2\,e^{t^2/2},`$
+
+$`\displaystyle y(2) = 2\,e^{2} \approx 14\text{,}78.`$
 
 Ověř dosazením: $`\dfrac{dy}{dt} = 2\,e^{t^2/2} \cdot t = t\,y`$.
 
@@ -362,9 +360,7 @@ máme na začátku, tím dřív to „vybuchne“.
 
 $`\lambda = \ln 2 / 5730`$. Hledáme $`t`$, pro které $`e^{-\lambda t} = 0\text{,}3`$:
 
-```math
-t = \frac{\ln(1/0\text{,}3)}{\lambda} = 5730 \cdot \frac{\ln(1/0\text{,}3)}{\ln 2} \approx 9953\ \text{let}.
-```
+$`\displaystyle t = \frac{\ln(1/0\text{,}3)}{\lambda} = 5730 \cdot \frac{\ln(1/0\text{,}3)}{\ln 2} \approx 9953\ \text{let}.`$
 
 Kontrola rozumnosti: 30 % je trochu víc než čtvrtina (dva poločasy, 11 460 let), takže kost je
 o něco mladší než 11 460 let.
@@ -388,9 +384,7 @@ blízko.
 
 Současná hodnota:
 
-```math
-P = 1000\,e^{-0\text{,}05 \cdot 10} = 1000\,e^{-0\text{,}5} \approx 606\text{,}53\ \text{Kč}.
-```
+$`\displaystyle P = 1000\,e^{-0\text{,}05 \cdot 10} = 1000\,e^{-0\text{,}5} \approx 606\text{,}53\ \text{Kč}.`$
 
 Kontrola: $`606\text{,}53 \cdot e^{0\text{,}5} \approx 1000`$. (A podle tabulky v oddílu 3.4 se z 1000 Kč
 stane 1648,72 Kč, a $`1000 / 1648\text{,}72 \approx 0\text{,}6065`$.)
@@ -405,9 +399,7 @@ množství léku $`L(t)`$ v krvi a vyřeš ji. Kolik léku zbude po 10 hodinách
 Rovnice: $`dL/dt = -\lambda L`$, kde $`\lambda = \ln 2 / 4 \approx 0\text{,}173`$ za hodinu. Řešení
 $`L(t) = 200\,e^{-\lambda t}`$, nebo hezčeji pomocí poločasu:
 
-```math
-L(t) = 200 \cdot \left(\tfrac12\right)^{t/4}.
-```
+$`\displaystyle L(t) = 200 \cdot \left(\tfrac12\right)^{t/4}.`$
 
 (Oba zápisy jsou stejné, protože $`e^{-\lambda t} = e^{-\ln 2 \cdot t/4} = 2^{-t/4}`$.)
 Po 10 hodinách: $`200 \cdot 2^{-2\text{,}5} \approx 35\text{,}4`$ mg.

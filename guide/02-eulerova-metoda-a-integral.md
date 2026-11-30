@@ -387,9 +387,7 @@ s výškou na levém kraji. Proč je součet menší?
 
 <details><summary>Řešení</summary>
 
-```math
-\int_0^3 t^2\,dt = \left[\frac{t^3}{3}\right]_0^3 = \frac{27}{3} - 0 = 9.
-```
+$`\displaystyle \int_0^3 t^2\,dt = \left[\frac{t^3}{3}\right]_0^3 = \frac{27}{3} - 0 = 9.`$
 
 Obdélníčky začínají v $`t = 0, 1, 2`$ a mají výšky $`0^2, 1^2, 2^2`$, tedy součet
 $`0 + 1 + 4 = 5`$. Je menší, protože $`t^2`$ na intervalu roste a výška každého obdélníčku je
@@ -405,9 +403,7 @@ Kolik ujede za první dvě hodiny? Jaká je jeho průměrná rychlost?
 
 Primitivní funkce k $`10 + 4t`$ je $`10t + 2t^2`$, takže
 
-```math
-\int_0^2 (10 + 4t)\,dt = \left[10t + 2t^2\right]_0^2 = 20 + 8 = 28\ \text{km}.
-```
+$`\displaystyle \int_0^2 (10 + 4t)\,dt = \left[10t + 2t^2\right]_0^2 = 20 + 8 = 28\ \text{km}.`$
 
 Průměrná rychlost je $`28 / 2 = 14`$ km/h. (Protože rychlost roste rovnoměrně, je to přesně
 průměr počáteční rychlosti $`10`$ a konečné $`18`$.)
@@ -419,9 +415,7 @@ $`f(t) = t`$ od $`-2`$ do $`2`$ a zapiš součty obdélníčků pro $`n = 4`$ a 
 
 <details><summary>Řešení</summary>
 
-```math
-\int_{-2}^{2} t\,dt = \left[\frac{t^2}{2}\right]_{-2}^{2} = 2 - 2 = 0.
-```
+$`\displaystyle \int_{-2}^{2} t\,dt = \left[\frac{t^2}{2}\right]_{-2}^{2} = 2 - 2 = 0.`$
 
 Plocha nad osou (trojúhelník mezi $`0`$ a $`2`$) je $`2`$, plocha pod osou (mezi $`-2`$ a $`0`$) je taky
 $`2`$, ale počítá se záporně. Dohromady $`0`$.

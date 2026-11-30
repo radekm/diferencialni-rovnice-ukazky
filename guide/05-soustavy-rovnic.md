@@ -476,13 +476,9 @@ ze vzdálenosti od středu po dvou otáčkách ($`t = 4\pi`$)?
 
 Podle pravidla pro součin:
 
-```math
-\frac{dx}{dt} = -0\text{,}2\,e^{-0\text{,}2t}\cos t - e^{-0\text{,}2t}\sin t = -0\text{,}2\,x - y,
-```
+$`\displaystyle \frac{dx}{dt} = -0\text{,}2\,e^{-0\text{,}2t}\cos t - e^{-0\text{,}2t}\sin t = -0\text{,}2\,x - y,`$
 
-```math
-\frac{dy}{dt} = -0\text{,}2\,e^{-0\text{,}2t}\sin t + e^{-0\text{,}2t}\cos t = -0\text{,}2\,y + x.
-```
+$`\displaystyle \frac{dy}{dt} = -0\text{,}2\,e^{-0\text{,}2t}\sin t + e^{-0\text{,}2t}\cos t = -0\text{,}2\,y + x.`$
 
 V čase $`0`$ je $`x = 1`$, $`y = 0`$. Vzdálenost od středu je
 $`\sqrt{x^2 + y^2} = e^{-0\text{,}2t}\sqrt{\cos^2 t + \sin^2 t} = e^{-0\text{,}2t}`$. Po dvou otáčkách
@@ -542,13 +538,9 @@ a $`B = A\,\omega / 2\text{,}5`$ tyto přibližné rovnice splňuje. Jaká je pe
 
 a) Dosadíme $`x = 25 + u`$, $`y = 10 + v`$:
 
-```math
-\frac{du}{dt} = (25 + u)\,\big(1 - 0\text{,}1\,(10 + v)\big) = (25 + u)(-0\text{,}1\,v) = -2\text{,}5\,v - 0\text{,}1\,u\,v,
-```
+$`\displaystyle \frac{du}{dt} = (25 + u)\,\big(1 - 0\text{,}1\,(10 + v)\big) = (25 + u)(-0\text{,}1\,v) = -2\text{,}5\,v - 0\text{,}1\,u\,v,`$
 
-```math
-\frac{dv}{dt} = (10 + v)\,\big(0\text{,}02\,(25 + u) - 0\text{,}5\big) = (10 + v)(0\text{,}02\,u) = 0\text{,}2\,u + 0\text{,}02\,u\,v.
-```
+$`\displaystyle \frac{dv}{dt} = (10 + v)\,\big(0\text{,}02\,(25 + u) - 0\text{,}5\big) = (10 + v)(0\text{,}02\,u) = 0\text{,}2\,u + 0\text{,}02\,u\,v.`$
 
 Pro malé odchylky je součin $`u\,v`$ malý vedle $`u`$ a $`v`$ samotných (jako $`du\,dv`$ vedle $`du`$
 pod mikroskopem), takže ho zanedbáme. To je linearizace z lekce 4, jen pro dvě veličiny.
@@ -568,16 +560,13 @@ modelu dravec–kořist nemění.
 
 Diferenciál $`V`$ za okamžik $`dt`$ (každý člen zvlášť, $`d(\ln x) = dx/x`$):
 
-```math
-dV = c\,dx - \frac{d}{x}\,dx + b\,dy - \frac{a}{y}\,dy
-= \left(c - \frac{d}{x}\right) dx + \left(b - \frac{a}{y}\right) dy.
-```
+$`\displaystyle dV = c\,dx - \frac{d}{x}\,dx + b\,dy - \frac{a}{y}\,dy`$
+
+$`\displaystyle = \left(c - \frac{d}{x}\right) dx + \left(b - \frac{a}{y}\right) dy.`$
 
 Dosadíme $`dx = x\,(a - b\,y)\,dt`$ a $`dy = y\,(c\,x - d)\,dt`$:
 
-```math
-dV = (c\,x - d)(a - b\,y)\,dt + (b\,y - a)(c\,x - d)\,dt = 0.
-```
+$`\displaystyle dV = (c\,x - d)(a - b\,y)\,dt + (b\,y - a)(c\,x - d)\,dt = 0.`$
 
 (V prvním členu jsme roznásobili $`\left(c - \frac{d}{x}\right) x = c\,x - d`$, ve druhém
 $`\left(b - \frac{a}{y}\right) y = b\,y - a`$. Druhý člen je přesně minus první.)

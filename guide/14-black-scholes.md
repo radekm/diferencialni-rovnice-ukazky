@@ -507,9 +507,7 @@ Porovnej s pravidlem obchodníků „cena opce s $`S = K`$ je zhruba $`0\text{,}
 
 S $`r = 0`$ je $`d_1 = 0\text{,}02/0\text{,}2 = 0\text{,}1`$ a $`d_2 = -0\text{,}1`$:
 
-```math
-C = 100\,\big(\Phi(0\text{,}1) - \Phi(-0\text{,}1)\big) = 100\,(0\text{,}5398 - 0\text{,}4602) = 7\text{,}97.
-```
+$`\displaystyle C = 100\,\big(\Phi(0\text{,}1) - \Phi(-0\text{,}1)\big) = 100\,(0\text{,}5398 - 0\text{,}4602) = 7\text{,}97.`$
 
 Pravidlo dává $`0\text{,}4 \cdot 0\text{,}2 \cdot 100 = 8`$. Odkud se bere? Pro malé $`\sigma\sqrt T`$ je $`\Phi(z) - \Phi(-z) \approx 2z\,\varphi(0)`$ (plocha
 úzkého proužku pod vrcholem zvonu), tedy $`C \approx S\,\sigma\sqrt{T}/\sqrt{2\pi} = 7\text{,}98`$, a $`1/\sqrt{2\pi} \approx 0\text{,}4`$.
@@ -525,10 +523,9 @@ když se cena akcie nezmění?
 
 Z rovnice $`\Theta = rV - rS\,\Delta - \tfrac12\sigma^2 S^2\,\Gamma`$:
 
-```math
-\Theta = 0\text{,}04 \cdot 9\text{,}925 - 0\text{,}04 \cdot 100 \cdot 0\text{,}6179 - \tfrac12 \cdot 0\text{,}04 \cdot 10\,000 \cdot 0\text{,}0191
-\approx 0\text{,}397 - 2\text{,}472 - 3\text{,}814 = -5\text{,}89\ \text{za rok}.
-```
+$`\displaystyle \Theta = 0\text{,}04 \cdot 9\text{,}925 - 0\text{,}04 \cdot 100 \cdot 0\text{,}6179 - \tfrac12 \cdot 0\text{,}04 \cdot 10\,000 \cdot 0\text{,}0191`$
+
+$`\displaystyle \approx 0\text{,}397 - 2\text{,}472 - 3\text{,}814 = -5\text{,}89\ \text{za rok}.`$
 
 Za den ($`1/250`$ roku) ztratí asi $`2\text{,}4`$ haléře. Největší část théty je platba za gamu: majitel opce
 na kolísání vydělává, a za to každý den, kdy se nic nestane, platí.
@@ -542,18 +539,14 @@ $`S\,\varphi(d_1) = K\,e^{-r\tau}\,\varphi(d_2)`$, kde $`\varphi(z) = e^{-z^2/2}
 
 Podíl hustot: $`\varphi(d_1)/\varphi(d_2) = e^{-(d_1^2 - d_2^2)/2}`$. Protože $`d_1 - d_2 = \sigma\sqrt\tau`$ a $`d_1 + d_2 = 2\,\frac{\ln(S/K) + r\tau}{\sigma\sqrt\tau}`$,
 
-```math
-\frac{d_1^2 - d_2^2}{2} = \frac{(d_1 - d_2)(d_1 + d_2)}{2} = \ln\frac{S}{K} + r\tau,
-\qquad
-\frac{\varphi(d_1)}{\varphi(d_2)} = \frac{K}{S}\,e^{-r\tau}.
-```
+$`\displaystyle \frac{d_1^2 - d_2^2}{2} = \frac{(d_1 - d_2)(d_1 + d_2)}{2} = \ln\frac{S}{K} + r\tau,`$
+
+$`\displaystyle \frac{\varphi(d_1)}{\varphi(d_2)} = \frac{K}{S}\,e^{-r\tau}.`$
 
 To je dokazovaná rovnost. Teď derivace. Obě $`d_1`$ i $`d_2`$ závisí na $`S`$ a mají stejnou derivaci
 $`\partial d_1/\partial S = \partial d_2/\partial S = 1/(S\sigma\sqrt\tau)`$ (liší se jen o konstantu). Derivace součinu a řetízkové pravidlo:
 
-```math
-\frac{\partial C}{\partial S} = \Phi(d_1) + S\,\varphi(d_1)\,\frac{\partial d_1}{\partial S} - K\,e^{-r\tau}\,\varphi(d_2)\,\frac{\partial d_2}{\partial S} = \Phi(d_1),
-```
+$`\displaystyle \frac{\partial C}{\partial S} = \Phi(d_1) + S\,\varphi(d_1)\,\frac{\partial d_1}{\partial S} - K\,e^{-r\tau}\,\varphi(d_2)\,\frac{\partial d_2}{\partial S} = \Phi(d_1),`$
 
 protože poslední dva členy se podle dokázané rovnosti odečtou. Delta je tedy „pravděpodobnost“ $`\Phi(d_1)`$,
 mezi $`0`$ a $`1`$, jak má být.
@@ -569,9 +562,7 @@ Vyjdi z $`\frac{\partial V}{\partial S} = e^{-r\tau}\,\frac1S\,\frac{\partial u}
 při pevném $`\tau`$ konstanta). Derivace $`\frac1S`$ je $`-\frac{1}{S^2}`$. Derivace $`\frac{\partial u}{\partial x}`$ podle $`S`$ je řetízkovým pravidlem
 $`\frac{\partial^2 u}{\partial x^2} \cdot \frac{\partial x}{\partial S} = \frac{\partial^2 u}{\partial x^2} \cdot \frac1S`$. Dohromady:
 
-```math
-\frac{\partial^2 V}{\partial S^2} = e^{-r\tau}\left(-\frac{1}{S^2}\,\frac{\partial u}{\partial x} + \frac1S \cdot \frac1S\,\frac{\partial^2 u}{\partial x^2}\right) = e^{-r\tau}\,\frac{1}{S^2}\left(\frac{\partial^2 u}{\partial x^2} - \frac{\partial u}{\partial x}\right).
-```
+$`\displaystyle \frac{\partial^2 V}{\partial S^2} = e^{-r\tau}\left(-\frac{1}{S^2}\,\frac{\partial u}{\partial x} + \frac1S \cdot \frac1S\,\frac{\partial^2 u}{\partial x^2}\right) = e^{-r\tau}\,\frac{1}{S^2}\left(\frac{\partial^2 u}{\partial x^2} - \frac{\partial u}{\partial x}\right).`$
 
 Člen $`-\partial u/\partial x`$ je ten, který se v oddílu 14.3 vyrušil s $`-\tfrac12\sigma^2`$ z posunu $`x`$. Proto je v posunu
 $`r - \tfrac12\sigma^2`$, a ne jen $`r`$: zase Itô.
@@ -585,9 +576,7 @@ ceny $`0\text{,}432`$. Kolik cest je potřeba na směrodatnou chybu $`0\text{,}0
 
 Směrodatná chyba je $`\sigma_V/\sqrt{n}`$, takže $`\sigma_V = 0\text{,}432 \cdot \sqrt{1000} \approx 13\text{,}66`$. Pro chybu $`0\text{,}01`$:
 
-```math
-n = \left(\frac{13\text{,}66}{0\text{,}01}\right)^2 \approx 1\text{,}9\ \text{milionu cest}.
-```
+$`\displaystyle n = \left(\frac{13\text{,}66}{0\text{,}01}\right)^2 \approx 1\text{,}9\ \text{milionu cest}.`$
 
 Pro jednu opci je to zbytečné (vzorec je okamžitý), ale u opcí bez vzorce se takové počty opravdu
 počítají. Existují triky, jak chybu zmenšit, aniž by se cest muselo přidávat tolik.

@@ -428,9 +428,7 @@ orlů). Počet posloupností s $`k`$ pannami je $`1, 4, 6, 4, 1`$ pro $`k = 0, \
 
 Střední hodnota je $`0`$ (tabulka je souměrná). Rozptyl:
 
-```math
-\frac{16 \cdot 1 + 4 \cdot 4 + 0 \cdot 6 + 4 \cdot 4 + 16 \cdot 1}{16} = \frac{64}{16} = 4.
-```
+$`\displaystyle \frac{16 \cdot 1 + 4 \cdot 4 + 0 \cdot 6 + 4 \cdot 4 + 16 \cdot 1}{16} = \frac{64}{16} = 4.`$
 
 Přesně $`n = 4`$, jak říká pravidlo. Návrat do nuly má pravděpodobnost $`6/16 = 37\text{,}5\,\%`$.
 
@@ -444,9 +442,7 @@ rozptyl?
 
 Rozptyl v čase $`t`$ je
 
-```math
-\frac{t}{\Delta t}\,c^2 (\Delta t)^{2a} = c^2\,t\,(\Delta t)^{2a - 1}.
-```
+$`\displaystyle \frac{t}{\Delta t}\,c^2 (\Delta t)^{2a} = c^2\,t\,(\Delta t)^{2a - 1}.`$
 
 Pro $`2a - 1 > 0`$ jde k nule, pro $`2a - 1 < 0`$ do nekonečna. Konečný a nenulový je jen pro
 $`2a - 1 = 0`$, tedy $`a = \tfrac12`$. Pak je rozptyl $`c^2 t`$, takže $`c`$ hraje roli $`\sigma`$.
@@ -477,20 +473,17 @@ $`p(x, t) = (2\pi t)^{-1/2}\,e^{-x^2/(2t)}`$ splňuje $`\dfrac{\partial p}{\part
 
 Derivace podle $`x`$ ($`t`$ je konstanta). Řetízkovým pravidlem
 
-```math
-\frac{\partial p}{\partial x} = -\frac{x}{t}\,p,
-\qquad
-\frac{\partial^2 p}{\partial x^2} = -\frac{1}{t}\,p - \frac{x}{t}\cdot\left(-\frac{x}{t}\,p\right)
-= \left(\frac{x^2}{t^2} - \frac{1}{t}\right) p.
-```
+$`\displaystyle \frac{\partial p}{\partial x} = -\frac{x}{t}\,p,`$
+
+$`\displaystyle \frac{\partial^2 p}{\partial x^2} = -\frac{1}{t}\,p - \frac{x}{t}\cdot\left(-\frac{x}{t}\,p\right)`$
+
+$`\displaystyle = \left(\frac{x^2}{t^2} - \frac{1}{t}\right) p.`$
 
 Derivace podle $`t`$ ($`x`$ je konstanta). Součin $`(2\pi)^{-1/2}\,t^{-1/2}`$ a $`e^{-x^2/(2t)}`$:
 
-```math
-\frac{\partial p}{\partial t}
-= -\frac{1}{2t}\,p + \frac{x^2}{2t^2}\,p
-= \frac12\left(\frac{x^2}{t^2} - \frac{1}{t}\right) p.
-```
+$`\displaystyle \frac{\partial p}{\partial t} = -\frac{1}{2t}\,p + \frac{x^2}{2t^2}\,p`$
+
+$`\displaystyle = \frac12\left(\frac{x^2}{t^2} - \frac{1}{t}\right) p.`$
 
 (Derivace exponentu $`-x^2/(2t)`$ podle $`t`$ je $`x^2/(2t^2)`$.) Porovnej: $`\partial p/\partial t`$ je
 přesně polovina $`\partial^2 p/\partial x^2`$.
@@ -504,9 +497,7 @@ trvá, než se cukr bez míchání rozšíří o $`1`$ cm?
 
 Z $`\sqrt{2Dt} = 1`$ cm je
 
-```math
-t = \frac{1}{2D} = \frac{1}{2 \cdot 5\text{,}2 \cdot 10^{-6}} \approx 96\,000\ \text{s} \approx 27\ \text{hodin}.
-```
+$`\displaystyle t = \frac{1}{2D} = \frac{1}{2 \cdot 5\text{,}2 \cdot 10^{-6}} \approx 96\,000\ \text{s} \approx 27\ \text{hodin}.`$
 
 Na $`2`$ cm by to bylo čtyřikrát déle, asi čtyři a půl dne. Náhodný pohyb je na velké vzdálenosti
 beznadějně pomalý, protože vzdálenost roste jen jako $`\sqrt{t}`$. Proto čaj mícháme. (Ve
@@ -524,11 +515,9 @@ pravděpodobnost ztráty klesla pod $`5\,\%`$? (Z tabulek: $`\Phi(-1\text{,}645)
 Ztráta je $`X(T) < 0`$, tedy $`Z < -\mu\sqrt{T}/\sigma`$. Pravděpodobnost je $`\Phi(-\mu\sqrt{T}/\sigma)`$
 a ta je pod $`5\,\%`$, když $`\mu\sqrt{T}/\sigma \ge 1\text{,}645`$:
 
-```math
-\sqrt{T} \ge \frac{1\text{,}645 \cdot 20}{8} = 4\text{,}11,
-\qquad
-T \ge 16\text{,}9\ \text{roku}.
-```
+$`\displaystyle \sqrt{T} \ge \frac{1\text{,}645 \cdot 20}{8} = 4\text{,}11,`$
+
+$`\displaystyle T \ge 16\text{,}9\ \text{roku}.`$
 
 V programu nastav dobu $`16\text{,}9`$ roku a ověř, že pravděpodobnost ztráty je $`5\text{,}0\,\%`$. (Ve
 skutečném světě je to složitější: volatilita se mění, drift nikdo nezná přesně a vliv má

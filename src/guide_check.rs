@@ -9,6 +9,8 @@
 //! „a) … b) …“ na po sobě jdoucích řádcích GitHub slije do jednoho odstavce, proto je mezi
 //! nimi prázdný řádek. Uvnitř `\text{…}` v bloku ```math se nepíšou vnořené vzorce `$…$`
 //! (nespoléháme na to, že je MathJax na GitHubu zpracuje); vzorec se dá mimo `\text`.
+//! Uvnitř `<details>` (řešení) GitHub bloky ```math nevykreslí, proto se tam samostatné vzorce
+//! píšou jako odstavec $`\displaystyle …`$.
 //! Nadpisy neobsahují vzorce (GitHub z nich dělá nečitelné kotvy a osnova ukáže syrový TeX)
 //! a vzorce v tabulkách neobsahují svislítko `|` (GitHub ho vezme jako hranici buňky).
 
@@ -74,6 +76,20 @@ mod tests {
                 found.push(format!(
                     "odsazený blok ```math (v seznamu se nevykreslí): {line}"
                 ));
+            }
+        }
+        // Blok ```math uvnitř <details> GitHub nevykreslí, ukáže ho jako kód. V řešeních se
+        // samostatný vzorec píše jako odstavec $`\displaystyle …`$.
+        let mut in_details = false;
+        for line in source.lines() {
+            if line.contains("<details") {
+                in_details = true;
+            }
+            if line.contains("</details>") {
+                in_details = false;
+            }
+            if in_details && line.trim_start().starts_with("```math") {
+                found.push("blok ```math uvnitř <details> (piš $`\\displaystyle …`$)".to_owned());
             }
         }
         // Řádek „b) …“ hned pod neprázdným řádkem se připojí k předchozímu odstavci.
@@ -169,6 +185,14 @@ mod tests {
         assert!(problems("a) první\n\nb) druhá\n").is_empty());
         assert_eq!(problems("```math\nx \\text{(pro $x$)}\n```\n").len(), 1);
         assert!(problems("```math\nx \\ (x\\ \\text{je kladné})\n```\n").is_empty());
+        assert_eq!(
+            problems("<details><summary>Ř</summary>\n\n```math\nx\n```\n\n</details>\n").len(),
+            1
+        );
+        assert!(
+            problems("<details><summary>Ř</summary>\n\n$`\\displaystyle x`$\n\n</details>\n")
+                .is_empty()
+        );
         assert_eq!(problems("## 1.2 $`x^2`$\n").len(), 1);
         assert!(problems("## 1.2 Nadpis\n").is_empty());
         assert_eq!(problems("| a | $`|x|`$ |\n").len(), 1);

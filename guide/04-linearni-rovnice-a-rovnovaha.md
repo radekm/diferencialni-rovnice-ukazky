@@ -618,15 +618,11 @@ $`37\,^\circ\mathrm{C}`$. Kdy zhruba zemřel?
 Podle Newtonova zákona je rozdíl od pokoje $`u = T - 20`$ exponenciálně klesající. Za hodinu
 klesl z $`9`$ na $`7`$, takže $`e^{-k \cdot 1} = 7/9`$ a
 
-```math
-k = \ln\frac{9}{7} \approx 0\text{,}2513\ \text{za hodinu}.
-```
+$`\displaystyle k = \ln\frac{9}{7} \approx 0\text{,}2513\ \text{za hodinu}.`$
 
 Od smrti klesl rozdíl ze $`17`$ na $`9`$. Hledáme $`t`$ s $`17\,e^{-kt} = 9`$:
 
-```math
-t = \frac{\ln(17/9)}{k} = \frac{\ln(17/9)}{\ln(9/7)} \approx 2\text{,}53\ \text{hodiny}.
-```
+$`\displaystyle t = \frac{\ln(17/9)}{k} = \frac{\ln(17/9)}{\ln(9/7)} \approx 2\text{,}53\ \text{hodiny}.`$
 
 To jsou asi 2 hodiny a 32 minut před 23:00, takže smrt nastala kolem 20:28. (Skuteční soudní
 lékaři používají složitější modely, protože tělo není hrnek a v prvních hodinách chladne
@@ -657,9 +653,7 @@ z milionu: kdo vybírá jen úroky, jistinu nikdy nespotřebuje.
 c) $`s = 50\,000`$: $`y^* = 1\,250\,000`$ a $`y = 1\,250\,000 - 250\,000\,e^{0\text{,}04 t}`$. Nula nastane
 pro $`e^{0\text{,}04 t} = 5`$:
 
-```math
-t = \frac{\ln 5}{0\text{,}04} \approx 40\text{,}24\ \text{let}.
-```
+$`\displaystyle t = \frac{\ln 5}{0\text{,}04} \approx 40\text{,}24\ \text{let}.`$
 
 </details>
 
@@ -670,15 +664,11 @@ výsledek dosazením.
 
 $`p = 2`$, $`\mu = e^{2t}`$. Rovnice se změní na
 
-```math
-d\big(e^{2t}\,y\big) = e^{2t} \cdot e^{-t}\,dt = e^t\,dt.
-```
+$`\displaystyle d\big(e^{2t}\,y\big) = e^{2t} \cdot e^{-t}\,dt = e^t\,dt.`$
 
 Integrací od $`0`$ do $`t`$: $`e^{2t}\,y - 3 = e^t - 1`$, takže $`e^{2t}\,y = e^t + 2`$ a
 
-```math
-y(t) = e^{-t} + 2\,e^{-2t}.
-```
+$`\displaystyle y(t) = e^{-t} + 2\,e^{-2t}.`$
 
 Kontrola: $`y(0) = 1 + 2 = 3`$. Derivace $`dy/dt = -e^{-t} - 4\,e^{-2t}`$ a
 $`2y = 2\,e^{-t} + 4\,e^{-2t}`$. Součet $`dy/dt + 2y = e^{-t}`$. Sedí.
@@ -716,9 +706,7 @@ c) Ověř obojí v programu (režim *Fázová přímka*, logistická rovnice, $`
 
 a) $`N - N^2/1000 = 210`$, tedy $`N^2 - 1000\,N + 210\,000 = 0`$ a
 
-```math
-N^* = 500 \pm \sqrt{250\,000 - 210\,000} = 500 \pm 200.
-```
+$`\displaystyle N^* = 500 \pm \sqrt{250\,000 - 210\,000} = 500 \pm 200.`$
 
 Rovnováhy $`300`$ a $`700`$. Linearizace: $`f'(N) = 1 - N/500`$, $`f'(300) = 0\text{,}4 > 0`$ (nestabilní),
 $`f'(700) = -0\text{,}4 < 0`$ (stabilní).

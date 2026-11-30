@@ -654,17 +654,14 @@ V bodě $`(1;\ 2)`$: $`\partial u/\partial x = 4`$, $`\partial u/\partial t = 4`
 
 Přímo: $`u(1, 2) = 1 \cdot 2 + 6 = 8`$ a
 
-```math
-u(1 + dx,\ 2 + dt) = (1 + dx)^2(2 + dt) + 3(2 + dt)
-= (1 + 2\,dx + dx^2)(2 + dt) + 6 + 3\,dt.
-```
+$`\displaystyle u(1 + dx,\ 2 + dt) = (1 + dx)^2(2 + dt) + 3(2 + dt)`$
+
+$`\displaystyle = (1 + 2\,dx + dx^2)(2 + dt) + 6 + 3\,dt.`$
 
 Roznásobíme: $`2 + dt + 4\,dx + 2\,dx\,dt + 2\,dx^2 + dx^2\,dt + 6 + 3\,dt`$. Zahodíme členy
 druhého a vyššího řádu ($`dx\,dt`$, $`dx^2`$, $`dx^2\,dt`$):
 
-```math
-u(1 + dx,\ 2 + dt) - 8 = 4\,dx + 4\,dt,
-```
+$`\displaystyle u(1 + dx,\ 2 + dt) - 8 = 4\,dx + 4\,dt,`$
 
 což je přesně $`\frac{\partial u}{\partial x}\,dx + \frac{\partial u}{\partial t}\,dt = 4\,dx + 4\,dt`$.
 
@@ -702,9 +699,7 @@ Izolací ani konci teplo neuniká, takže celkové teplo v tyči se nemění. Ka
 stejnou kapacitu $`c`$, takže teplo je úměrné součtu (integrálu) teploty přes tyč, a nemění se
 tedy ani **průměrná teplota**. Na začátku je:
 
-```math
-\frac{8 \cdot 20 + 2 \cdot 100}{10} = \frac{160 + 200}{10} = 36\,^\circ\mathrm{C}.
-```
+$`\displaystyle \frac{8 \cdot 20 + 2 \cdot 100}{10} = \frac{160 + 200}{10} = 36\,^\circ\mathrm{C}.`$
 
 Ustálený stav u izolovaných konců je konstantní, takže to musí být $`36\,^\circ\mathrm{C}`$.
 
@@ -747,9 +742,7 @@ $`20\,^\circ\mathrm{C}`$). Co je na výsledku podezřelého?
 
 S $`r = \tfrac12`$:
 
-```math
-u_i^{\text{nový}} = u_i + \tfrac12\,(u_{i+1} - 2u_i + u_{i-1}) = \frac{u_{i+1} + u_{i-1}}{2}.
-```
+$`\displaystyle u_i^{\text{nový}} = u_i + \tfrac12\,(u_{i+1} - 2u_i + u_{i-1}) = \frac{u_{i+1} + u_{i-1}}{2}.`$
 
 Stará teplota uzlu úplně vypadla. Pro naše hodnoty: druhý uzel $`(20 + 70)/2 = 45`$, třetí
 $`(30 + 40)/2 = 35`$, čtvrtý $`(70 + 20)/2 = 45`$. Nové teploty jsou $`20, 45, 35, 45, 20`$.

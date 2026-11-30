@@ -320,9 +320,7 @@ $`h = 0\text{,}5`$. Porovnej s Eulerem a s přesnou hodnotou $`e^{0\text{,}5}`$.
 $`k_1 = f(0, 1) = 1`$. Prediktor $`\tilde y = 1 + 0\text{,}5 \cdot 1 = 1\text{,}5`$. Sklon na konci
 $`k_2 = f(0\text{,}5;\ 1\text{,}5) = 1\text{,}5`$. Krok:
 
-```math
-y = 1 + 0\text{,}5 \cdot \frac{1 + 1\text{,}5}{2} = 1\text{,}625.
-```
+$`\displaystyle y = 1 + 0\text{,}5 \cdot \frac{1 + 1\text{,}5}{2} = 1\text{,}625.`$
 
 Euler dá $`1\text{,}5`$, přesně je $`e^{0\text{,}5} \approx 1\text{,}6487`$. Chyba Heuna je $`0\text{,}024`$, Eulera
 $`0\text{,}149`$, šestkrát větší, i s jediným krokem.
@@ -388,20 +386,15 @@ z bodu $`(x, y)`$ a ukaž, že ji zvětší jen $`(1 + h^4/4)`$-krát.
 $`k_1 = (-y,\ x)`$. Prediktor $`(x - h y,\ y + h x)`$. Sklon v prediktoru
 $`k_2 = (-(y + h x),\ x - h y)`$. Krok s průměrem:
 
-```math
-x_{\text{nový}} = x + \frac{h}{2}\big(-y - y - h x\big) = x\left(1 - \frac{h^2}{2}\right) - h\,y,
-```
+$`\displaystyle x_{\text{nový}} = x + \frac{h}{2}\big(-y - y - h x\big) = x\left(1 - \frac{h^2}{2}\right) - h\,y,`$
 
-```math
-y_{\text{nový}} = y + \frac{h}{2}\big(x + x - h y\big) = y\left(1 - \frac{h^2}{2}\right) + h\,x.
-```
+$`\displaystyle y_{\text{nový}} = y + \frac{h}{2}\big(x + x - h y\big) = y\left(1 - \frac{h^2}{2}\right) + h\,x.`$
 
 Druhá mocnina vzdálenosti (smíšené členy $`\mp 2h\,xy\,(1 - h^2/2)`$ se vyruší):
 
-```math
-x_{\text{nový}}^2 + y_{\text{nový}}^2 = (x^2 + y^2)\left[\left(1 - \frac{h^2}{2}\right)^2 + h^2\right]
-= (x^2 + y^2)\left(1 + \frac{h^4}{4}\right).
-```
+$`\displaystyle x_{\text{nový}}^2 + y_{\text{nový}}^2 = (x^2 + y^2)\left[\left(1 - \frac{h^2}{2}\right)^2 + h^2\right]`$
+
+$`\displaystyle = (x^2 + y^2)\left(1 + \frac{h^4}{4}\right).`$
 
 S krokem $`0\text{,}1`$ je to $`1\text{,}000\,025`$ za krok a za celou otáčku (63 kroků) vzroste vzdálenost
 jen asi $`1\text{,}0008`$-krát, proti $`1\text{,}368`$-krát u Eulera.

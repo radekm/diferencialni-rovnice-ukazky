@@ -480,9 +480,7 @@ ukáže program v režimu *Výplata* pro $`K = 110`$. Pak přepni na prodejní o
 
 Program ukáže kupní opci s $`K = 110`$ za $`5\text{,}66`$. Z parity
 
-```math
-P = C - S_0 + K\,e^{-rT} = 5\text{,}66 - 100 + 110\,e^{-0\text{,}04} = 5\text{,}66 - 100 + 105\text{,}69 = 11\text{,}35.
-```
+$`\displaystyle P = C - S_0 + K\,e^{-rT} = 5\text{,}66 - 100 + 110\,e^{-0\text{,}04} = 5\text{,}66 - 100 + 105\text{,}69 = 11\text{,}35.`$
 
 Program pro prodejní opci s $`K = 110`$ ukáže $`11\text{,}35`$. Parita platí přesně i ve stromu, protože je
 to jen důsledek toho, že obě portfolia z oddílu 13.3 vyplácejí totéž.
@@ -497,16 +495,12 @@ pravděpodobností.
 
 Výplata je $`0`$ (nahoru) nebo $`10`$ (dolů). Delta:
 
-```math
-\Delta = \frac{0 - 10}{60 - 40} = -\frac12.
-```
+$`\displaystyle \Delta = \frac{0 - 10}{60 - 40} = -\frac12.`$
 
 Portfolio tedy obsahuje **minus** půl akcie (prodej nakrátko). Peníze v bance z podmínky pro růst:
 $`-\tfrac12 \cdot 60 + B = 0`$, takže $`B = 30`$. Kontrola pro pokles: $`-\tfrac12 \cdot 40 + 30 = 10`$. Cena:
 
-```math
-P = -\tfrac12 \cdot 50 + 30 = 5.
-```
+$`\displaystyle P = -\tfrac12 \cdot 50 + 30 = 5.`$
 
 Rizikově neutrální pravděpodobnost $`q = (50 - 40)/(60 - 40) = \tfrac12`$ a cena
 $`\tfrac12 \cdot 0 + \tfrac12 \cdot 10 = 5`$. Sedí.
@@ -521,23 +515,18 @@ dolů $`S\,d`$, výplaty opce $`V_u`$ a $`V_d`$, peníze v bance se za krok vyn�
 
 Portfolio $`\Delta`$ akcií a $`B`$ v bance musí splnit
 
-```math
-\Delta\,S\,u + B\,R = V_u, \qquad \Delta\,S\,d + B\,R = V_d.
-```
+$`\displaystyle \Delta\,S\,u + B\,R = V_u, \qquad \Delta\,S\,d + B\,R = V_d.`$
 
 Odečtením $`\Delta = \dfrac{V_u - V_d}{S\,(u - d)}`$ a z první rovnice $`B = \dfrac{V_u - \Delta\,S\,u}{R}`$. Cena portfolia:
 
-```math
-\Delta\,S + B = \frac{V_u - V_d}{u - d} + \frac{1}{R}\left(V_u - \frac{(V_u - V_d)\,u}{u - d}\right)
-= \frac{1}{R}\left(\frac{(V_u - V_d)\,R + V_u\,(u - d) - (V_u - V_d)\,u}{u - d}\right).
-```
+$`\displaystyle \Delta\,S + B = \frac{V_u - V_d}{u - d} + \frac{1}{R}\left(V_u - \frac{(V_u - V_d)\,u}{u - d}\right)`$
+
+$`\displaystyle = \frac{1}{R}\left(\frac{(V_u - V_d)\,R + V_u\,(u - d) - (V_u - V_d)\,u}{u - d}\right).`$
 
 Čitatel uspořádej podle $`V_u`$ a $`V_d`$: $`V_u\,(R - d) + V_d\,(u - R)`$. Protože
 $`\frac{R - d}{u - d} = q`$ a $`\frac{u - R}{u - d} = 1 - q`$, vyjde
 
-```math
-\Delta\,S + B = \frac{1}{R}\big(q\,V_u + (1 - q)\,V_d\big).
-```
+$`\displaystyle \Delta\,S + B = \frac{1}{R}\big(q\,V_u + (1 - q)\,V_d\big).`$
 
 Aby $`q`$ bylo opravdu pravděpodobnost (mezi $`0`$ a $`1`$), musí platit $`d < R < u`$. Kdyby třeba
 $`R \ge u`$, akcie by vždycky vydělala méně než banka a prodej akcie nakrátko s uložením peněz by
@@ -573,9 +562,7 @@ $`0\text{,}1`$ Kč? Kolikrát je to za obchodní den (rok má asi $`250`$ obchod
 
 Odchylka je úměrná $`1/\sqrt{N}`$, takže $`N`$ musí vzrůst $`(0\text{,}42/0\text{,}1)^2 \approx 17\text{,}6`$-krát:
 
-```math
-N \approx 17\text{,}6 \cdot 256 \approx 4500\ \text{za rok}, \qquad \frac{4500}{250} = 18\ \text{za den}.
-```
+$`\displaystyle N \approx 17\text{,}6 \cdot 256 \approx 4500\ \text{za rok}, \qquad \frac{4500}{250} = 18\ \text{za den}.`$
 
 Přesnost zajištění se kupuje drahou častostí. Ve skutečnosti stojí každý nákup a prodej akcií
 poplatky, takže banky hledají kompromis. V matematickém modelu ale můžeme přenastavovat

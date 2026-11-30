@@ -389,11 +389,9 @@ $`s_\infty \approx 0\text{,}2032`$.
 
 Z rovnice v oddílu 6.5 s $`s_0 = 1`$, $`i_0 = 0`$ a $`\ln 1 = 0`$:
 
-```math
-s_\infty - \frac{\ln s_\infty}{R_0} = 1
-\qquad\Longrightarrow\qquad
-\ln s_\infty = R_0\,(s_\infty - 1).
-```
+$`\displaystyle s_\infty - \frac{\ln s_\infty}{R_0} = 1`$
+
+$`\displaystyle \Longrightarrow\ \ln s_\infty = R_0\,(s_\infty - 1).`$
 
 Dosazení: $`\ln 0\text{,}2032 \approx -1\text{,}5936`$ a $`2 \cdot (0\text{,}2032 - 1) = -1\text{,}5936`$. Sedí.
 Nemoc tedy prodělá asi $`79\text{,}7\,\%`$ populace, stejně jako v tabulce v oddílu 6.5 (tam bylo
@@ -405,16 +403,13 @@ na začátku nakažených $`0\text{,}1\,\%`$, což výsledek skoro nezmění).
 
 <details><summary>Řešení</summary>
 
-```math
-dV = di + ds - \frac{1}{R_0}\,\frac{ds}{s}.
-```
+$`\displaystyle dV = di + ds - \frac{1}{R_0}\,\frac{ds}{s}.`$
 
 Dosadíme $`ds = -\beta s i\,dt`$ a $`di = (\beta s i - \gamma i)\,dt`$:
 
-```math
-dV = (\beta s i - \gamma i - \beta s i)\,dt - \frac{\gamma}{\beta}\cdot\frac{-\beta s i}{s}\,dt
-= -\gamma i\,dt + \gamma i\,dt = 0.
-```
+$`\displaystyle dV = (\beta s i - \gamma i - \beta s i)\,dt - \frac{\gamma}{\beta}\cdot\frac{-\beta s i}{s}\,dt`$
+
+$`\displaystyle = -\gamma i\,dt + \gamma i\,dt = 0.`$
 
 </details>
 
@@ -432,9 +427,7 @@ a) Práh je $`1 - 1/4 = 75\,\%`$, takže $`60\,\%`$ nestačí. $`R_0\,s_0 = 4 \c
 
 b) Se $`s_0 = 0\text{,}4`$ a $`i_0 = 0`$:
 
-```math
-i_{\max} = 0\text{,}4 - \frac{1 + \ln 1\text{,}6}{4} \approx 0\text{,}4 - \frac{1\text{,}470}{4} \approx 3\text{,}25\,\%.
-```
+$`\displaystyle i_{\max} = 0\text{,}4 - \frac{1 + \ln 1\text{,}6}{4} \approx 0\text{,}4 - \frac{1\text{,}470}{4} \approx 3\text{,}25\,\%.`$
 
 c) Program ukáže $`3\text{,}31\,\%`$. Rozdíl je v tom, že program začíná s $`i_0 = 0\text{,}1\,\%`$
 nemocných. Součet $`i_0 + s_0 = 0\text{,}4`$ je stejný jako v odhadu, ale vnímavých je jen
@@ -467,9 +460,7 @@ Na začátku roste $`i`$ jako $`e^{(\beta - \gamma)t}`$ s dobou zdvojení $`\ln 
 takže $`\beta - \gamma = \ln 2 / 3 \approx 0\text{,}231`$ za den. Dále $`\gamma = 1/7 \approx 0\text{,}143`$.
 Tedy $`\beta \approx 0\text{,}374`$ a
 
-```math
-R_0 = \frac{\beta}{\gamma} \approx 0\text{,}374 \cdot 7 \approx 2\text{,}62.
-```
+$`\displaystyle R_0 = \frac{\beta}{\gamma} \approx 0\text{,}374 \cdot 7 \approx 2\text{,}62.`$
 
 Přesně takhle se $`R_0`$ odhaduje na začátku skutečných epidemií: z rychlosti růstu a z doby,
 po kterou je člověk nakažlivý.

@@ -277,15 +277,11 @@ Pak najdi řešení rovnice $`dy/dt = 0\text{,}5\,y`$ s počáteční podmínkou
 
 Podle řetízkového pravidla je
 
-```math
-\frac{dy}{dt} = C \cdot k\,e^{kt} = k \cdot C\,e^{kt} = k\,y.
-```
+$`\displaystyle \frac{dy}{dt} = C \cdot k\,e^{kt} = k \cdot C\,e^{kt} = k\,y.`$
 
 Pro $`k = 0\text{,}5`$ a $`y(0) = 3`$: $`y(0) = C\,e^0 = C`$, takže $`C = 3`$ a $`y = 3\,e^{0\text{,}5 t}`$.
 
-```math
-y(2) = 3\,e^{0\text{,}5 \cdot 2} = 3e \approx 8\text{,}15.
-```
+$`\displaystyle y(2) = 3\,e^{0\text{,}5 \cdot 2} = 3e \approx 8\text{,}15.`$
 
 </details>
 
@@ -301,9 +297,7 @@ c) Ve kterém bodě má řešení z části a) minimum?
 
 Derivace: $`\dfrac{dy}{dt} = 1 - C\,e^{-t}`$. Pravá strana:
 
-```math
-t - y = t - \left(t - 1 + C\,e^{-t}\right) = 1 - C\,e^{-t}.
-```
+$`\displaystyle t - y = t - \left(t - 1 + C\,e^{-t}\right) = 1 - C\,e^{-t}.`$
 
 Obě strany se rovnají, takže je to řešení.
 
@@ -352,9 +346,7 @@ $`dy/dt = 0\text{,}05 \cdot 1000 = 50`$ Kč za rok, při 2000 Kč je to 100 Kč 
 
 b) Řešení s $`y(0) = 1000`$ je $`y = 1000\,e^{0\text{,}05 t}`$, takže
 
-```math
-y(10) = 1000\,e^{0\text{,}5} \approx 1648\text{,}72\ \text{Kč}.
-```
+$`\displaystyle y(10) = 1000\,e^{0\text{,}5} \approx 1648\text{,}72\ \text{Kč}.`$
 
 Kdyby účet rostl pořád jen o 50 Kč ročně, měl bys 1500 Kč. Těch 148,72 Kč navíc je „úrok
 z úroků“, protože rychlost přírůstku roste s rostoucím zůstatkem.
@@ -370,9 +362,7 @@ Hledáme funkce, jejichž derivace je $`t`$. Jednou z nich je $`t^2/2`$, protož
 $`\frac{d}{dt}\left(t^2/2\right) = t`$. Přičtením konstanty se derivace nezmění, takže řešením je
 každá funkce
 
-```math
-y = \frac{t^2}{2} + C.
-```
+$`\displaystyle y = \frac{t^2}{2} + C.`$
 
 (Že jiná řešení nejsou, uvidíme v lekci 2.) Různá $`C`$ jen posouvají parabolu nahoru a dolů,
 proto řešení vypadají stejně. Pravá strana tu nezávisí na $`y`$, takže sklon v daném čase je

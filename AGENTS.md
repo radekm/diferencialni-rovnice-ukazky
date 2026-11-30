@@ -113,6 +113,10 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 - Blok ` ```math ` nesmí být odsazený v odrážce seznamu: GitHub ho tam nevykreslí a ukáže
   ho jako kód. V seznamu se vzorec píše inline ($`\dfrac{dT}{dt} = \ldots`$), nebo se seznam
   ukončí a blok stojí samostatně. Hlídá to test `guide_check`.
+- Uvnitř `<details>` (řešení otázek a cvičení) GitHub blok ` ```math ` nevykreslí a ukáže ho jako
+  kód; nefunguje tam ani `$$`. Samostatný vzorec se v řešení píše jako vlastní odstavec
+  `` $`\displaystyle …`$ `` (celý na jednom řádku), delší výpočet jako několik takových odstavců
+  pod sebou. Hlídá to test `guide_check`.
 - GitHub nepovoluje makro `\operatorname`. Názvy funkcí a operátorů se píšou přes `\mathrm`
   (`\mathrm{Var}[X]`, `\mathrm{arctg}`).
 - Jeden soubor na lekci: `guide/NN-nazev-bez-diakritiky.md`. Obsah je v `guide/README.md`.

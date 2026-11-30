@@ -419,21 +419,15 @@ zahodíme).
 
 Roznásob $`(x + dx)^3`$ (třeba jako $`(x + dx)^2 (x + dx)`$):
 
-```math
-(x + dx)^3 = x^3 + 3x^2\,dx + 3x\,(dx)^2 + (dx)^3.
-```
+$`\displaystyle (x + dx)^3 = x^3 + 3x^2\,dx + 3x\,(dx)^2 + (dx)^3.`$
 
 Pak
 
-```math
-d(x^3) = (x + dx)^3 - x^3 = 3x^2\,dx + 3x\,(dx)^2 + (dx)^3 = 3x^2\,dx,
-```
+$`\displaystyle d(x^3) = (x + dx)^3 - x^3 = 3x^2\,dx + 3x\,(dx)^2 + (dx)^3 = 3x^2\,dx,`$
 
 protože $`3x\,(dx)^2`$ je druhého řádu a $`(dx)^3`$ třetího. Derivace je
 
-```math
-\frac{d(x^3)}{dx} = \frac{3x^2\,dx}{dx} = 3x^2.
-```
+$`\displaystyle \frac{d(x^3)}{dx} = \frac{3x^2\,dx}{dx} = 3x^2.`$
 
 </details>
 
@@ -441,19 +435,15 @@ protože $`3x\,(dx)^2`$ je druhého řádu a $`(dx)^3`$ třetího. Derivace je
 
 <details><summary>Řešení</summary>
 
-```math
-dy = \frac{1}{x + dx} - \frac{1}{x} = \frac{x - (x + dx)}{x(x + dx)} = \frac{-dx}{x^2 + x\,dx}.
-```
+$`\displaystyle dy = \frac{1}{x + dx} - \frac{1}{x} = \frac{x - (x + dx)}{x(x + dx)} = \frac{-dx}{x^2 + x\,dx}.`$
 
 Ve jmenovateli je $`x^2 + x\,dx`$. To je obyčejné číslo $`x^2`$ plus infinitezimál, a dělit
 číslem nekonečně blízkým $`x^2`$ je pro mikroskop totéž jako dělit $`x^2`$. (Rozdíl, který tím
 vznikne, je druhého řádu; zkus si to rozmyslet.) Takže
 
-```math
-dy = -\frac{dx}{x^2},
-\qquad
-\frac{dy}{dx} = -\frac{1}{x^2}.
-```
+$`\displaystyle dy = -\frac{dx}{x^2},`$
+
+$`\displaystyle \frac{dy}{dx} = -\frac{1}{x^2}.`$
 
 To sedí s pravidlem $`\frac{d}{dx} x^n = n x^{n-1}`$ pro $`n = -1`$.
 
@@ -465,13 +455,9 @@ To sedí s pravidlem $`\frac{d}{dx} x^n = n x^{n-1}`$ pro $`n = -1`$.
 
 S $`u = x^2`$ a $`v = e^x`$ je $`du = 2x\,dx`$ a $`dv = e^x\,dx`$, takže
 
-```math
-dy = u\,dv + v\,du = x^2 e^x\,dx + e^x \cdot 2x\,dx = (x^2 + 2x)\,e^x\,dx,
-```
+$`\displaystyle dy = u\,dv + v\,du = x^2 e^x\,dx + e^x \cdot 2x\,dx = (x^2 + 2x)\,e^x\,dx,`$
 
-```math
-\frac{dy}{dx} = (x^2 + 2x)\,e^x.
-```
+$`\displaystyle \frac{dy}{dx} = (x^2 + 2x)\,e^x.`$
 
 </details>
 
@@ -484,21 +470,18 @@ spočítej na kalkulačce $`\left(1 + \frac{0\text{,}05}{12}\right)^{12}`$ a por
 
 Pro $`x > 0`$: když je $`n`$ velké, je velké i $`m = n/x`$. Pak
 
-```math
-\left(1 + \frac{x}{n}\right)^n = \left(1 + \frac{1}{m}\right)^{m x}
-= \left[\left(1 + \frac{1}{m}\right)^{m}\right]^x \approx e^x.
-```
+$`\displaystyle \left(1 + \frac{x}{n}\right)^n = \left(1 + \frac{1}{m}\right)^{m x}`$
+
+$`\displaystyle = \left[\left(1 + \frac{1}{m}\right)^{m}\right]^x \approx e^x.`$
 
 (Pro $`x < 0`$ funguje stejný postup, jen je $`m`$ velké záporné číslo. I pro takové $`m`$ platí
 $`(1 + 1/m)^m \approx e`$, i když to tu nedokazujeme. Pro $`x = 0`$ jsou obě strany rovny $`1`$.)
 
 Numericky:
 
-```math
-\left(1 + \frac{0\text{,}05}{12}\right)^{12} \approx 1\text{,}051\,162,
-\qquad
-e^{0\text{,}05} \approx 1\text{,}051\,271.
-```
+$`\displaystyle \left(1 + \frac{0\text{,}05}{12}\right)^{12} \approx 1\text{,}051\,162,`$
+
+$`\displaystyle e^{0\text{,}05} \approx 1\text{,}051\,271.`$
 
 Liší se až na čtvrtém desetinném místě, přitom $`n = 12`$ není nijak velké číslo. V lekci 3 uvidíš,
 že tohle jsou přesně úroky při úrokové sazbě 5 % ročně: připisované měsíčně a připisované
@@ -523,17 +506,13 @@ Program ukáže:
 
 Výpočet: podle cvičení 1 (teď s reálným $`\Delta x`$, takže nic nezahazujeme) je
 
-```math
-\Delta y = (1 + \Delta x)^3 - 1 = 3\,\Delta x + 3\,(\Delta x)^2 + (\Delta x)^3.
-```
+$`\displaystyle \Delta y = (1 + \Delta x)^3 - 1 = 3\,\Delta x + 3\,(\Delta x)^2 + (\Delta x)^3.`$
 
 Tečna v bodě $`1`$ má sklon $`3`$, takže předpovídá změnu $`3\,\Delta x`$. Odchylka je
 
-```math
-\Delta y - 3\,\Delta x = 3\,(\Delta x)^2 + (\Delta x)^3,
-\qquad
-\frac{\text{odchylka}}{(\Delta x)^2} = 3 + \Delta x.
-```
+$`\displaystyle \Delta y - 3\,\Delta x = 3\,(\Delta x)^2 + (\Delta x)^3,`$
+
+$`\displaystyle \frac{\text{odchylka}}{(\Delta x)^2} = 3 + \Delta x.`$
 
 Pro malé $`\Delta x`$ se to blíží $`3`$. To je $`\tfrac12 f''(1)`$, protože $`f''(x) = 6x`$ a
 $`\tfrac12 \cdot 6 = 3`$, jak slibuje oddíl 0.7.
@@ -547,9 +526,7 @@ $`\tfrac12 \cdot 6 = 3`$, jak slibuje oddíl 0.7.
 V bodě $`x = 1`$ je hodnota $`e`$ a sklon také $`e`$ (derivace $`e^x`$ je $`e^x`$). Tečna je přímka
 procházející bodem $`(1, e)`$ se sklonem $`e`$:
 
-```math
-y = e + e\,(x - 1) = e\,x.
-```
+$`\displaystyle y = e + e\,(x - 1) = e\,x.`$
 
 Zajímavé je, že prochází počátkem $`(0, 0)`$. Tečna k exponenciále v bodě $`1`$ míří přesně do
 počátku souřadnic. (Ověř si to v programu: $`y = e^x`$, $`x_0 = 1`$, zvětšení $`1\times`$.)
