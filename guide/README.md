@@ -176,7 +176,8 @@ Doplňuje se postupně s každou lekcí.
 | Brownův (Wienerův) pohyb | $`W(t)`$: $`W(0) = 0`$, nezávislé přírůstky, $`W(t+s) - W(t)`$ normální s rozptylem $`s`$ (lekce 11) |
 | $`dW \sim \sqrt{dt}`$ | přírůstek Brownova pohybu za okamžik $`dt`$ má rozptyl $`dt`$, je tedy řádu $`\sqrt{dt}`$; $`(dW)^2`$ má střední hodnotu $`dt`$ (lekce 11) |
 | soběpodobnost | zvětšený kousek vypadá jako celek; u Brownova pohybu čas $`k`$-krát, výška $`\sqrt{k}`$-krát (lekce 11) |
-| drift, volatilita | v $`dX = \mu\,dt + \sigma\,dW`$ je $`\mu`$ průměrná rychlost a $`\sigma`$ síla náhody (lekce 11) |
+| fraktál | útvar, který má v každém zvětšení stejně mnoho detailů, např. cesta Brownova pohybu (lekce 11) |
+| drift, volatilita, šum | v $`dX = \mu\,dt + \sigma\,dW`$ je $`\mu`$ průměrná rychlost (drift) a $`\sigma`$ síla náhody (volatilita); náhodné části $`\sigma\,dW`$ se říká šum (lekce 11) |
 | stochastická DR | diferenciální rovnice s náhodným členem $`dW`$, např. $`dX = \mu\,dt + \sigma\,dW`$ (lekce 11) |
 | Taylorův rozvoj do 2. řádu | $`f(x + dx) = f(x) + f'(x)\,dx + \tfrac12 f''(x)\,(dx)^2`$ pod silnějším mikroskopem (lekce 12) |
 | Itôova násobilka | $`(dt)^2 = 0`$, $`dt\,dW = 0`$, $`(dW)^2 = dt`$ (lekce 12) |

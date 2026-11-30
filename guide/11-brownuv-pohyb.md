@@ -188,7 +188,8 @@ T^* = \left(\frac{\sigma}{\mu}\right)^2.
 ```
 
 **Příklad: akcie.** Představ si akcii, jejíž cena roste v průměru o $`\mu = 8\,\%`$ ročně
-a kolísá s volatilitou $`\sigma = 20\,\%`$ ročně (zhruba jako široký akciový index). Změnu ceny
+a kolísá s volatilitou $`\sigma = 20\,\%`$ ročně (zhruba jako široký akciový index, tedy průměr
+cen mnoha velkých firem). Změnu ceny
 v procentech budeme pro jednoduchost brát jako $`X(t)`$. (Je to přiblížení; přesnější model
 přijde v lekci 12.) Burza je otevřená asi $`250`$ dní v roce, takže jeden obchodní den je
 $`T = 1/250`$ roku.
@@ -260,7 +261,7 @@ V programu vyber lekci **11. Brownův pohyb**. Nahoře přepínáš mezi režimy
 
 ![2000 náhodných procházek po 100 krocích](img/l11-prochazky.png)
 
-Barevné lomené čáry je prvních třicet chodců. Červené čárkované čáry jsou $`\pm\sqrt{n}`$,
+Barevné lomené čáry jsou cesty prvních třiceti chodců. Červené čárkované čáry jsou $`\pm\sqrt{n}`$,
 tečkované $`\pm 2\sqrt{n}`$: ležaté paraboly, mezi kterými je většina chodců. Vpravo je otočený
 histogram poloh po stém kroku a normální hustota s rozptylem $`100`$. Simulace dala průměrnou
 polohu $`-0\text{,}054`$, rozptyl $`103\text{,}1`$ a $`7\text{,}20\,\%`$ chodců skončilo přesně v nule (teorie $`0`$,
@@ -297,7 +298,7 @@ $`[0, 1]`$ (spočítaná s $`262\,144`$ kroky), vpravo hladká funkce.
 
 ![Cesta Brownova pohybu a hladká funkce bez zvětšení](img/l11-mikroskop-1.png)
 
-V tabulce je součet čtverců přírůstků přes celou cestu: $`1`$, přesně délka intervalu.
+V tabulce je součet čtverců přírůstků přes celou cestu: po zaokrouhlení $`1`$, tedy délka intervalu.
 
 **6. Zvětšení s odmocninou.** Posuň zvětšení na $`256\times`$. Zaškrtnuté je *svisle zvětšit jen
 √-krát*, takže svisle je zvětšení $`16\times`$.
@@ -507,9 +508,10 @@ Z $`\sqrt{2Dt} = 1`$ cm je
 t = \frac{1}{2D} = \frac{1}{2 \cdot 5\text{,}2 \cdot 10^{-6}} \approx 96\,000\ \text{s} \approx 27\ \text{hodin}.
 ```
 
-Na $`2`$ cm by to bylo čtyřikrát déle, skoro pět dní. Náhodný pohyb je na velké vzdálenosti
+Na $`2`$ cm by to bylo čtyřikrát déle, asi čtyři a půl dne. Náhodný pohyb je na velké vzdálenosti
 beznadějně pomalý, protože vzdálenost roste jen jako $`\sqrt{t}`$. Proto čaj mícháme. (Ve
-skutečnosti trochu pomáhá i proudění teplé vody, takže to neumíchaný čaj nevzdá úplně.)
+skutečnosti cukr roznáší i proudění, které v hrnku vzniká samo, když se voda u stěn ochlazuje.
+Neumíchaný čaj se proto osladí rychleji než za den, ale pořád pomalu.)
 
 </details>
 
