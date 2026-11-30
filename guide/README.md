@@ -189,18 +189,21 @@ Doplňuje se postupně s každou lekcí.
 | medián | hodnota, pod kterou skončí polovina výsledků (lekce 12) |
 | logaritmicko-normální rozdělení | rozdělení veličiny, jejíž logaritmus je normální; má ho cena v geometrickém Brownově pohybu (lekce 12) |
 | Eulerova–Maruyamova metoda | $`X_{k+1} = X_k + a\,\Delta t + b\,\Delta W_k`$, $`\Delta W_k = \sqrt{\Delta t}\,Z_k`$; řád $`\tfrac12`$ (lekce 12) |
+| dividenda | část zisku firmy vyplácená akcionářům; v učebnici počítáme s akciemi bez dividend (lekce 13) |
 | bezriziková sazba | úrok $`r`$ z peněz, které se vrátí s jistotou; $`K`$ za dobu $`T`$ má dnes hodnotu $`K\,e^{-rT}`$ (lekce 13) |
 | kupní opce | právo koupit akcii v den splatnosti za realizační cenu $`K`$; výplata $`\max(S(T) - K, 0)`$ (lekce 13) |
 | prodejní opce | právo prodat akcii v den splatnosti za $`K`$; výplata $`\max(K - S(T), 0)`$ (lekce 13) |
 | realizační cena, splatnost | cena $`K`$, za kterou opce dovoluje koupit nebo prodat, a den $`T`$, kdy se uplatňuje (lekce 13) |
 | prémie | cena opce, kterou kupující platí předem (lekce 13) |
 | výplata, zisk | co opce v den splatnosti vyplatí; zisk je výplata minus prémie (lekce 13) |
+| v penězích, na penězích | opce v penězích by při dnešní ceně akcie něco vyplatila (kupní: $`S > K`$); na penězích je, když $`S = K`$ (lekce 13) |
+| páka | opce zesiluje pohyby akcie: malá prémie, velká procentní změna (lekce 13) |
 | evropská, americká opce | evropskou jde uplatnit jen v den splatnosti, americkou kdykoli do něj (lekce 13) |
 | portfolio | všechno, co investor drží: akcie, opce, peníze v bance (i záporné = půjčka) (lekce 13) |
 | prodej nakrátko | prodej půjčené akcie, kterou později koupíš zpět a vrátíš (lekce 13) |
 | arbitráž | obchod, který nic nestojí, nikdy neprodělá a někdy vydělá; na trhu není (lekce 13) |
 | parita kupní a prodejní opce | $`C - P = S_0 - K\,e^{-rT}`$ (lekce 13) |
-| replikace | poskládání výplaty opce z akcií a peněz v bance; cena opce je cena této skládačky (lekce 13) |
+| replikace, replikující portfolio | poskládání výplaty opce z akcií a peněz v bance; cena opce je cena této skládačky (lekce 13) |
 | delta | počet akcií v replikujícím portfoliu, citlivost hodnoty opce na cenu akcie: $`\Delta V/\Delta S`$ (lekce 13) |
 | rizikově neutrální pravděpodobnost | $`q = (e^{r\,\Delta t} - d)/(u - d)`$; s ní je cena opce diskontovaná střední hodnota výplaty (lekce 13) |
 | binomický strom | model, kde cena za krok vzroste $`u = e^{\sigma\sqrt{\Delta t}}`$-krát nebo klesne $`d = 1/u`$-krát; oceňuje se od konce (lekce 13) |

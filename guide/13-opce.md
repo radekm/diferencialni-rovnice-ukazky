@@ -45,13 +45,13 @@ $`100\,e^{-0\text{,}04} = 96\text{,}08`$ Kč.
 > jednu akcii za předem dohodnutou **realizační cenu** $`K`$. **Prodejní opce** je právo akcii
 > v den splatnosti za cenu $`K`$ prodat.
 
-Každodenní příklad: zálohu na byt. Zaplatíš majiteli $`10\,000`$ Kč za to, že ti byt do konce roku
+Každodenní příklad: záloha na byt. Zaplatíš majiteli $`10\,000`$ Kč za to, že ti byt do konce roku
 podrží za $`3`$ miliony. Když ceny bytů vyletí, byt za $`3`$ miliony koupíš a vyděláš. Když spadnou,
 nekoupíš ho, a přijdeš jen o zálohu. Záloha je **prémie** (cena opce), $`3`$ miliony realizační
 cena. Prodejní opce je zase jako pojištění: zaručuje, že akcii prodáš aspoň za $`K`$, i kdyby
 její cena spadla.
 
-**Výplata.** Co má kupní opce v den splatnosti cenu? Když akcie stojí $`S(T) > K`$, uplatníš právo:
+**Výplata.** Jakou hodnotu má kupní opce v den splatnosti? Když akcie stojí $`S(T) > K`$, uplatníš právo:
 koupíš za $`K`$ akcii, která má cenu $`S(T)`$, a máš $`S(T) - K`$. Když $`S(T) \le K`$, právo
 neuplatníš a nemáš nic. Podobně pro prodejní opci:
 
@@ -63,7 +63,8 @@ neuplatníš a nemáš nic. Podobně pro prodejní opci:
 
 Graf výplaty je lomená čára: vodorovná nula a pak přímka se sklonem $`1`$ (u prodejní opce $`-1`$)
 začínající v realizační ceně. Zalomení v bodě $`K`$ je to, co dělá opce zajímavými, a jak uvidíme,
-i obtížnými.
+i obtížnými. Obchodníci říkají, že opce je **v penězích**, když by při dnešní ceně akcie něco
+vyplatila (u kupní $`S > K`$), a **na penězích**, když $`S = K`$.
 
 **Zisk** je výplata minus zaplacená prémie. Kupující kupní opce s $`K = 100`$, která stojí $`9\text{,}92`$
 Kč (za chvíli uvidíme proč), vydělá, jen když akcie za rok překoná $`109\text{,}92`$. Ztratit může
@@ -81,8 +82,10 @@ uplatnit kdykoli do splatnosti. Pro nás budou všechny opce evropské.)
 **Historická poznámka.** Podle Aristotela si filozof Thalés z Mílétu kdysi předpověděl bohatou
 úrodu oliv a už v zimě si za malou zálohu zamluvil všechny lisy na olivy v okolí. Když přišla
 sklizeň, pronajímal je za vysokou cenu. Zamluvení lisu bylo vlastně kupní opcí. V Nizozemsku se
-ve 30. letech 17. století za tulipánové horečky obchodovalo s právy na koupi cibulek. Opravdový
-burzovní obchod s opcemi ale začal až v dubnu 1973, kdy se otevřela Chicagská opční burza (CBOE).
+ve 30. letech 17. století za tulipánové horečky obchodovalo s právy na koupi cibulek. Opce se pak
+obchodovaly v Amsterdamu i v Londýně, ale každá byla vlastní smlouvou dvou stran. Obchod
+se standardizovanými opcemi na burze začal až v dubnu 1973, kdy se otevřela Chicagská opční burza
+(CBOE).
 Ve stejném roce vyšel Black–Scholesův článek, a během pár let počítali obchodníci ceny opcí
 na kapesních kalkulačkách přímo podle něj.
 
@@ -148,7 +151,8 @@ poskládat z $`\Delta`$ akcií a $`B`$ korun v bance. Portfolio musí v obou př
 
 Odečtením rovnic $`30\,\Delta = 20`$, tedy $`\Delta = 2/3`$, a dosazením $`B = -60`$. Portfolio „$`\tfrac23`$ akcie
 a půjčka $`60`$ Kč“ vyplatí v obou případech přesně to, co opce: $`\tfrac23 \cdot 120 - 60 = 20`$
-a $`\tfrac23 \cdot 90 - 60 = 0`$. Dnes stojí $`\tfrac23 \cdot 100 - 60 = 6\text{,}67`$ Kč. A protože opce a portfolio
+a $`\tfrac23 \cdot 90 - 60 = 0`$. Takovému portfoliu se říká **replikující** (napodobuje opci). Dnes
+stojí $`\tfrac23 \cdot 100 - 60 = 6\text{,}67`$ Kč. A protože opce a portfolio
 vyplácejí vždycky totéž, musí podle pravidla o arbitráži i opce stát
 
 ```math
@@ -168,8 +172,7 @@ se z ní pod mikroskopem stane parciální derivace $`\partial V/\partial S`$.
 že akcie stoupne s pravděpodobností $`60\,\%`$. Pak je střední hodnota výplaty $`0\text{,}6 \cdot 20 = 12`$ Kč,
 skoro dvakrát víc než $`6\text{,}67`$. Kdyby se ale opce prodávala za $`12`$, prodal bys ji, za $`6\text{,}67`$
 si poskládal portfolio, které přesně pokryje, co budeš kupci dlužit, a $`5\text{,}33`$ Kč ti zůstane, ať se
-stane cokoli. Arbitráž. Cenu
-opce určuje cena skládačky, ne pravděpodobnost. Na odhadu budoucnosti se lidé neshodnou,
+stane cokoli. Arbitráž. Cenu opce určuje cena skládačky, ne pravděpodobnost. Na odhadu budoucnosti se lidé neshodnou,
 na ceně akcie a úroku ano.
 
 **Rizikově neutrální pravděpodobnost.** Cenu jde přesto zapsat jako střední hodnotu, jen s jinou,
@@ -248,7 +251,9 @@ opce, takže na konci přesně pokryje výplatu, ať akcie šla kudykoli. Tomu s
 
 Skutečná cena se ale nepohybuje po stromu. Mění se pořád a banka nemůže přenastavovat v každém
 okamžiku. Představme si, že přenastavuje $`N`$-krát za rok a deltu si v daném okamžiku přečte z jemného
-stromu (s $`512`$ kroky). Mezi přenastaveními drží pevný počet akcií, a to je zdroj chyby.
+stromu (s $`512`$ kroky). Mezi přenastaveními drží pevný počet akcií, a to je zdroj chyby. (O počtu akcií rozhoduje vždy
+na začátku úseku, dřív, než se cena pohne. Je to přesně Itôovo „rozhodování před hodem mincí“
+z oddílu 12.6.)
 
 **Proč chyba vzniká.** Hodnota kupní opce je proti ceně akcie **prohnutá** jako dolík (výplata
 je lomená čára a před splatností se zalomení zaoblí). Delta je sklon tečny. Portfolio s pevným
