@@ -128,7 +128,7 @@ Který člen je jak velký? $`dW`$ je typicky $`\sqrt{dt}`$, takže:
 
 Co tedy pravidlo „zahazujeme vyšší řády“ doopravdy říká? Diferenciály nakonec vždycky
 sčítáme přes nějaký interval, například od $`0`$ do $`t`$. To je $`n = t/dt`$ kousků, nekonečně mnoho.
-Když je každý kousek řádu $`dt^p`$, je jejich součet zhruba $`\frac{t}{dt}\,dt^p = t\,dt^{\,p-1}`$:
+Když je každý kousek řádu $`(dt)^p`$, je jejich součet zhruba $`\frac{t}{dt}\,(dt)^p = t\,(dt)^{p-1}`$:
 
 - pro $`p > 1`$ je to infinitezimál, **v součtu z toho nezbude nic** a smíme to zahodit hned,
 - pro $`p = 1`$ zbude konečné číslo, třeba $`\int_0^t f(s)\,ds`$,
@@ -139,7 +139,7 @@ Brownova pohybu mají $`p = 1`$ a zůstanou. (A $`dW`$ s řádem $`\tfrac12`$? S
 nekonečný, to je jen jiný způsob, jak říct, že Brownův pohyb nemá derivaci. Součet $`dW`$ se
 znaménky je ale konečný, je to $`W(t)`$, protože kladné a záporné kousky se z velké části vyruší.)
 
-## 12.3 $`(dW)^2 = dt`$
+## 12.3 Itôova násobilka
 
 Zbývá zjistit, **čemu** se $`(dW)^2`$ rovná. Je to náhodné číslo, střední hodnotu má $`dt`$. Ukážeme,
 že ve výpočtech smíme rovnou psát $`dt`$, jako by náhodné nebylo.
@@ -148,8 +148,7 @@ Rozděl interval $`[0, t]`$ na $`n`$ kroků délky $`\Delta t = t/n`$. Každý p
 se standardně normálním $`Z`$, takže $`(\Delta W)^2 = \Delta t\,Z^2`$. O $`Z^2`$ víme:
 
 - $`E[Z^2] = \mathrm{Var}[Z] = 1`$,
-- $`\mathrm{Var}[Z^2] = E[Z^4] - (E[Z^2])^2 = 3 - 1 = 2`$. (Že $`E[Z^4] = 3`$, se pro normální rozdělení
-  dá spočítat; program to ověřuje simulací.)
+- $`\mathrm{Var}[Z^2] = E[Z^4] - (E[Z^2])^2 = 3 - 1 = 2`$. (Že $`E[Z^4] = 3`$, spočítáš ve cvičení 7.)
 
 Součet $`(\Delta W)^2`$ přes všech $`n`$ kroků je součet $`n`$ nezávislých veličin. Podle lekce 10 se
 sčítají střední hodnoty i rozptyly:
@@ -169,8 +168,25 @@ přestane být součet náhodný:
 \int_0^t (dW)^2 = t = \int_0^t dt.
 ```
 
-Kdekoli se tedy $`(dW)^2`$ nakonec sčítá, chová se přesně jako $`dt`$. Jednotlivý čtverec kolísá, ale
-v součtu se kolísání vyruší. Zapisujeme to krátce:
+**A co vážený součet?** V Itôově lemmatu (oddíl 12.4) se nebude sčítat samotné $`(dW)^2`$, ale
+$`(dW)^2`$ násobené nějakou funkcí, třeba $`f''(W)`$. Platí i tam, že smíme psát $`dt`$? Podívej se
+na rozdíl, kterého se tím dopustíme:
+
+```math
+\sum_k g_k\,\big((\Delta W_k)^2 - \Delta t\big),
+```
+
+kde $`g_k`$ je váha na **začátku** $`k`$-tého kroku. Závorka má průměr nula a rozptyl $`2\,(\Delta t)^2`$
+a nový přírůstek $`\Delta W_k`$ nezávisí na ničem, co se stalo před ním, tedy ani na $`g_k`$. Každý
+člen součtu má proto průměr nula a rozptyl $`2\,E[g_k^2]\,(\Delta t)^2`$. Smíšený součin dvou různých
+členů má průměr nula, protože pozdější závorka má průměr nula a na všem dřívějším nezávisí (stejný
+trik jako u věty o rozptylu součtu v lekci 10). Rozptyly se tedy sčítají a celkem dají $`n`$ kousků
+velikosti řádu $`(\Delta t)^2`$, tedy řádu $`t\,\Delta t`$. Se zjemňováním kroku rozptyl mizí a s ním i celý
+rozdíl. Vážený součet $`(\Delta W)^2`$ se tak blíží váženému součtu $`\Delta t`$, tedy integrálu
+$`\int_0^t g\,ds`$.
+
+Kdekoli se tedy $`(dW)^2`$ nakonec sčítá, i s vahou, chová se přesně jako $`dt`$. Jednotlivý čtverec
+kolísá, ale v součtu se kolísání vyruší. Zapisujeme to krátce:
 
 > **Pravidlo (Itôova násobilka).** Při počítání s diferenciály platí
 >
@@ -442,7 +458,7 @@ Program spočítá $`10\,000`$ cest přesného řešení po $`250`$ krocích (je
 
 ![Cesty akcie s μ = 8 % a σ = 20 % za rok](img/l12-cesty.png)
 
-Barevné čáry je prvních třicet cest. Plná černá čára je medián $`S_0\,e^{(\mu - \sigma^2/2)t}`$, čárkovaná
+Barevné čáry jsou prvních třicet cest. Plná černá čára je medián $`S_0\,e^{(\mu - \sigma^2/2)t}`$, čárkovaná
 střední hodnota $`S_0\,e^{\mu t}`$. Mezi červenými čárkovanými čarami skončí $`95\,\%`$ cest. Vpravo je
 otočený histogram ceny na konci a logaritmicko-normální hustota. Za rok se medián a průměr skoro
 neliší ($`106\text{,}18`$ a $`108\text{,}33`$), simulace dala $`106\text{,}13`$ a $`108\text{,}53`$. Se ztrátou skončilo
@@ -505,9 +521,9 @@ $`1`$ přes $`1000`$ cest (obě osy logaritmicky): s $`8`$ kroky $`5\text{,}11`$
 ![Euler–Maruyama s 512 kroky](img/l12-euler-512.png)
 
 Oranžová čára skoro splývá s modrou, metoda dala $`71\text{,}64`$. Průměrná chyba klesla na $`0\text{,}673`$:
-při $`64`$krát jemnějším kroku jen asi $`7\text{,}6`$krát, blízko $`\sqrt{64} = 8`$. Oranžové body vpravo leží
+při $`64`$-krát jemnějším kroku jen asi $`7\text{,}6`$-krát, blízko $`\sqrt{64} = 8`$. Oranžové body vpravo leží
 na přímce rovnoběžné s šedou přímkou se sklonem $`-\tfrac12`$: řád $`\tfrac12`$. Fialová čárkovaná
-čára „řešení“ bez opravy stojí na $`14\text{,}33`$ a s jemnějším krokem se nezlepší, protože to není
+čára vpravo, průměrná chyba „řešení“ bez opravy, stojí na $`14\text{,}33`$ a s jemnějším krokem se nezlepší, protože to není
 nepřesné řešení, ale řešení jiné rovnice.
 
 ## Kontrolní otázky
@@ -724,6 +740,50 @@ Bez opravy by vyšlo $`100\,e^{0\text{,}04 + 0\text{,}05} = 100\,e^{0\text{,}09}
 řešení liší o $`0\text{,}31`$. Hlavní důvod: metoda si podle oddílu 12.6 „vyrobí“ opravu
 $`-\tfrac12\sigma^2 \sum (\Delta W)^2`$, a součet čtverců je tu jen $`0\text{,}25 + 0\text{,}0625 = 0\text{,}3125`$ místo
 $`T = 0\text{,}5`$. Se dvěma kroky má součet $`(\Delta W)^2`$ ještě daleko k délce intervalu.
+
+</details>
+
+**7. Čtvrtá mocnina.** V oddílu 12.3 jsme potřebovali, že standardně normální $`Z`$ má $`E[Z^4] = 3`$.
+
+a) Hoď $`n`$ mincemi $`\pm 1`$ a označ součet $`S = X_1 + X_2 + \cdots + X_n`$. Ukaž, že
+$`E[S^4] = 3n^2 - 2n`$. (Návod: roznásob $`S^4`$ na součet součinů $`X_i X_j X_k X_l`$ a rozmysli si, které
+z nich mají nenulovou střední hodnotu.) Proč z toho plyne $`E[Z^4] = 3`$?
+
+b) Spočítej Itôovým lemmatem $`d(W^4)`$ a z toho $`E[W(t)^4]`$. Souhlasí to s částí a)?
+
+<details><summary>Řešení</summary>
+
+a) Roznásobením vznikne $`n^4`$ součinů $`X_i X_j X_k X_l`$ (každý z indexů od $`1`$ do $`n`$). Mince jsou
+nezávislé a mají průměr nula. Objeví-li se v součinu některý index **jen jednou**, je průměr součinu
+nula: ten činitel je nezávislý na ostatních, průměr součinu je součin průměrů (jako u věty o rozptylu
+součtu v lekci 10) a $`E[X_i] = 0`$. Nenulové jsou jen dva druhy:
+
+- všechny čtyři indexy stejné: $`X_i^4 = 1`$, takových součinů je $`n`$,
+- dva různé indexy, každý dvakrát: $`X_i^2 X_j^2 = 1`$. Dvojice pozic jdou spárovat třemi způsoby
+  (první s druhou, první se třetí, první se čtvrtou) a pro dvojici různých indexů je $`n\,(n - 1)`$
+  možností, celkem $`3n\,(n - 1)`$.
+
+Tedy $`E[S^4] = n + 3n\,(n - 1) = 3n^2 - 2n`$. (Ověř si na tabulce ze cvičení 1 lekce 11: pro $`n = 4`$
+je $`E[S^4] = (256 + 4 \cdot 16 + 0 + 4 \cdot 16 + 256)/16 = 40 = 3 \cdot 16 - 8`$.)
+
+Podle centrální limitní věty má $`S/\sqrt{n}`$ pro velké $`n`$ skoro standardně normální rozdělení a
+
+```math
+E\left[\left(\frac{S}{\sqrt n}\right)^4\right] = \frac{3n^2 - 2n}{n^2} = 3 - \frac2n,
+```
+
+což se pro velké $`n`$ blíží $`3`$. Proto $`E[Z^4] = 3`$.
+
+b) Pro $`f = x^4`$ je $`f' = 4x^3`$, $`f'' = 12x^2`$, a pro $`X = W`$ je $`a = 0`$, $`b = 1`$:
+
+```math
+d(W^4) = 4W^3\,dW + \tfrac12 \cdot 12\,W^2\,dt = 4W^3\,dW + 6W^2\,dt.
+```
+
+Střední hodnota prvního členu je nula. Pro $`m(t) = E[W(t)^4]`$ tedy $`dm/dt = 6\,E[W(t)^2] = 6t`$
+s $`m(0) = 0`$, takže $`m(t) = 3t^2`$. Protože $`W(t) = \sqrt{t}\,Z`$, je $`E[W(t)^4] = t^2\,E[Z^4]`$, a tedy
+$`E[Z^4] = 3`$. Souhlasí. Je to ale spíš kontrola, že do sebe všechno zapadá: Itôovo lemma samo stojí
+na $`(dW)^2 = dt`$, a k tomu jsme $`E[Z^4] = 3`$ potřebovali. Poctivý výpočet je ten v části a).
 
 </details>
 

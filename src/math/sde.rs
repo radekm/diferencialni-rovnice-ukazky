@@ -458,5 +458,21 @@ mod tests {
         // Řád ½: dvakrát víc kroků zmenší chybu √2-krát, tedy o 29 %; 64krát víc kroků 7,6krát.
         assert!(close(1.0 - 0.5f64.sqrt(), 0.29, 5e-3));
         assert!(close(5.111 / 0.673, 7.6, 0.05));
+        // Čtvrtá mocnina: součet n mincí má E[S⁴] = 3n² − 2n (pro n = 4 je to 40), takže
+        // E[(S/√n)⁴] = 3 − 2/n → 3; normální čísla z generátoru mají E[Z⁴] ≈ 3.
+        for n in [4, 10, 100] {
+            let fourth: f64 = stats::exact_sum_distribution(stats::Experiment::Coin, n)
+                .unwrap()
+                .iter()
+                .map(|&(s, p)| (s as f64).powi(4) * p)
+                .sum();
+            let n = n as f64;
+            assert!(close(fourth, 3.0 * n * n - 2.0 * n, 1e-6));
+        }
+        let mut rng = Rng::new(4);
+        let fourth: Vec<f64> = (0..200_000)
+            .map(|_| rng.standard_normal().powi(4))
+            .collect();
+        assert!(close(stats::mean(&fourth), 3.0, 0.05));
     }
 }
