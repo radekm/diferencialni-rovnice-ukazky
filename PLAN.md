@@ -233,20 +233,23 @@ Praktické zkušenosti z lekcí 0–14, aby je další práce nemusela objevovat
   jako graf cest.
 - **Čas animace a krok:** `floor(t/Δt)` potřebuje malou rezervu (`+1e-9`), jinak 3/0,15
   vyjde jako 19 kroků.
-- **Kontrola celé učebnice** (listopad 2026, po dokončení všech lekcí) probíhá ve třech částech:
-  README a lekce 0–4 (hotovo), 5–9 (hotovo), 10–14. Kontroluje se matematika (přepočítat i kroky
-  „ověř si“), čísla a screenshoty proti programu, zápis pro GitHub, návaznost a odkazy, slovníček,
-  jazyk a historické poznámky. Opravy se commitují po lekcích. Nové kontroly v `guide_check`:
-  části úloh „a) … b) …“ musí být oddělené prázdným řádkem, jinak je GitHub slije do jednoho
-  odstavce; v bloku ```math nesmí být vzorec `$…$` uvnitř `\text{…}`. V lekcích 5–9 byly
-  typické nálezy: nepřesné vysvětlení „proč nekonečně mnoho chyb druhého řádu nevadí“ (doplněno
-  v 5.3 a 8.1), překlepy ve výpočtech v řešeních (milion a půl, ne „a třičtvrtě“), obrácená logika
-  v jedné větě a přehnaná historická tvrzení (Jenner, Huygens, Fourierova cena 1812, F = m·a
-  až od Eulera). Program v lekci 5 teď s rybolovem píše rovnováhu jako (d+ε)/c, (a−ε)/b.
-  Pro část 10–14 zbývá ověřit, jak GitHub vykreslí nadpis oddílu 12.3, který obsahuje vzorec,
-  a jestli na něj vedou odkazy; přepočítat simulace (semínko 1) proti testům a prohlédnout
-  screenshoty lekcí 10–14; zkontrolovat historické poznámky (Brown, Einstein, Bachelier, Itô,
-  Black, Scholes, Merton) a slovníček lekcí 10–14.
+- **Kontrola celé učebnice** (listopad 2026, po dokončení všech lekcí) proběhla ve třech částech:
+  README a lekce 0–4, 5–9 a 10–14. **Je hotová.** Kontrolovala se matematika (přepočítat i kroky
+  „ověř si“), čísla a screenshoty proti programu a testům, zápis pro GitHub, návaznost a odkazy,
+  slovníček, jazyk a historické poznámky. Opravy jsou commitnuté po lekcích. Kontroly
+  v `guide_check` přidané během kontroly: části úloh „a) … b) …“ oddělené prázdným řádkem;
+  v bloku ```math žádný vzorec `$…$` uvnitř `\text{…}`; žádný vzorec v nadpisu (oddíl 12.3 se
+  proto jmenuje „Itôova násobilka“); žádné svislítko `|` ve vzorci v řádku tabulky.
+  Typické nálezy v celé učebnici: chybějící kroky ve vysvětlení (proč nekonečně mnoho chyb
+  druhého řádu nevadí v 5.3 a 8.1, proč se i *vážený* součet $`(dW)^2`$ chová jako $`dt`$ v 12.3,
+  proč je řešení rovnice vedení tepla průměrem přes náhodné cíle v 14.4), tvrzení, která program
+  nesplňoval („program ověřuje E[Z⁴] = 3“, nové cvičení 7 v lekci 12), překlepy a aritmetika
+  v řešeních, drobná gramatika, obrácená logika, pojmy použité dřív, než byly vysvětlené (akcie
+  od lekce 10, „na penězích“) a přehnaná historická tvrzení (Jenner, Huygens, Fourierova cena,
+  F = m·a až od Eulera, de Méré jako šlechtic, burzovní opce až od 1973). V lekci 13 graf
+  zajištění kreslil portfolio mezi přenastaveními jako úsečku; teď ho kreslí podél jemné cesty
+  (`HedgeTrace::portfolio_along`). Vědomě neopraveno: UI lekce 14 píše „σ_V/√n“ s podtržítkem;
+  text lekce 13 mluví o „limitě 9,924“ (strom s 2048 kroky), přesná limita podle vzorce je 9,925.
 - **Pozor na hromadné úpravy skriptem:** `cargo fmt` přeformátuje kód a pozdější textová náhrada
   pak tiše nenajde cíl. Po úpravě vždy ověřit (`grep`), že se změna provedla.
 
