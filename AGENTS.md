@@ -38,12 +38,12 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 
   ```toml
   anyhow = "=1.0.105"
-  tracing = "=0.1.44"
-  tracing-subscriber = "=0.3.23"
-  tracing-appender = "=0.2.5"
-  egui = "=0.37.0"
-  egui_plot = "=0.38.0"
-  eframe = { version = "=0.37.0", default-features = false, features = ["wgpu", "x11"] }
+  tracing = "=0.1.45"
+  tracing-subscriber = "=0.3.24"
+  tracing-appender = "=0.2.6"
+  egui = "=0.38.1"
+  egui_plot = "=0.39.0"
+  eframe = { version = "=0.38.1", default-features = false, features = ["wgpu", "x11"] }
   png = "=0.18.1"
   ```
 

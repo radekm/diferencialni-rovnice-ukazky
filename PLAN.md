@@ -142,10 +142,10 @@ Praktické zkušenosti z lekcí 0–14, aby je další práce nemusela objevovat
 - **Screenshoty bez monitoru:**
   `xvfb-run -a -s "-screen 0 1600x1000x24" ./target/release/diffeq-lab --screenshot-all guide/img`
   (napřed `cargo build --release`). Každý screenshot je potřeba prohlédnout.
-- **API egui 0.37 / eframe 0.37:** `eframe::App::ui(&mut self, ui, frame)` (ne `update`),
+- **API egui 0.38 / eframe 0.38:** `eframe::App::ui(&mut self, ui, frame)` (ne `update`),
   panely přes `egui::Panel::left(...).show(ui, …)` a `egui::CentralPanel::default().show(ui, …)`,
   screenshot přes `ctx.request_screenshot(callback)`.
-- **egui_plot 0.38:** čáry se svislými úseky vyžadují `.allow_band(false)`; položka s prázdným
+- **egui_plot 0.39:** čáry se svislými úseky vyžadují `.allow_band(false)`; položka s prázdným
   jménem se nezobrazí v legendě; pevný výřez přes `plot_ui.set_plot_bounds(...)`, kliknutí přes
   `response.response.clicked()` a `plot_ui.pointer_coordinate()`.
 - **Formátování čísel v UI:** `format_number`, `format_significant` (bez koncových nul,

@@ -89,7 +89,7 @@ impl ScreenshotRunner {
 
 /// Uloží obrázek jako PNG (8 bitů na kanál, RGBA).
 pub fn save_png(image: &egui::ColorImage, path: &Path) -> anyhow::Result<()> {
-    let [width, height] = image.size;
+    let [width, height] = image.resolution();
     let file =
         File::create(path).with_context(|| format!("failed to create {}", path.display()))?;
     let mut encoder = png::Encoder::new(
@@ -103,7 +103,7 @@ pub fn save_png(image: &egui::ColorImage, path: &Path) -> anyhow::Result<()> {
         .write_header()
         .context("failed to write PNG header")?;
     let data: Vec<u8> = image
-        .pixels
+        .pixels()
         .iter()
         .flat_map(|pixel| pixel.to_srgba_unmultiplied())
         .collect();
