@@ -281,7 +281,13 @@ impl HeatLesson {
         let (a, b) = (to_index(x0.min(x)), to_index(x0.max(x)));
         let first = a.floor().max(0.0) as usize;
         let last = (b.ceil() as usize).min(CUSTOM_SAMPLES);
-        for i in first..=last {
+        for (i, sample) in self
+            .custom
+            .iter_mut()
+            .enumerate()
+            .take(last + 1)
+            .skip(first)
+        {
             let xi = LENGTH * i as f64 / CUSTOM_SAMPLES as f64;
             let near = (xi - x).abs() <= 0.5 * LENGTH / CUSTOM_SAMPLES as f64;
             let between = (x0.min(x)..=x0.max(x)).contains(&xi);
@@ -291,7 +297,7 @@ impl HeatLesson {
                 } else {
                     (xi - x0) / (x - x0)
                 };
-                self.custom[i] = y0 + s.clamp(0.0, 1.0) * (y - y0);
+                *sample = y0 + s.clamp(0.0, 1.0) * (y - y0);
             }
         }
         self.last_draw = Some([x, y]);
