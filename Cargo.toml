@@ -3,6 +3,8 @@ name = "diffeq-lab"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
+authors = ["Radek Micek"]
+license = "Zlib"
 publish = false
 
 [dependencies]

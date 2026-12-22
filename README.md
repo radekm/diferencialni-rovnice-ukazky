@@ -33,3 +33,13 @@ cargo test --locked
 
 Stejné kontroly spouští GitHub Actions po každém pushi na `master` (`.github/workflows/ci.yml`).
 Testy mimo jiné vykreslí všechny scény bez okna a zkontrolují zápis vzorců v učebnici.
+
+## Licence
+
+© 2026 Radek Micek
+
+- **Program** (všechno kromě níže uvedených adresářů): [licence zlib](LICENSE).
+- **Učebnice** (adresář `guide/`, texty i obrázky):
+  [Creative Commons Uveďte původ 4.0 Mezinárodní (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.cs),
+  plné znění je v [guide/LICENSE](guide/LICENSE).
+- **Písmo Inter** (`assets/fonts/`): [SIL Open Font License](assets/fonts/Inter-OFL.txt), autoři písma Inter.

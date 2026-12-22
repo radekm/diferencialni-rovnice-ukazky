@@ -50,6 +50,12 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 - Co jde rozumně napsat ručně, píšeme ručně: generátor pseudonáhodných čísel, normální
   rozdělení, numerické řešiče a podobně. Je to zároveň učební materiál.
 
+## Licence
+
+- Program je pod licencí zlib (`LICENSE`), učebnice v `guide/` pod CC BY 4.0 (`guide/LICENSE`),
+  držitelem práv je Radek Micek. Písmo Inter má vlastní licenci SIL OFL.
+- Cizí kód, texty ani obrázky se nepřidávají bez svolení autora.
+
 ## Kód
 
 - Jazyk Rust (edice 2024), jeden crate v kořeni repozitáře.

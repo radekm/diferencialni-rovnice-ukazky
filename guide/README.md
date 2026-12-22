@@ -216,3 +216,10 @@ Doplňuje se postupně s každou lekcí.
 | rizikově neutrální svět | svět, ve kterém akcie roste bezrizikovou sazbou $`r`$; cena opce je v něm diskontovaná střední hodnota výplaty (lekce 14) |
 | metoda Monte Carlo | odhad střední hodnoty průměrem mnoha simulací; chyba klesá jako $`1/\sqrt{n}`$ (lekce 14) |
 | směrodatná chyba | směrodatná odchylka odhadu průměrem: $`\sigma/\sqrt{n}`$ (lekce 14) |
+
+## Licence
+
+© 2026 Radek Micek. Učebnice (texty i obrázky) je dostupná pod licencí
+[Creative Commons Uveďte původ 4.0 Mezinárodní (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.cs).
+Můžeš ji volně sdílet a upravovat, i komerčně, když uvedeš autora, odkaz na licenci a případné
+změny. Plné znění je v souboru [LICENSE](LICENSE).
