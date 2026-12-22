@@ -247,7 +247,9 @@ Tohle je Einsteinův objev z roku 1905 z druhé strany: **teplo je náhodný poh
 vedení tepla popisuje, jak se rozlézá dav náhodně se strkajících částic, ať jsou to kapky inkoustu
 ve vodě, cukr v neumíchaném čaji, nebo „kousky tepla“ v kovové tyči. Proto se horký střed tyče
 v lekci 9 rozléval do tvaru zvonu. Šířka zvonu (směrodatná odchylka) roste jako $`\sqrt{2Dt}`$:
-v hliníkové tyči z lekce 9 je to po jedné sekundě asi $`1\text{,}4`$ cm a po sto sekundách $`14`$ cm.
+v dlouhé tyči ze stejného materiálu jako v lekci 9 ($`D = 1\ \mathrm{cm^2/s}`$) je to po jedné sekundě asi
+$`1\text{,}4`$ cm a po sto sekundách $`14`$ cm. (Desetcentimetrová tyč z lekce 9 je na to už krátká:
+teplo dávno dorazí ke koncům a zvon se o ně zarazí.)
 
 A pro nás nejdůležitější: rovnice pro cenu opce, ke které se dopracujeme v lekci 14, se dá
 převést právě na rovnici vedení tepla. Náhoda, teplo a peníze se potkají v jedné rovnici.

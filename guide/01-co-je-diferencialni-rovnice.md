@@ -305,12 +305,13 @@ a) $`y(0) = 0 - 1 + C = 2`$, tedy $`C = 3`$ a $`y = t - 1 + 3\,e^{-t}`$.
 
 b) Pro $`C = 0`$ dostaneme přímku $`y = t - 1`$. U ostatních řešení se od ní liší člen $`C\,e^{-t}`$,
 a ten s rostoucím časem rychle mizí (třeba $`e^{-5} \approx 0\text{,}007`$). Proto se všechna řešení
-k přímce $`y = t - 1`$ přimknou. V programu je to červené řešení s $`y(0) = -1`$.
+k přímce $`y = t - 1`$ přimknou. Na obrázku výše (bod 3 v části *Vyzkoušej v programu*) je to červené
+řešení s $`y(0) = -1`$.
 
 c) Minimum je tam, kde je sklon nulový: $`dy/dt = t - y = 0`$, tedy $`y = t`$. Zároveň
 $`dy/dt = 1 - 3\,e^{-t} = 0`$, tedy $`e^{-t} = 1/3`$ a $`t = \ln 3 \approx 1\text{,}10`$. Pak
-$`y = t = \ln 3 \approx 1\text{,}10`$. Minimum leží v bodě $`(\ln 3, \ln 3)`$. Ověř si to v programu:
-fialové řešení s $`y(0) = 2`$ má nejnižší bod kousek vpravo od $`t = 1`$ ve výšce asi $`1\text{,}1`$.
+$`y = t = \ln 3 \approx 1\text{,}10`$. Minimum leží v bodě $`(\ln 3, \ln 3)`$. Ověř si to na
+stejném obrázku: fialové řešení s $`y(0) = 2`$ má nejnižší bod kousek vpravo od $`t = 1`$ ve výšce asi $`1\text{,}1`$.
 
 </details>
 

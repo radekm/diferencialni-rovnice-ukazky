@@ -727,7 +727,7 @@ $`T = 0\text{,}5`$. Se dvěma kroky má součet $`(\Delta W)^2`$ ještě daleko 
 **7. Čtvrtá mocnina.** V oddílu 12.3 jsme potřebovali, že standardně normální $`Z`$ má $`E[Z^4] = 3`$.
 
 a) Hoď $`n`$ mincemi $`\pm 1`$ a označ součet $`S = X_1 + X_2 + \cdots + X_n`$. Ukaž, že
-$`E[S^4] = 3n^2 - 2n`$. (Návod: roznásob $`S^4`$ na součet součinů $`X_i X_j X_k X_l`$ a rozmysli si, které
+$`E[S^4] = 3n^2 - 2n`$. (Nápověda: roznásob $`S^4`$ na součet součinů $`X_i X_j X_k X_l`$ a rozmysli si, které
 z nich mají nenulovou střední hodnotu.) Proč z toho plyne $`E[Z^4] = 3`$?
 
 b) Spočítej Itôovým lemmatem $`d(W^4)`$ a z toho $`E[W(t)^4]`$. Souhlasí to s částí a)?

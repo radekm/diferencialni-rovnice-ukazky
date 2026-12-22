@@ -211,7 +211,7 @@ Pro 1000 Kč při 5 % na 10 let:
 Častější připisování pomáhá, ale čím dál méně. Spojité úročení je strop, přes který se nedostaneš.
 Za jeden rok přinese spojité úročení s $`r = 5\,\%`$ přírůstek $`e^{0\text{,}05} - 1 \approx 5\text{,}127\,\%`$.
 
-**Historická poznámka.** Přesně touhle otázkou se v roce 1683 zabýval Jacob Bernoulli: kolik
+**Historická poznámka.** Přesně touhle otázkou se v roce 1683 zabýval Jakob Bernoulli: kolik
 získám za rok z jedné koruny (tehdy samozřejmě ne koruny) při úroku 100 %, když budu úrok
 připisovat čím dál častěji? Ročně dostane 2, měsíčně $`2\text{,}61`$, denně $`2\text{,}71`$…
 Bernoulli ukázal, že výsledek s častějším připisováním roste, ale nikdy nepřekročí 3. Dnes víme,

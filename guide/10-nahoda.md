@@ -226,13 +226,17 @@ Podívejme se nejen na střední hodnotu a rozptyl součtu, ale na celé jeho **
 - **Deset kostek:** součty $`10`$ až $`60`$, ale skoro všechny jsou mezi $`25`$ a $`45`$. Graf je
   hladká, souměrná **zvonová křivka**.
 
-To samé uvidíš u stovky mincí i u součtu náhodných čísel. A nejen tam. Ať sčítáš cokoli, jen
-když je toho hodně, je to nezávislé a žádný sčítanec nepřevažuje, vyjde stejný tvar zvonu.
+To samé uvidíš u stovky mincí i u součtu náhodných čísel. A nejen tam. Ať sčítáš skoro cokoli,
+jen když je toho hodně, je to nezávislé a žádný sčítanec nepřevažuje, vyjde stejný tvar zvonu.
 Liší se jen poloha středu ($`n\mu`$) a šířka ($`\sigma\sqrt{n}`$).
 
-> **Centrální limitní věta.** Součet mnoha nezávislých náhodných veličin se stejným rozdělením
-> má přibližně **normální rozdělení** se střední hodnotou $`n\mu`$ a rozptylem $`n\sigma^2`$.
+> **Centrální limitní věta.** Součet mnoha nezávislých náhodných veličin se stejným rozdělením,
+> které má konečný rozptyl $`\sigma^2`$, má přibližně **normální rozdělení** se střední hodnotou $`n\mu`$ a rozptylem $`n\sigma^2`$.
 > Čím víc sčítanců, tím je přiblížení lepší.
+
+Podmínka konečného rozptylu není jen formalita. Existují rozdělení s tak častými obřími hodnotami, že
+rozptyl mají nekonečný. V součtu pak jeden obr přehluší všechny ostatní a zvon nevyjde. U kostek,
+mincí a všeho, co v učebnici potkáme, je rozptyl konečný.
 
 Důkaz je nad rámec učebnice. V programu se ale můžeš přesvědčit, že to funguje.
 
@@ -375,7 +379,8 @@ v hříchu. Náš program používá moderní generátor **xoshiro256\*\*** (Dav
 Vigna, 2018), který promíchává čtyři 64bitová čísla.
 
 Z generátoru dostaneme rovnoměrné číslo $`U`$ z $`[0, 1)`$. Hod kostkou je pak „vezmi šestinu,
-do které $`U`$ padlo“. A normálně rozdělené číslo? Nejjednodušší je **Box–Mullerova metoda**
+do které $`U`$ padlo“. (Náš program to dělá ještě o chlup pečlivěji, aby žádná strana
+nebyla zvýhodněná ani o poslední číslici.) A normálně rozdělené číslo? Nejjednodušší je **Box–Mullerova metoda**
 (George Box a Mervin Muller, 1958). Ze dvou nezávislých rovnoměrných čísel $`U_1`$, $`U_2`$ udělá
 
 ```math
@@ -614,7 +619,7 @@ a $`\mathrm{Var}[X] = 4 \cdot \tfrac{1}{12} = \tfrac13`$. Sedí.
 
 **5. Kde se zvon láme.** Ukaž, že hustota standardního normálního rozdělení
 $`\varphi(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}`$ mění v bodech $`z = \pm 1`$ vypouklost na prohnutost.
-(Návod: spočítej druhou derivaci.)
+(Nápověda: spočítej druhou derivaci.)
 
 <details><summary>Řešení</summary>
 
@@ -631,7 +636,7 @@ přímo najít.
 
 **6. Normální přiblížení jednoho součtu.** Sto hodů mincí $`\pm 1`$: přesná pravděpodobnost
 součtu $`0`$ (padesát panen a padesát orlů) je asi $`7\text{,}96\,\%`$. Odhadni ji z normálního
-rozdělení. (Návod: sousední možné součty jsou od sebe vzdálené $`2`$.)
+rozdělení. (Nápověda: sousední možné součty jsou od sebe vzdálené $`2`$.)
 
 <details><summary>Řešení</summary>
 

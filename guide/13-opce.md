@@ -530,7 +530,9 @@ $`\displaystyle \Delta\,S + B = \frac{1}{R}\big(q\,V_u + (1 - q)\,V_d\big).`$
 
 Aby $`q`$ bylo opravdu pravděpodobnost (mezi $`0`$ a $`1`$), musí platit $`d < R < u`$. Kdyby třeba
 $`R \ge u`$, akcie by vždycky vydělala méně než banka a prodej akcie nakrátko s uložením peněz by
-byl arbitráž.
+byl arbitráž. Ve stromu s $`u = e^{\sigma\sqrt{\Delta t}}`$ se to stane při malé volatilitě a dlouhém kroku.
+Zkus v programu jeden krok, volatilitu $`5\,\%`$ a sazbu $`10\,\%`$: vyjde $`q \approx 1\text{,}54`$ a program tě na
+arbitráž upozorní. S pěti kroky už je všechno v pořádku.
 
 </details>
 

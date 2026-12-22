@@ -443,7 +443,7 @@ vyjede kousek doprava (nejdál v $`t = 0\text{,}5`$, kde $`x' = 0`$) a vrátí s
 </details>
 
 **4.** Ověř, že $`x = e^{-\alpha t}\cos(\omega_d t)`$ řeší tlumenou rovnici, když
-$`\alpha = c/(2m)`$ a $`\omega_d^2 = k/m - \alpha^2`$. (Nápověď: vyděl rovnici $`m`$, takže má tvar
+$`\alpha = c/(2m)`$ a $`\omega_d^2 = k/m - \alpha^2`$. (Nápověda: vyděl rovnici $`m`$, takže má tvar
 $`x'' + 2\alpha\,x' + \omega_0^2\,x = 0`$ s $`\omega_0^2 = k/m`$.)
 
 <details><summary>Řešení</summary>

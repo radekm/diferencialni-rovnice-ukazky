@@ -129,7 +129,9 @@ a **théta** $`\Theta = \partial V/\partial t`$ (jak opce ztrácí hodnotu, jak 
 ```
 
 Čteno lidsky: majitel zajištěné opce na zakřivení (gamě) vydělává, protože z kolísání akcie
-těží (oddíl 12.2), ale platí za to tím, že opce s časem ztrácí hodnotu (théta je záporná).
+těží (oddíl 12.2), ale platí za to tím, že opce s časem ztrácí hodnotu (théta bývá záporná). Výjimkou
+je třeba prodejní opce hluboko v penězích: na jistých $`K`$ korun se u ní čeká, a čím blíž je
+splatnost, tím cennější jsou, takže théta vyjde kladná.
 Pravá strana je úrok z peněz vázaných v portfoliu.
 
 ## 14.3 Převod na rovnici vedení tepla
@@ -532,7 +534,7 @@ na kolísání vydělává, a za to každý den, kdy se nic nestane, platí.
 
 </details>
 
-**4. Delta je Φ(d₁).** Dokaž, že $`\partial C/\partial S = \Phi(d_1)`$. Návod: napřed ukaž, že
+**4. Delta je Φ(d₁).** Dokaž, že $`\partial C/\partial S = \Phi(d_1)`$. Nápověda: napřed ukaž, že
 $`S\,\varphi(d_1) = K\,e^{-r\tau}\,\varphi(d_2)`$, kde $`\varphi(z) = e^{-z^2/2}/\sqrt{2\pi}`$ je hustota a $`d\Phi/dz = \varphi`$.
 
 <details><summary>Řešení</summary>

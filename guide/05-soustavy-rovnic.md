@@ -205,7 +205,7 @@ začneme jinde?
 
 **Příběh jednoho cyklu.** Začneme s $`40`$ tisíci zajíci a $`10`$ tisíci rysy. Zajíců je víc, než
 kolik odpovídá rovnováze, takže rysi mají hojnost a jejich počet roste. Čím víc rysů, tím víc
-zajíců ulovenou, a zajíců začne ubývat. Když zajíců ubude pod $`25`$, rysi už se neuživí a začnou
+zajíců uloví, a zajíců začne ubývat. Když zajíců ubude pod $`25`$, rysi už se neuživí a začnou
 hynout. Když rysů ubude pod $`10`$, zajíci si oddechnou a znovu se množí. A jsme zpátky na
 začátku.
 
@@ -489,7 +489,7 @@ a přitom se vzdálenost zmenšuje jako u rozpadu z lekce 3.
 
 **2.** Soustava sedla $`dx/dt = x`$, $`dy/dt = -y`$.
 
-a) Vyřeš ji s počátečním stavem $`(x_0, y_0)`$. (Nápověď: rovnice spolu nesouvisí.)
+a) Vyřeš ji s počátečním stavem $`(x_0, y_0)`$. (Nápověda: rovnice spolu nesouvisí.)
 
 b) Ukaž, že součin $`x\,y`$ se podél trajektorie nemění. Jaké křivky jsou trajektorie?
 
