@@ -27,7 +27,7 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 - Používá se **pouze větev `master`**. Žádné další větve se nezakládají.
 - Commity malé a soudržné (jedna lekce, jedna funkce, jedna oprava).
 - Před commitem musí projít `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`
-  a `cargo test`.
+  a `cargo test`. Totéž po pushi kontroluje GitHub Actions.
 
 ## Závislosti
 
@@ -59,6 +59,8 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
   měnitelný stav.
 - Chyby se v `main` a v I/O ošetřují přes `anyhow`. `unwrap()` a `expect()` jen v testech nebo tam,
   kde je zřejmé, že chyba nastat nemůže (s komentářem proč).
+- Rozhraní se testuje bez okna (`widgets::testing`): test vykreslí všechny scény, i s posuvníky na
+  krajních hodnotách, a hlídá, aby se nikde neobjevilo `NaN` nebo dvě znaménka za sebou.
 - Determinismus: náhodné simulace používají generátor s explicitním semínkem (seed), aby šly
   screenshoty i testy zopakovat.
 
@@ -68,7 +70,10 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
   `assets/fonts/Inter-OFL.txt`). Má češtinu, řečtinu i matematické symboly. Jiné písmo se
   nepřidává bez domluvy.
 - Desetinná čísla v rozhraní se píšou s **desetinnou čárkou** (`format_number`, popisky os
-  grafů přes `axis_label`).
+  grafů přes `axis_label`) a s typografickým minusem (−), které `format_number` doplní samo. Druhý
+  sčítanec ve vzorci se formátuje přes `format_term`, aby nevzniklo „20 + −15“.
+- Posuvníky se vytvářejí **vždy** přes `number_slider` nebo `power_slider` (`src/lessons/widgets.rs`),
+  nikdy přímo přes `egui::Slider::new`: ten neumí přečíst napsanou desetinnou čárku.
 
 ## Grafy (egui_plot)
 
@@ -76,7 +81,8 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
   kreslí s `.allow_band(false)`. Jinak je egui_plot optimalizací „band“ slije do vyplněného
   pásu.
 - Grafy ve vizualizacích mají vypnuté posouvání a přibližování myší, pokud lekce výslovně
-  nepotřebuje opak; rozsah os určuje lekce.
+  nepotřebuje opak; rozsah os určuje lekce. Vytvářejí se přes `static_plot`
+  (`src/lessons/widgets.rs`).
 
 ## Logování
 

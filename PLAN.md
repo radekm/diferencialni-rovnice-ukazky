@@ -19,7 +19,8 @@ src/
   app.rs             # hlavní okno: postranní panel se seznamem lekcí + plocha lekce
   screenshot.rs      # vykreslení scény a uložení PNG (crate png)
   lessons/
-    mod.rs           # trait Lesson, seznam lekcí a scén
+    mod.rs           # trait Lesson, seznam lekcí a scén, formátování čísel
+    widgets.rs       # společné prvky: posuvníky, grafy s pevným výřezem, semínko, cesty
     l00_microscope.rs
     l01_slope_field.rs
     …
@@ -28,7 +29,9 @@ src/
     pde.rs           # explicitní schéma pro rovnici vedení tepla
     rng.rs           # vlastní PRNG (např. xoshiro256**/PCG) + normální rozdělení (Box–Muller)
     stats.rs         # průměr, rozptyl, histogram, distribuční funkce normálního rozdělení
-    finance.rs       # výplaty opcí, Black–Scholes vzorec, Monte Carlo, delta hedging
+    finance.rs       # výplaty opcí, binomický strom, delta hedging
+    black_scholes.rs # Black–Scholesův vzorec, Monte Carlo, převod na vedení tepla
+    …
 guide/
   README.md          # obsah, jak používat program, slovníček
   00-…md … 14-…md
@@ -114,7 +117,7 @@ Ke každé lekci: výklad → vyzkoušej v programu → kontrolní otázky → c
 - [x] Lekce 13: Opce
 - [x] Lekce 14: Black–Scholes
 
-### Každá lekce zahrnuje
+### Každá lekce zahrnuje (kontrolní seznam pro případné další lekce)
 - [ ] numeriku v `src/math/` s testy (porovnání s přesným řešením, kde existuje)
 - [ ] vizualizaci v `src/lessons/` a aspoň jednu scénu pro screenshot
 - [ ] text lekce v `guide/` (výklad, vyzkoušej v programu, kontrolní otázky, cvičení, shrnutí)
@@ -250,8 +253,16 @@ Praktické zkušenosti z lekcí 0–14, aby je další práce nemusela objevovat
   od lekce 10, „na penězích“) a přehnaná historická tvrzení (Jenner, Huygens, Fourierova cena,
   F = m·a až od Eulera, de Méré jako šlechtic, burzovní opce až od 1973). V lekci 13 graf
   zajištění kreslil portfolio mezi přenastaveními jako úsečku; teď ho kreslí podél jemné cesty
-  (`HedgeTrace::portfolio_along`). Vědomě neopraveno: UI lekce 14 píše „σ_V/√n“ s podtržítkem;
-  text lekce 13 mluví o „limitě 9,924“ (strom s 2048 kroky), přesná limita podle vzorce je 9,925.
+  (`HedgeTrace::portfolio_along`). Vědomě neopraveno: text lekce 13
+  mluví o „limitě 9,924“ (strom s 2048 kroky), přesná limita podle vzorce je 9,925.
+- **Review celého projektu** (prosinec 2026): nálezy v programu i v učebnici jsou opravené. Hlavní
+  poučení: egui `Slider` bez vlastního parseru tiše zahodí číslo s desetinnou čárkou; posuvník
+  s `custom_formatter`, který ukazuje mocninu, bere napsané číslo jako exponent (proto
+  `power_slider`); posuvník s `step_by` zaokrouhluje hodnotu v každém snímku, i když ji nastavilo
+  tlačítko (proto `SliderClamping::Edits` u tlumení v lekci 7). Čísla je potřeba zkoušet i na krajích
+  posuvníků: strom v lekci 13 má při σ√Δt < rΔt arbitráž (`tree_is_arbitrage_free`) a mřížka v lekci 14
+  při malé volatilitě nepokryje celý graf (mimo ni platí okrajová podmínka). Hlídají to testy
+  `scenes_survive_extreme_sliders` a testy v `math`.
 - **Pozor na hromadné úpravy skriptem:** `cargo fmt` přeformátuje kód a pozdější textová náhrada
   pak tiše nenajde cíl. Po úpravě vždy ověřit (`grep`), že se změna provedla.
 
