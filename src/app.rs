@@ -1,85 +1,27 @@
 //! Hlavní okno aplikace: postranní panel se seznamem lekcí a plocha vybrané lekce.
 
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use crate::lessons::{self, Lesson};
-use crate::screenshot::{ScreenshotJob, ScreenshotRunner, Step};
 
 pub struct DiffEqApp {
     lessons: Vec<Box<dyn Lesson>>,
     selected: usize,
-    /// Je nastavené jen v režimu pořizování screenshotů.
-    screenshots: Option<ScreenshotRunner>,
-    /// Sem se zapíše chyba, kvůli které má program skončit neúspěchem.
-    failure: Arc<Mutex<Option<String>>>,
 }
 
 impl DiffEqApp {
-    pub fn new(
-        cc: &eframe::CreationContext<'_>,
-        screenshot_jobs: Option<Vec<ScreenshotJob>>,
-        failure: Arc<Mutex<Option<String>>>,
-    ) -> Self {
+    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         // Učebnice používá světlé téma, aplikace taky.
         cc.egui_ctx.set_theme(egui::Theme::Light);
         cc.egui_ctx.set_fonts(font_definitions());
         Self {
             lessons: lessons::all_lessons(),
             selected: 0,
-            screenshots: screenshot_jobs.map(ScreenshotRunner::new),
-            failure,
         }
     }
 
-    /// Zaznamená chybu a zavře okno.
-    fn fail(&self, ctx: &egui::Context, error: &anyhow::Error) {
-        tracing::error!(error = format!("{error:#}"), "screenshot failed");
-        if let Ok(mut failure) = self.failure.lock() {
-            *failure = Some(format!("{error:#}"));
-        }
-        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
-    }
-
-    /// Jeden krok režimu screenshotů. Vrací `false`, pokud se má okno zavřít.
-    fn screenshot_step(&mut self, ctx: &egui::Context) -> bool {
-        let Some(runner) = self.screenshots.as_mut() else {
-            return true;
-        };
-        let slot = runner.capture_slot();
-        let step = match runner.step() {
-            Ok(step) => step,
-            Err(error) => {
-                self.fail(ctx, &error);
-                return false;
-            }
-        };
-        match step {
-            Step::ApplyScene(scene_id) => {
-                let scene_id = scene_id.to_owned();
-                if let Err(error) = self.apply_scene(&scene_id) {
-                    self.fail(ctx, &error);
-                    return false;
-                }
-            }
-            Step::Wait => {}
-            Step::RequestCapture => {
-                ctx.request_screenshot(move |image| {
-                    if let Ok(mut slot) = slot.lock() {
-                        *slot = Some(image);
-                    }
-                });
-            }
-            Step::Finished => {
-                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
-                return false;
-            }
-        }
-        // Screenshot dorazí asynchronně, takže je potřeba pořád překreslovat.
-        ctx.request_repaint();
-        true
-    }
-
-    fn apply_scene(&mut self, scene_id: &str) -> anyhow::Result<()> {
+    /// Vybere lekci, do které scéna patří, a nastaví ji.
+    pub fn apply_scene(&mut self, scene_id: &str) -> anyhow::Result<()> {
         let index = lessons::find_scene(scene_id)?;
         self.selected = index;
         self.lessons[index].apply_scene(scene_id)?;
@@ -107,28 +49,7 @@ pub fn font_definitions() -> egui::FontDefinitions {
 }
 
 impl eframe::App for DiffEqApp {
-    fn raw_input_hook(&mut self, _ctx: &egui::Context, raw_input: &mut egui::RawInput) {
-        // Při pořizování screenshotů se myš nesmí projevit (např. zaměřovačem v grafu).
-        if self.screenshots.is_some() {
-            raw_input.events.retain(|event| {
-                !matches!(
-                    event,
-                    egui::Event::PointerMoved(_)
-                        | egui::Event::MouseMoved(_)
-                        | egui::Event::PointerButton { .. }
-                        | egui::Event::MouseWheel { .. }
-                )
-            });
-            raw_input.events.push(egui::Event::PointerGone);
-        }
-    }
-
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        let ctx = ui.ctx().clone();
-        if !self.screenshot_step(&ctx) {
-            return;
-        }
-
         egui::Panel::left("lesson_list")
             .resizable(false)
             .exact_size(220.0)

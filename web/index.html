@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivní vizualizace k české učebnici diferenciálních rovnic.">
+  <title>Diferenciální rovnice</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { height: 100%; margin: 0; overflow: hidden; background: #f8f8f8; }
+    #app { display: block; width: 100%; height: 100%; }
+    #status {
+      position: absolute; inset: 0; margin: auto; height: fit-content; max-width: 32rem;
+      padding: 1rem; text-align: center; font: 1rem/1.5 system-ui, sans-serif; color: #333;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="app"></canvas>
+  <p id="status" role="status">Načítám aplikaci…</p>
+  <script type="module">
+    import init from "./diffeq-lab.js";
+    init().catch((error) => {
+      // Chyba při stahování nebo překladu WebAssembly. Chyby po spuštění hlásí sama aplikace.
+      console.error(error);
+      const status = document.getElementById("status");
+      if (status) status.textContent = "Aplikaci se nepodařilo načíst. Zkus stránku obnovit.";
+    });
+  </script>
+</body>
+</html>

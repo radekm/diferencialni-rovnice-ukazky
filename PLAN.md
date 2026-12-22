@@ -7,7 +7,7 @@ Odškrtnuté položky jsou hotové.
 
 1. **Učebnice** `guide/`: 15 lekcí (0–14) v Markdownu, česky, se screenshoty, kontrolními
    otázkami a cvičeními s plnými řešeními.
-2. **Aplikace**: jeden Rust crate, desktopová aplikace (eframe + egui + egui_plot), v níž má každá
+2. **Aplikace**: jeden Rust crate, aplikace (eframe + egui + egui_plot) pro počítač i prohlížeč, v níž má každá
    lekce svou interaktivní vizualizaci. Umí taky vygenerovat screenshoty do učebnice.
 
 ## Architektura aplikace
@@ -15,9 +15,11 @@ Odškrtnuté položky jsou hotové.
 ```
 Cargo.toml
 src/
-  main.rs            # parsování argumentů, logování, spuštění okna nebo screenshotů
+  main.rs            # seznam modulů, výběr vstupního bodu podle cíle překladu
+  native.rs          # počítač: parsování argumentů, logování, spuštění okna nebo screenshotů
+  web.rs             # prohlížeč: spuštění v plátně na stránce, logování do konzole
   app.rs             # hlavní okno: postranní panel se seznamem lekcí + plocha lekce
-  screenshot.rs      # vykreslení scény a uložení PNG (crate png)
+  screenshot.rs      # počítač: vykreslení scén a uložení PNG (crate png)
   lessons/
     mod.rs           # trait Lesson, seznam lekcí a scén, formátování čísel
     widgets.rs       # společné prvky: posuvníky, grafy s pevným výřezem, semínko, cesty
@@ -32,6 +34,9 @@ src/
     finance.rs       # výplaty opcí, binomický strom, delta hedging
     black_scholes.rs # Black–Scholesův vzorec, Monte Carlo, převod na vedení tepla
     …
+web/
+  index.html         # stránka webové verze
+  build.sh           # sestavení webové verze
 guide/
   README.md          # obsah, jak používat program, slovníček
   00-…md … 14-…md
@@ -268,9 +273,9 @@ Praktické zkušenosti z lekcí 0–14, aby je další práce nemusela objevovat
 
 ## Rizika a otevřené otázky
 
-- **Webová verze (WASM):** eframe s wgpu umí běžet i v prohlížeči (WebGPU, případně WebGL).
-  Až na to dojde, bude potřeba doplnit vstupní bod pro web a pár závislostí (po domluvě);
-  režim screenshotů a příkazová řádka zůstanou jen na desktopu.
+- **Webová verze (WASM)** je hotová a nasazuje se na GitHub Pages. Kreslí přes WebGPU, případně
+  WebGL 2. Režim screenshotů a příkazová řádka jsou jen na počítači. Rozložení lekcí počítá
+  s větší obrazovkou, na telefonu se nevejde.
 - **Rozsah lekcí 9–14** je matematicky nejnáročnější. Původní lekce 10 (Náhoda a Brownův pohyb)
   se po domluvě s autorem rozdělila na lekce 10 a 11, další lekce se posunuly. Pokud se ukáže, že některá lekce je
   na jeden soubor moc velká, rozdělí se (po domluvě s autorem).

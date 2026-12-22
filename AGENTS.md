@@ -5,8 +5,8 @@ Plán práce je v [PLAN.md](PLAN.md).
 
 ## Cíl projektu
 
-Učebnice základů diferenciálních rovnic (adresář `guide/`, česky) a k ní desktopová aplikace
-v Rustu s knihovnou egui, která obsahuje interaktivní vizualizace. Učebnice postupně dojde až
+Učebnice základů diferenciálních rovnic (adresář `guide/`, česky) a k ní aplikace v Rustu
+s knihovnou egui (desktopová i webová), která obsahuje interaktivní vizualizace. Učebnice postupně dojde až
 k odvození modelu Black–Scholes pro oceňování opcí.
 
 Čtenář zná derivace (učil se z knihy *Full Frontal Calculus* od Setha Bravera, infinitezimální
@@ -27,7 +27,7 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 - Používá se **pouze větev `master`**. Žádné další větve se nezakládají.
 - Commity malé a soudržné (jedna lekce, jedna funkce, jedna oprava).
 - Před commitem musí projít `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`
-  a `cargo test`. Totéž po pushi kontroluje GitHub Actions.
+  `cargo test` a `cargo clippy --target wasm32-unknown-unknown -- -D warnings`. Totéž po pushi kontroluje GitHub Actions.
 
 ## Závislosti
 
@@ -45,7 +45,12 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
   egui_plot = "=0.39.0"
   eframe = { version = "=0.38.1", default-features = false, features = ["wgpu", "x11"] }
   png = "=0.18.1"
+  wasm-bindgen-futures = "=0.4.80"   # jen webová verze
   ```
+
+  K sestavení webu se navíc používá nástroj `wasm-bindgen` ve stejné verzi, jakou má crate
+  `wasm-bindgen` v `Cargo.lock`. Při aktualizaci je potřeba změnit i verzi a kontrolní součet
+  v `.github/workflows/ci.yml` a verzi v `README.md`.
 
 - Co jde rozumně napsat ručně, píšeme ručně: generátor pseudonáhodných čísel, normální
   rozdělení, numerické řešiče a podobně. Je to zároveň učební materiál.
@@ -70,6 +75,15 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 - Determinismus: náhodné simulace používají generátor s explicitním semínkem (seed), aby šly
   screenshoty i testy zopakovat.
 
+## Webová verze
+
+- Lekce, numerika a `src/app.rs` jsou společné pro počítač i web a nesmějí používat soubory, vlákna
+  ani systémové hodiny (`std::time::Instant`). Co je jen pro počítač, patří do `src/native.rs`
+  a `src/screenshot.rs`, co je jen pro web, do `src/web.rs` a `web/`.
+- Web se sestavuje skriptem `web/build.sh` a na GitHub Pages ho nasazuje výhradně GitHub Actions.
+- WebAssembly běží v jednom vlákně: dlouhý výpočet zasekne stránku, proto má být každý přepočet
+  hotový do zlomku sekundy.
+
 ## Písmo a čísla v aplikaci
 
 - Aplikace používá písmo **Inter** (`assets/fonts/Inter-Regular.ttf`, licence SIL OFL v
@@ -92,7 +106,8 @@ přístup), integrálům rozumí jen tak, že „je to plocha pod křivkou“, a
 
 ## Logování
 
-- Strukturované logování přes `tracing`, výstup na **stderr** (`tracing-subscriber` fmt).
+- Strukturované logování přes `tracing`, výstup na **stderr** (`tracing-subscriber` fmt). Webová
+  verze stderr nemá, píše do konzole prohlížeče.
 - Hodnoty se logují jako pole, ne vkládáním do textu:
   `info!(lesson = id, steps, "simulation finished")`, ne `info!("lesson {id} finished")`.
 - `println!` jen pro skutečný výstup příkazové řádky (například výpis scén).

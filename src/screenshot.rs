@@ -7,6 +7,8 @@ use std::sync::{Arc, Mutex};
 
 use anyhow::Context as _;
 
+use crate::app::DiffEqApp;
+
 /// Jeden požadovaný screenshot: která scéna a kam ji uložit.
 pub struct ScreenshotJob {
     pub scene_id: String,
@@ -18,7 +20,7 @@ pub struct ScreenshotJob {
 const SETTLE_FRAMES: u32 = 5;
 
 /// Co má aplikace v tomto snímku udělat.
-pub enum Step<'a> {
+enum Step<'a> {
     /// Přepnout na lekci a nastavit scénu (první snímek nové úlohy).
     ApplyScene(&'a str),
     /// Jen vykreslit a počkat.
@@ -30,7 +32,7 @@ pub enum Step<'a> {
 }
 
 /// Stavový automat, který postupně projde všechny úlohy.
-pub struct ScreenshotRunner {
+struct ScreenshotRunner {
     jobs: Vec<ScreenshotJob>,
     current: usize,
     frames: u32,
@@ -87,8 +89,81 @@ impl ScreenshotRunner {
     }
 }
 
+/// Místo pro chybu, kvůli které má program skončit neúspěchem.
+pub type Failure = Arc<Mutex<Option<String>>>;
+
+/// Aplikace, která sama projde zadané scény, uloží jejich obrázky a zavře se.
+pub struct ScreenshotApp {
+    app: DiffEqApp,
+    runner: ScreenshotRunner,
+    failure: Failure,
+}
+
+impl ScreenshotApp {
+    pub fn new(app: DiffEqApp, jobs: Vec<ScreenshotJob>, failure: Failure) -> Self {
+        Self {
+            app,
+            runner: ScreenshotRunner::new(jobs),
+            failure,
+        }
+    }
+
+    /// Jeden krok pořizování. Vrací `false`, když je hotovo a okno se má zavřít.
+    fn advance(&mut self, ctx: &egui::Context) -> anyhow::Result<bool> {
+        let slot = self.runner.capture_slot();
+        match self.runner.step()? {
+            Step::ApplyScene(scene_id) => self.app.apply_scene(scene_id)?,
+            Step::Wait => {}
+            Step::RequestCapture => {
+                ctx.request_screenshot(move |image| {
+                    if let Ok(mut slot) = slot.lock() {
+                        *slot = Some(image);
+                    }
+                });
+            }
+            Step::Finished => return Ok(false),
+        }
+        Ok(true)
+    }
+}
+
+impl eframe::App for ScreenshotApp {
+    fn raw_input_hook(&mut self, _ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+        // Myš se na screenshotech nesmí projevit (např. zaměřovačem v grafu).
+        raw_input.events.retain(|event| {
+            !matches!(
+                event,
+                egui::Event::PointerMoved(_)
+                    | egui::Event::MouseMoved(_)
+                    | egui::Event::PointerButton { .. }
+                    | egui::Event::MouseWheel { .. }
+            )
+        });
+        raw_input.events.push(egui::Event::PointerGone);
+    }
+
+    fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+        let ctx = ui.ctx().clone();
+        match self.advance(&ctx) {
+            Ok(true) => {
+                // Screenshot dorazí asynchronně, takže je potřeba pořád překreslovat.
+                ctx.request_repaint();
+                self.app.ui(ui, frame);
+            }
+            Ok(false) => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
+            Err(error) => {
+                tracing::error!(error = format!("{error:#}"), "screenshot failed");
+                if let Ok(mut failure) = self.failure.lock() {
+                    *failure = Some(format!("{error:#}"));
+                }
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            }
+        }
+    }
+}
+
 /// Uloží obrázek jako PNG (8 bitů na kanál, RGBA).
-pub fn save_png(image: &egui::ColorImage, path: &Path) -> anyhow::Result<()> {
+fn save_png(image: &egui::ColorImage, path: &Path) -> anyhow::Result<()> {
     let [width, height] = image.resolution();
     let file =
         File::create(path).with_context(|| format!("failed to create {}", path.display()))?;

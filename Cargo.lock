@@ -373,6 +373,7 @@ dependencies = [
  "tracing",
  "tracing-appender",
  "tracing-subscriber",
+ "wasm-bindgen-futures",
 ]
 
 [[package]]
