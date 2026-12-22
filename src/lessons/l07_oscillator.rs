@@ -3,10 +3,11 @@
 use anyhow::bail;
 use egui::{Color32, RichText};
 use egui_plot::{
-    Arrows, Corner, HLine, Legend, Line, LineStyle, Plot, PlotBounds, Points, Polygon, VLine,
+    Arrows, Corner, HLine, Legend, Line, LineStyle, PlotBounds, Points, Polygon, VLine,
 };
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant, nice_spacer};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number, format_significant, nice_spacer};
 use crate::math::ode::SystemPoint;
 use crate::math::oscillator::{self, Oscillator, Regime};
 
@@ -71,20 +72,6 @@ impl Default for OscillatorLesson {
     }
 }
 
-/// Graf bez možnosti posouvání a přibližování; rozsah os určí lekce.
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(200.0))
-        .height(height.max(120.0))
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .allow_double_click_reset(false)
-        .x_axis_formatter(axis_label)
-        .y_axis_formatter(axis_label)
-}
-
 /// Body klikaté čáry pružiny od stěny `from` k závaží `to` (ve výšce 0, rozkmit `half_height`).
 fn spring_points(from: f64, to: f64, half_height: f64) -> Vec<[f64; 2]> {
     let length = to - from;
@@ -111,24 +98,27 @@ impl OscillatorLesson {
         let osc = &mut self.oscillator;
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut osc.mass, 0.1..=5.0)
+                number_slider(&mut osc.mass, 0.1..=5.0)
                     .step_by(0.1)
                     .text("hmotnost m (kg)")
                     .custom_formatter(|value, _| format_number(value, 1)),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut osc.stiffness, 0.5..=20.0)
+                number_slider(&mut osc.stiffness, 0.5..=20.0)
                     .step_by(0.5)
                     .text("tuhost k (N/m)")
                     .custom_formatter(|value, _| format_number(value, 1)),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut osc.damping, 0.0..=20.0)
+                number_slider(&mut osc.damping, 0.0..=20.0)
                     .step_by(0.1)
                     .text("tlumení c (kg/s)")
-                    .custom_formatter(|value, _| format_number(value, 1)),
+                    // Kritické tlumení nebývá násobek 0,1. Posuvník proto smí zaokrouhlit jen
+                    // hodnotu, kterou nastaví čtenář, ne tu, kterou nastaví tlačítko.
+                    .clamping(egui::SliderClamping::Edits)
+                    .custom_formatter(|value, _| format_significant(value, 4)),
             );
             if ui.button("kritické").clicked() {
                 osc.damping = osc.critical_damping();
@@ -136,14 +126,14 @@ impl OscillatorLesson {
         });
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.x0, -0.5..=0.5)
+                number_slider(&mut self.x0, -0.5..=0.5)
                     .step_by(0.01)
                     .text("x(0) (m)")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.v0, -2.0..=2.0)
+                number_slider(&mut self.v0, -2.0..=2.0)
                     .step_by(0.05)
                     .text("v(0) (m/s)")
                     .custom_formatter(|value, _| format_number(value, 2)),
@@ -161,7 +151,7 @@ impl OscillatorLesson {
                 self.time = 0.0;
             }
             ui.add(
-                egui::Slider::new(&mut self.time, 0.0..=T_END)
+                number_slider(&mut self.time, 0.0..=T_END)
                     .text("čas t (s)")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
@@ -470,5 +460,23 @@ impl Lesson for OscillatorLesson {
             other => bail!("lesson l07 has no scene {other}"),
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Tlačítko „kritické“ nastaví přesnou hodnotu a posuvník ji nesmí zaokrouhlit.
+    #[test]
+    fn critical_damping_survives_slider() {
+        for (mass, stiffness) in [(1.0, 4.0), (2.0, 4.0), (1.0, 3.0), (0.5, 10.0)] {
+            let mut lesson = OscillatorLesson::default();
+            lesson.oscillator.mass = mass;
+            lesson.oscillator.stiffness = stiffness;
+            lesson.oscillator.damping = lesson.oscillator.critical_damping();
+            super::super::widgets::testing::render(&mut lesson);
+            assert_eq!(lesson.oscillator.regime(), Regime::Critical);
+        }
     }
 }

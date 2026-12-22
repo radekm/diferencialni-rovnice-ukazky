@@ -24,6 +24,14 @@ impl OptionKind {
         }
     }
 
+    /// Název ve čtvrtém pádě („banka prodala kupní opci“).
+    pub fn accusative_label(self) -> &'static str {
+        match self {
+            Self::Call => "kupní opci",
+            Self::Put => "prodejní opci",
+        }
+    }
+
     /// Výplata v den splatnosti při ceně akcie `s` a realizační ceně `k`.
     pub fn payoff(self, s: f64, k: f64) -> f64 {
         match self {
@@ -109,7 +117,8 @@ impl BinomialTree {
         values.push(last);
         // Zpětný chod: hodnota = diskontovaný průměr s pravděpodobnostmi q a 1 − q.
         for i in (0..steps).rev() {
-            let next = values.last().expect("aspoň jedna úroveň už je spočítaná");
+            // Poslední úroveň (výplata) už ve `values` je, takže chyba nastat nemůže.
+            let next = values.last().expect("at least one level is computed");
             let level: Vec<f64> = (0..=i)
                 .map(|j| discount * (q * next[j + 1] + (1.0 - q) * next[j]))
                 .collect();
@@ -170,6 +179,15 @@ impl BinomialTree {
     pub fn delta_at(&self, i: usize, s: f64) -> f64 {
         self.interpolate(i, s, |j| self.delta(i, j))
     }
+}
+
+/// Platí ve stromu s daným počtem kroků podmínka d < e^(rΔt) < u, tedy leží rizikově neutrální
+/// pravděpodobnost mezi 0 a 1? Jinak je v modelu arbitráž a ceny z něj nedávají smysl. Stává
+/// se to při malé volatilitě, vysoké sazbě a dlouhém kroku.
+pub fn tree_is_arbitrage_free(contract: &Contract, steps: usize) -> bool {
+    let dt = contract.maturity / steps as f64;
+    // Porovnáváme logaritmy: ln d = −σ√Δt, ln e^(rΔt) = r·Δt, ln u = σ√Δt.
+    (contract.rate * dt).abs() < contract.sigma * dt.sqrt() * (1.0 - 1e-12)
 }
 
 /// Cena opce z binomického stromu s daným počtem kroků (bez ukládání celého stromu).
@@ -542,5 +560,26 @@ mod tests {
         // Kolikrát přenastavovat pro odchylku 0,1 Kč: (0,42/0,1)²·256 ≈ 4500, tedy 18× za den.
         let needed = (0.42f64 / 0.1).powi(2) * 256.0;
         assert!(close(needed, 4516.0, 1.0) && close(needed / 250.0, 18.0, 0.1));
+    }
+
+    // Podmínka d < e^(rΔt) < u ze cvičení 5 lekce 13.
+    #[test]
+    fn detects_arbitrage_in_tree() {
+        let contract = |sigma, rate| Contract {
+            kind: OptionKind::Call,
+            s0: 100.0,
+            strike: 100.0,
+            rate,
+            sigma,
+            maturity: 1.0,
+        };
+        assert!(tree_is_arbitrage_free(&contract(0.2, 0.04), 1));
+        // S volatilitou 5 % a sazbou 10 % je q mezi 0 a 1 až od pěti kroků.
+        for (steps, expected) in [(1, false), (2, false), (4, false), (5, true)] {
+            assert_eq!(
+                tree_is_arbitrage_free(&contract(0.05, 0.1), steps),
+                expected
+            );
+        }
     }
 }

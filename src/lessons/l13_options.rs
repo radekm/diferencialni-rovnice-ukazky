@@ -4,13 +4,12 @@
 use anyhow::bail;
 use egui::{Align2, Color32, RichText};
 use egui_plot::{
-    Bar, BarChart, Corner, HLine, Legend, Line, LineStyle, Plot, PlotBounds, PlotPoint, Points,
-    Text, VLine,
+    Bar, BarChart, Corner, HLine, Legend, Line, LineStyle, PlotBounds, PlotPoint, Points, Text,
+    VLine,
 };
 
-use super::{
-    Lesson, Scene, axis_label, coarse_spacer, format_number, format_significant, nice_spacer,
-};
+use super::widgets::{number_slider, power_slider, seed_controls, static_plot};
+use super::{Lesson, Scene, coarse_spacer, format_number, format_significant, nice_spacer};
 use crate::math::finance::{self, BinomialTree, Contract, OptionKind};
 use crate::math::sde;
 use crate::math::stats::{self, Histogram};
@@ -120,28 +119,6 @@ impl Default for OptionsLesson {
     }
 }
 
-/// Graf bez možnosti posouvání a přibližování; rozsah os určí lekce.
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(150.0))
-        .height(height.max(120.0))
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .allow_double_click_reset(false)
-        .x_axis_formatter(axis_label)
-        .y_axis_formatter(axis_label)
-}
-
-fn seed_controls(ui: &mut egui::Ui, seed: &mut u64) {
-    ui.label("semínko:");
-    ui.add(egui::DragValue::new(seed).range(0..=u64::MAX / 2));
-    if ui.button("Nové semínko").clicked() {
-        *seed += 1;
-    }
-}
-
 fn kind_combo(ui: &mut egui::Ui, kind: &mut OptionKind) {
     egui::ComboBox::from_id_salt("l13_kind")
         .selected_text(kind.label())
@@ -167,7 +144,7 @@ impl OptionsLesson {
 
     fn strike_slider(&mut self, ui: &mut egui::Ui) {
         ui.add(
-            egui::Slider::new(&mut self.strike, 60.0..=140.0)
+            number_slider(&mut self.strike, 60.0..=140.0)
                 .step_by(1.0)
                 .text("realizační cena K")
                 .custom_formatter(|value, _| format_number(value, 0)),
@@ -176,14 +153,14 @@ impl OptionsLesson {
 
     fn market_sliders(&mut self, ui: &mut egui::Ui) {
         ui.add(
-            egui::Slider::new(&mut self.sigma, 5.0..=60.0)
+            number_slider(&mut self.sigma, 5.0..=60.0)
                 .step_by(1.0)
                 .text("volatilita σ (%)")
                 .custom_formatter(|value, _| format_number(value, 0)),
         );
         ui.add_space(8.0);
         ui.add(
-            egui::Slider::new(&mut self.rate, 0.0..=10.0)
+            number_slider(&mut self.rate, 0.0..=10.0)
                 .step_by(0.5)
                 .text("sazba r (%)")
                 .custom_formatter(|value, _| format_number(value, 1)),
@@ -322,13 +299,14 @@ impl OptionsLesson {
             ui.add_space(8.0);
             self.strike_slider(ui);
             ui.add_space(8.0);
-            ui.add(egui::Slider::new(&mut self.tree_steps, 1..=MAX_DRAWN_STEPS).text("kroků"));
+            ui.add(number_slider(&mut self.tree_steps, 1..=MAX_DRAWN_STEPS).text("kroků"));
         });
         ui.horizontal(|ui| self.market_sliders(ui));
         ui.add_space(6.0);
         let contract = self.contract();
         let n = self.tree_steps;
         let tree = BinomialTree::new(contract, n);
+        let arbitrage_free = finance::tree_is_arbitrage_free(&contract, n);
         // Replikace v prvním kroku: delta akcií a peníze v bance.
         let root = finance::one_step(
             S0,
@@ -339,7 +317,9 @@ impl OptionsLesson {
             tree.value(1, 0),
         );
         let limit = finance::binomial_price(contract, 2048);
+        // Ceny ze stromů, ve kterých je arbitráž, nedávají smysl a do grafu nepatří.
         let convergence: Vec<[f64; 2]> = (1..=CONVERGENCE_STEPS)
+            .filter(|&m| finance::tree_is_arbitrage_free(&contract, m))
             .map(|m| [m as f64, finance::binomial_price(contract, m)])
             .collect();
         let s_hi = tree.stock(n, n);
@@ -444,11 +424,13 @@ impl OptionsLesson {
                             .color(OPTION_COLOR)
                             .width(1.5),
                     );
-                    plot_ui.points(
-                        Points::new("", vec![[n as f64, tree.price()]])
-                            .color(DARK)
-                            .radius(5.0),
-                    );
+                    if arbitrage_free {
+                        plot_ui.points(
+                            Points::new("", vec![[n as f64, tree.price()]])
+                                .color(DARK)
+                                .radius(5.0),
+                        );
+                    }
                 });
             ui.add_space(12.0);
             ui.vertical(|ui| {
@@ -487,6 +469,18 @@ impl OptionsLesson {
                         ui.end_row();
                     });
                 ui.add_space(6.0);
+                if !arbitrage_free {
+                    ui.label(
+                        RichText::new(
+                            "Pozor, tenhle strom nedává smysl: q není mezi 0 a 1. Banka v něm za \
+                             krok vydělá aspoň tolik co akcie i při růstu (neplatí e^(rΔt) < u), \
+                             takže na trhu je arbitráž. Přidej kroky, nebo zvětši volatilitu.",
+                        )
+                        .strong()
+                        .color(OPTION_COLOR),
+                    );
+                    ui.add_space(6.0);
+                }
                 ui.label(
                     "Hodnota v uzlu je průměr dvou následníků s vahami q a 1 − q, diskontovaný \
                      o úrok za jeden krok. Počítá se od konce, kde je hodnota výplata.",
@@ -509,9 +503,8 @@ impl OptionsLesson {
             self.strike_slider(ui);
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.hedge_level, 0..=MAX_HEDGE_LEVEL)
-                    .text("přenastavení za rok")
-                    .custom_formatter(|value, _| format!("{}", 1u32 << value as u32)),
+                power_slider(&mut self.hedge_level, MAX_HEDGE_LEVEL, 2, "")
+                    .text("přenastavení za rok"),
             );
         });
         ui.horizontal(|ui| {
@@ -753,7 +746,10 @@ impl OptionsLesson {
             ui.add_space(12.0);
             ui.vertical(|ui| {
                 ui.set_width(SIDE_WIDTH);
-                ui.label(RichText::new(format!("Banka prodala {}", self.kind.label())).strong());
+                ui.label(
+                    RichText::new(format!("Banka prodala {}", self.kind.accusative_label()))
+                        .strong(),
+                );
                 ui.label(format!(
                     "za {} Kč a zajišťuje ji akciemi.",
                     format_number(data.tree.price(), 2)
@@ -863,5 +859,27 @@ impl Lesson for OptionsLesson {
             other => bail!("lesson l13 has no scene {other}"),
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn warns_about_arbitrage_in_tree() {
+        let warned = |sigma: f64, rate: f64| {
+            let mut lesson = OptionsLesson {
+                mode: Mode::Tree,
+                sigma,
+                rate,
+                ..Default::default()
+            };
+            super::super::widgets::testing::render(&mut lesson)
+                .iter()
+                .any(|text| text.contains("arbitráž"))
+        };
+        assert!(warned(5.0, 10.0));
+        assert!(!warned(20.0, 4.0));
     }
 }

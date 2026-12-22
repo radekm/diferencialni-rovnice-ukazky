@@ -2,9 +2,10 @@
 
 use anyhow::bail;
 use egui::{Color32, RichText};
-use egui_plot::{Bar, BarChart, Legend, Line, Plot, Points};
+use egui_plot::{Bar, BarChart, Legend, Line, Points};
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number, format_significant};
 use crate::math::euler::{self, step_count};
 use crate::math::integral::{self, Integrand};
 use crate::math::ode;
@@ -108,21 +109,21 @@ impl EulerLesson {
                 });
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.y0, -2.0..=3.0)
+                number_slider(&mut self.y0, -2.0..=3.0)
                     .step_by(0.1)
                     .text("y(0)")
                     .custom_formatter(|value, _| format_number(value, 1)),
             );
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.t_end, 0.5..=5.0)
+                number_slider(&mut self.t_end, 0.5..=5.0)
                     .step_by(0.5)
                     .text("do času t")
                     .custom_formatter(|value, _| format_number(value, 1)),
             );
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.step, 0.01..=1.0)
+                number_slider(&mut self.step, 0.01..=1.0)
                     .logarithmic(true)
                     .text("krok Δt")
                     .custom_formatter(|value, _| format_significant(value, 2)),
@@ -141,35 +142,31 @@ impl EulerLesson {
 
         let available = ui.available_size();
         ui.horizontal_top(|ui| {
-            Plot::new("l02_euler_plot")
-                .width((available.x - SIDE_WIDTH - 16.0).max(200.0))
-                .height(available.y.max(200.0))
-                .legend(Legend::default())
-                .allow_drag(false)
-                .allow_zoom(false)
-                .allow_scroll(false)
-                .allow_boxed_zoom(false)
-                .x_axis_label("t")
-                .y_axis_label("y")
-                .x_axis_formatter(axis_label)
-                .y_axis_formatter(axis_label)
-                .show(ui, |plot_ui| {
-                    plot_ui.line(
-                        Line::new("přesné řešení", exact_points)
-                            .color(EXACT_COLOR)
-                            .width(2.5),
-                    );
-                    plot_ui.line(
-                        Line::new("Eulerova metoda", euler_points.clone())
-                            .color(EULER_COLOR)
-                            .width(2.0),
-                    );
-                    plot_ui.points(
-                        Points::new("Eulerova metoda", euler_points.clone())
-                            .color(EULER_COLOR)
-                            .radius(4.0),
-                    );
-                });
+            static_plot(
+                "l02_euler_plot",
+                available.x - SIDE_WIDTH - 16.0,
+                available.y,
+            )
+            .legend(Legend::default())
+            .x_axis_label("t")
+            .y_axis_label("y")
+            .show(ui, |plot_ui| {
+                plot_ui.line(
+                    Line::new("přesné řešení", exact_points)
+                        .color(EXACT_COLOR)
+                        .width(2.5),
+                );
+                plot_ui.line(
+                    Line::new("Eulerova metoda", euler_points.clone())
+                        .color(EULER_COLOR)
+                        .width(2.0),
+                );
+                plot_ui.points(
+                    Points::new("Eulerova metoda", euler_points.clone())
+                        .color(EULER_COLOR)
+                        .radius(4.0),
+                );
+            });
             ui.add_space(12.0);
             ui.vertical(|ui| {
                 ui.set_width(SIDE_WIDTH);
@@ -234,7 +231,7 @@ impl EulerLesson {
             ui.add_space(12.0);
             for (value, name) in [(&mut self.a, "od a"), (&mut self.b, "do b")] {
                 ui.add(
-                    egui::Slider::new(value, -3.0..=3.0)
+                    number_slider(value, -3.0..=3.0)
                         .step_by(0.1)
                         .text(name)
                         .custom_formatter(|value, _| format_number(value, 1)),
@@ -242,7 +239,7 @@ impl EulerLesson {
                 ui.add_space(12.0);
             }
             ui.add(
-                egui::Slider::new(&mut self.rectangles, 1..=200)
+                number_slider(&mut self.rectangles, 1..=200)
                     .logarithmic(true)
                     .text("počet obdélníčků n"),
             );
@@ -273,25 +270,21 @@ impl EulerLesson {
 
         let available = ui.available_size();
         ui.horizontal_top(|ui| {
-            Plot::new("l02_integral_plot")
-                .width((available.x - SIDE_WIDTH - 16.0).max(200.0))
-                .height(available.y.max(200.0))
-                .allow_drag(false)
-                .allow_zoom(false)
-                .allow_scroll(false)
-                .allow_boxed_zoom(false)
-                .include_y(0.0)
-                .x_axis_label("t")
-                .x_axis_formatter(axis_label)
-                .y_axis_formatter(axis_label)
-                .show(ui, |plot_ui| {
-                    plot_ui.bar_chart(BarChart::new("obdélníčky", bars).allow_hover(false));
-                    plot_ui.line(
-                        Line::new(integrand.label(), curve)
-                            .color(EXACT_COLOR)
-                            .width(2.5),
-                    );
-                });
+            static_plot(
+                "l02_integral_plot",
+                available.x - SIDE_WIDTH - 16.0,
+                available.y,
+            )
+            .include_y(0.0)
+            .x_axis_label("t")
+            .show(ui, |plot_ui| {
+                plot_ui.bar_chart(BarChart::new("obdélníčky", bars).allow_hover(false));
+                plot_ui.line(
+                    Line::new(integrand.label(), curve)
+                        .color(EXACT_COLOR)
+                        .width(2.5),
+                );
+            });
             ui.add_space(12.0);
             ui.vertical(|ui| {
                 ui.set_width(SIDE_WIDTH);

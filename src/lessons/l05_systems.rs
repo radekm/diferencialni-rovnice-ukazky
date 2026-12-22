@@ -3,12 +3,13 @@
 
 use anyhow::bail;
 use egui::{Color32, RichText};
-use egui_plot::{Arrows, Corner, HLine, Legend, Line, LineStyle, Plot, PlotBounds, Points};
+use egui_plot::{Arrows, Corner, HLine, Legend, Line, LineStyle, PlotBounds, Points};
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant, nice_spacer};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number, format_significant, nice_spacer};
 use crate::math::euler;
 use crate::math::ode::{self, SystemPoint};
-use crate::math::systems::{self, LotkaVolterra, PlaneSystem};
+use crate::math::systems::{self, LotkaVolterra, NoCycle, PlaneSystem};
 
 const SCENES: &[Scene] = &[
     Scene {
@@ -107,20 +108,6 @@ impl Default for SystemsLesson {
     }
 }
 
-/// Graf bez možnosti posouvání a přibližování; rozsah os určí lekce.
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(200.0))
-        .height(height.max(200.0))
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .allow_double_click_reset(false)
-        .x_axis_formatter(axis_label)
-        .y_axis_formatter(axis_label)
-}
-
 /// Lomená čára v grafu.
 type Polyline = Vec<[f64; 2]>;
 
@@ -190,7 +177,7 @@ impl SystemsLesson {
             if self.method == Method::Euler {
                 ui.add_space(12.0);
                 ui.add(
-                    egui::Slider::new(&mut self.euler_step, 0.01..=0.5)
+                    number_slider(&mut self.euler_step, 0.01..=0.5)
                         .step_by(0.01)
                         .text("krok Δt")
                         .custom_formatter(|value, _| format_number(value, 2)),
@@ -350,28 +337,28 @@ impl SystemsLesson {
     fn predator_controls(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.model.a, 0.2..=2.0)
+                number_slider(&mut self.model.a, 0.2..=2.0)
                     .step_by(0.05)
                     .text("a")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.model.b, 0.02..=0.3)
+                number_slider(&mut self.model.b, 0.02..=0.3)
                     .step_by(0.01)
                     .text("b")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.model.c, 0.005..=0.05)
+                number_slider(&mut self.model.c, 0.005..=0.05)
                     .step_by(0.005)
                     .text("c")
                     .custom_formatter(|value, _| format_number(value, 3)),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.model.d, 0.1..=1.5)
+                number_slider(&mut self.model.d, 0.1..=1.5)
                     .step_by(0.05)
                     .text("d")
                     .custom_formatter(|value, _| format_number(value, 2)),
@@ -379,14 +366,14 @@ impl SystemsLesson {
         });
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.x0, 1.0..=100.0)
+                number_slider(&mut self.x0, 1.0..=100.0)
                     .step_by(1.0)
                     .text("zajíci x(0)")
                     .custom_formatter(|value, _| format_number(value, 0)),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.y0, 1.0..=40.0)
+                number_slider(&mut self.y0, 1.0..=40.0)
                     .step_by(1.0)
                     .text("rysi y(0)")
                     .custom_formatter(|value, _| format_number(value, 0)),
@@ -396,7 +383,7 @@ impl SystemsLesson {
             let max_fishing = (self.model.a - 0.05).max(0.0);
             self.fishing = self.fishing.min(max_fishing);
             ui.add(
-                egui::Slider::new(&mut self.fishing, 0.0..=max_fishing)
+                number_slider(&mut self.fishing, 0.0..=max_fishing)
                     .step_by(0.05)
                     .text("lov ε")
                     .custom_formatter(|value, _| format_number(value, 2)),
@@ -540,7 +527,7 @@ impl SystemsLesson {
                 ));
                 ui.add_space(6.0);
                 match cycle {
-                    Some(c) => {
+                    Ok(c) => {
                         egui::Grid::new("l05_cycle")
                             .num_columns(3)
                             .spacing([12.0, 4.0])
@@ -566,8 +553,17 @@ impl SystemsLesson {
                         ui.add_space(4.0);
                         ui.label(format!("Perioda: {} roku", format_number(c.period, 2)));
                     }
-                    None => {
+                    Err(NoCycle::AtEquilibrium) => {
                         ui.label("Počáteční stav je přímo v rovnováze: nic se nemění.");
+                    }
+                    Err(NoCycle::OutsideQuadrant) => {
+                        ui.label("Jedna z populací chybí, takže se cyklus neopakuje.");
+                    }
+                    Err(NoCycle::TooLong) => {
+                        ui.label(format!(
+                            "Jeden oběh trvá déle než {} let, program ho nedopočítal.",
+                            format_number(systems::CYCLE_MAX_TIME, 0)
+                        ));
                     }
                 }
                 ui.label(format!(

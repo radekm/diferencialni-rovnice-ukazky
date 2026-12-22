@@ -75,6 +75,16 @@ pub fn discounted_payoffs(c: &Contract, prices: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+/// Hodnota u daleko od zalomení výplaty, kde je skoro jisté, jestli se opce uplatní:
+/// ±(e^(x + σ²τ/2) − K) na straně, kde opce vyplácí, a nula na druhé.
+fn far_value(c: &Contract, x: f64, tau: f64) -> f64 {
+    let forward = (x + 0.5 * c.sigma * c.sigma * tau).exp() - c.strike;
+    match c.kind {
+        OptionKind::Call => forward.max(0.0),
+        OptionKind::Put => (-forward).max(0.0),
+    }
+}
+
 /// Numerické řešení Black–Scholesovy rovnice po převodu na rovnici vedení tepla
 /// ∂u/∂τ = ½σ²·∂²u/∂x² v proměnných x = ln S + (r − σ²/2)τ, τ = T − t, V = e^(−rτ)·u.
 #[derive(Clone, Debug)]
@@ -115,16 +125,9 @@ impl HeatSolution {
         for k in 1..=steps {
             let tau = dtau * k as f64;
             // Okraje: hluboko pod a nad realizační cenou známe hodnotu opce skoro přesně.
-            let far = |x: f64| (x + 0.5 * c.sigma * c.sigma * tau).exp() - c.strike;
-            let boundary = match c.kind {
-                OptionKind::Call => Boundary::Fixed {
-                    left: 0.0,
-                    right: far(hi),
-                },
-                OptionKind::Put => Boundary::Fixed {
-                    left: -far(lo),
-                    right: 0.0,
-                },
+            let boundary = Boundary::Fixed {
+                left: far_value(&c, lo, tau),
+                right: far_value(&c, hi, tau),
             };
             pde::explicit_step(&mut u, r, boundary);
             // Snímek, jakmile čas dosáhne další čtvrtiny doby.
@@ -144,16 +147,21 @@ impl HeatSolution {
         }
     }
 
-    /// Cena opce dnes při ceně akcie s (lineární interpolace na mřížce).
+    /// Cena opce dnes při ceně akcie s: na mřížce lineární interpolace, mimo ni (tam se „teplo“
+    /// ze zalomení nedostalo) stejná hodnota jako v okrajové podmínce.
     pub fn value(&self, s: f64) -> f64 {
         let c = &self.contract;
         let x = s.ln() + (c.rate - 0.5 * c.sigma * c.sigma) * c.maturity;
         let (lo, dx) = (self.x[0], self.x[1] - self.x[0]);
-        let position = ((x - lo) / dx).clamp(0.0, (self.x.len() - 1) as f64);
+        let discount = (-c.rate * c.maturity).exp();
+        let position = (x - lo) / dx;
+        if !(0.0..=(self.x.len() - 1) as f64).contains(&position) {
+            return discount * far_value(c, x, c.maturity);
+        }
         let i = (position.floor() as usize).min(self.x.len() - 2);
         let w = position - i as f64;
         let u = (1.0 - w) * self.u[i] + w * self.u[i + 1];
-        (-c.rate * c.maturity).exp() * u
+        discount * u
     }
 
     /// Rozsah cen akcie, který mřížka pokrývá.
@@ -340,5 +348,28 @@ mod tests {
             100.0 - 100.0 * (-0.04f64).exp(),
             1e-9
         ));
+    }
+
+    // Při malé volatilitě mřížka nepokryje celý graf. I mimo ni musí cena souhlasit se vzorcem.
+    #[test]
+    fn heat_solution_is_right_outside_grid() {
+        for kind in OptionKind::ALL {
+            for (strike, sigma) in [(100.0, 0.05), (60.0, 0.1), (140.0, 0.05)] {
+                let contract = |s0| Contract {
+                    kind,
+                    s0,
+                    strike,
+                    rate: 0.04,
+                    sigma,
+                    maturity: 1.0,
+                };
+                let solution = HeatSolution::solve(contract(100.0), 160, 0.4);
+                for s in 50..=150 {
+                    let s = f64::from(s);
+                    let error = (solution.value(s) - price(&contract(s))).abs();
+                    assert!(error < 0.003, "{kind:?} K={strike} S={s}: {error}");
+                }
+            }
+        }
     }
 }

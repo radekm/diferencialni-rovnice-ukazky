@@ -5,12 +5,13 @@
 use anyhow::bail;
 use egui::{Color32, RichText};
 use egui_plot::{
-    Bar, BarChart, Corner, HLine, Legend, Line, LineStyle, Plot, PlotBounds, Points, VLine,
+    Bar, BarChart, Corner, HLine, Legend, Line, LineStyle, PlotBounds, Points, VLine,
     uniform_grid_spacer,
 };
 
+use super::widgets::{number_slider, seed_controls, static_plot};
 use super::{
-    Lesson, Scene, axis_label, coarse_spacer, format_number, format_significant, log_label,
+    Lesson, Scene, coarse_spacer, format_count, format_number, format_significant, log_label,
     nice_spacer,
 };
 use crate::math::black_scholes::{self as bs, HeatSolution};
@@ -107,8 +108,8 @@ pub struct BlackScholesLesson {
     rate: f64,
     /// Cena akcie, pro kterou se ukazují čísla v tabulce.
     spot: f64,
-    // Monte Carlo: počet cest 10^paths_log a drift.
-    paths_log: f64,
+    // Monte Carlo: počet cest a drift.
+    paths: usize,
     use_mu: bool,
     mc_cache: Option<(McKey, McData)>,
     // Rovnice vedení tepla.
@@ -126,34 +127,12 @@ impl Default for BlackScholesLesson {
             sigma: 20.0,
             rate: 4.0,
             spot: 100.0,
-            paths_log: 3.0,
+            paths: 1000,
             use_mu: false,
             mc_cache: None,
             pieces: 20,
             ratio: 0.4,
         }
-    }
-}
-
-/// Graf bez možnosti posouvání a přibližování; rozsah os určí lekce.
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(150.0))
-        .height(height.max(120.0))
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .allow_double_click_reset(false)
-        .x_axis_formatter(axis_label)
-        .y_axis_formatter(axis_label)
-}
-
-fn seed_controls(ui: &mut egui::Ui, seed: &mut u64) {
-    ui.label("semínko:");
-    ui.add(egui::DragValue::new(seed).range(0..=u64::MAX / 2));
-    if ui.button("Nové semínko").clicked() {
-        *seed += 1;
     }
 }
 
@@ -191,21 +170,21 @@ impl BlackScholesLesson {
                 });
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.strike, 60.0..=140.0)
+                number_slider(&mut self.strike, 60.0..=140.0)
                     .step_by(1.0)
                     .text("realizační cena K")
                     .custom_formatter(|value, _| format_number(value, 0)),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.sigma, 5.0..=60.0)
+                number_slider(&mut self.sigma, 5.0..=60.0)
                     .step_by(1.0)
                     .text("volatilita σ (%)")
                     .custom_formatter(|value, _| format_number(value, 0)),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.rate, 0.0..=10.0)
+                number_slider(&mut self.rate, 0.0..=10.0)
                     .step_by(0.5)
                     .text("sazba r (%)")
                     .custom_formatter(|value, _| format_number(value, 1)),
@@ -217,7 +196,7 @@ impl BlackScholesLesson {
         self.common_controls(ui);
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.spot, S_RANGE.0..=S_RANGE.1)
+                number_slider(&mut self.spot, S_RANGE.0..=S_RANGE.1)
                     .step_by(1.0)
                     .text("cena akcie S pro tabulku")
                     .custom_formatter(|value, _| format_number(value, 0)),
@@ -382,10 +361,10 @@ impl BlackScholesLesson {
         self.common_controls(ui);
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.paths_log, 1.0..=5.0)
-                    .step_by(0.25)
+                number_slider(&mut self.paths, 10..=MAX_PATHS)
+                    .logarithmic(true)
                     .text("počet cest")
-                    .custom_formatter(|value, _| format_number(10f64.powf(value).round(), 0)),
+                    .custom_formatter(|value, _| format_count(value as usize)),
             );
             ui.add_space(8.0);
             ui.checkbox(
@@ -414,7 +393,7 @@ impl BlackScholesLesson {
         let Some((_, (all_prices, payoffs))) = &self.mc_cache else {
             return;
         };
-        let n = (10f64.powf(self.paths_log).round() as usize).clamp(10, MAX_PATHS);
+        let n = self.paths.clamp(10, MAX_PATHS);
         let used = &payoffs[..n];
         let estimate = stats::mean(used);
         let sd = stats::variance(used).sqrt();
@@ -552,7 +531,7 @@ impl BlackScholesLesson {
                     .striped(true)
                     .show(ui, |ui| {
                         ui.label("počet cest n");
-                        ui.label(n.to_string());
+                        ui.label(format_count(n));
                         ui.end_row();
                         ui.label("drift akcie v simulaci");
                         ui.label(format!("{} %", format_number(100.0 * drift, 1)));
@@ -560,7 +539,7 @@ impl BlackScholesLesson {
                         ui.label("odhad ceny");
                         ui.label(format_number(estimate, 3));
                         ui.end_row();
-                        ui.label("směrodatná chyba σ_V/√n");
+                        ui.label("směrodatná chyba σ(V)/√n");
                         ui.label(format_number(error, 3));
                         ui.end_row();
                         ui.label("vzorec");
@@ -596,13 +575,13 @@ impl BlackScholesLesson {
         self.common_controls(ui);
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.pieces, 10..=200)
+                number_slider(&mut self.pieces, 10..=200)
                     .logarithmic(true)
                     .text("kousků mřížky"),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.ratio, 0.1..=0.6)
+                number_slider(&mut self.ratio, 0.1..=0.6)
                     .step_by(0.01)
                     .text("poměr r = D·Δτ/Δx²")
                     .custom_formatter(|value, _| format_number(value, 2)),
@@ -823,11 +802,11 @@ impl Lesson for BlackScholesLesson {
             "l14-mc-1000" => self.mode = Mode::MonteCarlo,
             "l14-mc-100000" => {
                 self.mode = Mode::MonteCarlo;
-                self.paths_log = 5.0;
+                self.paths = MAX_PATHS;
             }
             "l14-mc-mu" => {
                 self.mode = Mode::MonteCarlo;
-                self.paths_log = 5.0;
+                self.paths = MAX_PATHS;
                 self.use_mu = true;
             }
             "l14-teplo-20" => self.mode = Mode::Heat,

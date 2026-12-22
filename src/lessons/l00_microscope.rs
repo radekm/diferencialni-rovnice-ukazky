@@ -6,9 +6,10 @@
 
 use anyhow::bail;
 use egui::{Align2, Color32, RichText};
-use egui_plot::{LineStyle, Plot, PlotBounds, PlotPoint, Points, Text};
+use egui_plot::{LineStyle, PlotBounds, PlotPoint, Points, Text};
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number, format_significant};
 use crate::math::microscope::{MicroscopeView, SampleFunction};
 
 const SCENES: &[Scene] = &[
@@ -70,14 +71,14 @@ impl Microscope {
                 });
             ui.add_space(16.0);
             ui.add(
-                egui::Slider::new(&mut self.x0, -2.0..=2.0)
+                number_slider(&mut self.x0, -2.0..=2.0)
                     .text("bod x₀")
                     .step_by(0.1)
                     .custom_formatter(|value, _| format_number(value, 1)),
             );
             ui.add_space(16.0);
             ui.add(
-                egui::Slider::new(&mut self.zoom, 1.0..=10_000.0)
+                number_slider(&mut self.zoom, 1.0..=10_000.0)
                     .logarithmic(true)
                     .text("zvětšení")
                     .custom_formatter(|value, _| format!("{}×", format_significant(value, 3))),
@@ -157,96 +158,86 @@ impl Microscope {
         // Popisky kousek vedle úseček (v jednotkách grafu).
         let offset = 0.04 * half_width;
 
-        Plot::new("l00_plot")
-            .width(width)
-            .height(height)
-            .allow_drag(false)
-            .allow_zoom(false)
-            .allow_scroll(false)
-            .allow_boxed_zoom(false)
-            .allow_double_click_reset(false)
-            .x_axis_formatter(axis_label)
-            .y_axis_formatter(axis_label)
-            .show(ui, |plot_ui| {
-                plot_ui.set_plot_bounds(bounds);
+        static_plot("l00_plot", width, height).show(ui, |plot_ui| {
+            plot_ui.set_plot_bounds(bounds);
+            plot_ui.line(
+                egui_plot::Line::new(function.label(), curve)
+                    .color(CURVE_COLOR)
+                    .width(2.5),
+            );
+            if self.show_tangent {
                 plot_ui.line(
-                    egui_plot::Line::new(function.label(), curve)
-                        .color(CURVE_COLOR)
-                        .width(2.5),
+                    egui_plot::Line::new(
+                        "tečna",
+                        vec![
+                            [x_left, view.tangent_at(x_left)],
+                            [x_right, view.tangent_at(x_right)],
+                        ],
+                    )
+                    .color(TANGENT_COLOR)
+                    .style(LineStyle::dashed_loose())
+                    .width(1.5),
                 );
-                if self.show_tangent {
-                    plot_ui.line(
-                        egui_plot::Line::new(
-                            "tečna",
-                            vec![
-                                [x_left, view.tangent_at(x_left)],
-                                [x_right, view.tangent_at(x_right)],
-                            ],
-                        )
-                        .color(TANGENT_COLOR)
-                        .style(LineStyle::dashed_loose())
-                        .width(1.5),
-                    );
-                    plot_ui.line(
-                        egui_plot::Line::new(
-                            "odchylka",
-                            vec![[x1, view.y0 + view.tangent_dy], [x1, view.y0 + view.dy]],
-                        )
-                        .color(ERROR_COLOR)
-                        .width(4.0),
-                    );
-                }
-                // Δx a Δy jako dvě samostatné úsečky. (Lomenou čáru se svislým úsekem by
-                // egui_plot bez allow_band(false) slil do vyplněného pásu.)
-                for (name, segment) in [
-                    ("Δx", vec![[view.x0, view.y0], [x1, view.y0]]),
-                    ("Δy", vec![[x1, view.y0], [x1, view.y0 + view.dy]]),
-                ] {
-                    plot_ui.line(
-                        egui_plot::Line::new(name, segment)
-                            .color(STEP_COLOR)
-                            .width(2.0),
-                    );
-                }
-                plot_ui.points(
-                    Points::new("body", vec![[view.x0, view.y0], [x1, view.y0 + view.dy]])
-                        .color(Color32::BLACK)
-                        .radius(5.0),
+                plot_ui.line(
+                    egui_plot::Line::new(
+                        "odchylka",
+                        vec![[x1, view.y0 + view.tangent_dy], [x1, view.y0 + view.dy]],
+                    )
+                    .color(ERROR_COLOR)
+                    .width(4.0),
                 );
-                let label = |plot_ui: &mut egui_plot::PlotUi<'_>, x, y, text: &str, anchor| {
-                    plot_ui.text(
-                        Text::new(
-                            text.to_owned(),
-                            PlotPoint::new(x, y),
-                            RichText::new(text).size(18.0),
-                        )
-                        .anchor(anchor)
-                        .color(Color32::BLACK),
-                    );
-                };
-                label(
-                    plot_ui,
-                    view.x0 - offset,
-                    view.y0,
-                    "P",
-                    Align2::RIGHT_BOTTOM,
+            }
+            // Δx a Δy jako dvě samostatné úsečky. (Lomenou čáru se svislým úsekem by
+            // egui_plot bez allow_band(false) slil do vyplněného pásu.)
+            for (name, segment) in [
+                ("Δx", vec![[view.x0, view.y0], [x1, view.y0]]),
+                ("Δy", vec![[x1, view.y0], [x1, view.y0 + view.dy]]),
+            ] {
+                plot_ui.line(
+                    egui_plot::Line::new(name, segment)
+                        .color(STEP_COLOR)
+                        .width(2.0),
                 );
-                label(
-                    plot_ui,
-                    x1 - offset,
-                    view.y0 + view.dy,
-                    "Q",
-                    Align2::RIGHT_BOTTOM,
+            }
+            plot_ui.points(
+                Points::new("body", vec![[view.x0, view.y0], [x1, view.y0 + view.dy]])
+                    .color(Color32::BLACK)
+                    .radius(5.0),
+            );
+            let label = |plot_ui: &mut egui_plot::PlotUi<'_>, x, y, text: &str, anchor| {
+                plot_ui.text(
+                    Text::new(
+                        text.to_owned(),
+                        PlotPoint::new(x, y),
+                        RichText::new(text).size(18.0),
+                    )
+                    .anchor(anchor)
+                    .color(Color32::BLACK),
                 );
-                label(
-                    plot_ui,
-                    center_x,
-                    view.y0 - offset,
-                    "Δx",
-                    Align2::CENTER_TOP,
-                );
-                label(plot_ui, x1 + offset, center_y, "Δy", Align2::LEFT_CENTER);
-            });
+            };
+            label(
+                plot_ui,
+                view.x0 - offset,
+                view.y0,
+                "P",
+                Align2::RIGHT_BOTTOM,
+            );
+            label(
+                plot_ui,
+                x1 - offset,
+                view.y0 + view.dy,
+                "Q",
+                Align2::RIGHT_BOTTOM,
+            );
+            label(
+                plot_ui,
+                center_x,
+                view.y0 - offset,
+                "Δx",
+                Align2::CENTER_TOP,
+            );
+            label(plot_ui, x1 + offset, center_y, "Δy", Align2::LEFT_CENTER);
+        });
     }
 }
 

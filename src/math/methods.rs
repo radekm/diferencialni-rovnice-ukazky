@@ -145,10 +145,11 @@ impl TestEquation {
 
     /// Absolutní chyba na konci intervalu.
     pub fn error(self, method: Method, steps: usize) -> f64 {
+        // `solve` vrací vždy aspoň počáteční bod, takže chyba nastat nemůže.
         let [t, y] = *self
             .solve(method, steps)
             .last()
-            .expect("řešení obsahuje aspoň počáteční bod");
+            .expect("solution contains the initial point");
         (y - self.exact(t)).abs()
     }
 }

@@ -2,9 +2,10 @@
 
 use anyhow::bail;
 use egui::{Color32, RichText};
-use egui_plot::{Line, Plot, PlotBounds, Points};
+use egui_plot::{Line, PlotBounds, Points};
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number, format_significant};
 use crate::math::ode;
 use crate::math::slope_field::FieldEquation;
 
@@ -103,7 +104,7 @@ impl SlopeField {
             if matches!(self.equation, FieldEquation::Growth { .. }) {
                 ui.add_space(16.0);
                 ui.add(
-                    egui::Slider::new(&mut self.k, -1.0..=1.0)
+                    number_slider(&mut self.k, -1.0..=1.0)
                         .step_by(0.05)
                         .text("k")
                         .custom_formatter(|value, _| format_number(value, 2)),
@@ -130,17 +131,9 @@ impl SlopeField {
 
         // Pod grafem musí zbýt místo na řádek se sklonem v místě myši.
         let plot_height = (ui.available_height() - 28.0).max(200.0);
-        let response = Plot::new("l01_plot")
-            .height(plot_height)
-            .allow_drag(false)
-            .allow_zoom(false)
-            .allow_scroll(false)
-            .allow_boxed_zoom(false)
-            .allow_double_click_reset(false)
+        let response = static_plot("l01_plot", ui.available_width(), plot_height)
             .x_axis_label("t")
             .y_axis_label("y")
-            .x_axis_formatter(axis_label)
-            .y_axis_formatter(axis_label)
             .show(ui, |plot_ui| {
                 plot_ui.set_plot_bounds(bounds);
 

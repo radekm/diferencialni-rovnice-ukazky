@@ -69,10 +69,15 @@ impl AutonomousEquation {
         }
     }
 
+    /// Je pravá strana nulová pro každé y (dy/dt = 0)? Pak je rovnovážný stav každé y.
+    pub fn is_identically_zero(self) -> bool {
+        matches!(self, Self::Affine { a, b } if a == 0.0 && b == 0.0)
+    }
+
     /// Všechny rovnovážné stavy seřazené podle velikosti. Počítají se přesně ze vzorců.
     pub fn equilibria(self) -> Vec<Equilibrium> {
         let roots: Vec<f64> = match self {
-            // Pro a = 0 a b = 0 je rovnovážný stav každé y; to na fázové přímce neukazujeme.
+            // Pro a = 0 a b = 0 je rovnovážný stav každé y (viz `is_identically_zero`).
             Self::Affine { a, b } => linear::affine_equilibrium(a, b).into_iter().collect(),
             Self::Logistic {
                 r,

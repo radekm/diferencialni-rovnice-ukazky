@@ -5,11 +5,12 @@
 use anyhow::bail;
 use egui::{Color32, RichText};
 use egui_plot::{
-    Corner, HLine, Legend, Line, LineStyle, Plot, PlotBounds, PlotImage, PlotPoint, Points,
-    Polygon, VLine,
+    Corner, HLine, Legend, Line, LineStyle, PlotBounds, PlotImage, PlotPoint, Points, Polygon,
+    VLine,
 };
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant, nice_spacer};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number, format_significant, nice_spacer};
 use crate::math::pde::{self, Boundary, Profile, Rod, Simulation};
 
 const SCENES: &[Scene] = &[
@@ -139,20 +140,6 @@ impl Default for HeatLesson {
             map_texture: None,
         }
     }
-}
-
-/// Graf bez možnosti posouvání a přibližování; rozsah os určí lekce.
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(150.0))
-        .height(height.max(60.0))
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .allow_double_click_reset(false)
-        .x_axis_formatter(axis_label)
-        .y_axis_formatter(axis_label)
 }
 
 /// Barva teploty: 0 °C tmavě modrá, 50 °C světle žlutá, 100 °C tmavě červená.
@@ -335,14 +322,14 @@ impl HeatLesson {
             let fixed = !self.insulated;
             ui.add_enabled(
                 fixed,
-                egui::Slider::new(&mut self.left, 0.0..=100.0)
+                number_slider(&mut self.left, 0.0..=100.0)
                     .step_by(1.0)
                     .text("levý konec (°C)")
                     .custom_formatter(|value, _| format_number(value, 0)),
             );
             ui.add_enabled(
                 fixed,
-                egui::Slider::new(&mut self.right, 0.0..=100.0)
+                number_slider(&mut self.right, 0.0..=100.0)
                     .step_by(1.0)
                     .text("pravý konec (°C)")
                     .custom_formatter(|value, _| format_number(value, 0)),
@@ -350,16 +337,16 @@ impl HeatLesson {
         });
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.diffusivity, 0.1..=2.0)
+                number_slider(&mut self.diffusivity, 0.1..=2.0)
                     .step_by(0.05)
                     .text("D (cm²/s)")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
             ui.add_space(8.0);
-            ui.add(egui::Slider::new(&mut self.segments, 10..=50).text("kousků mřížky"));
+            ui.add(number_slider(&mut self.segments, 10..=50).text("kousků mřížky"));
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.dt, 0.01..=0.2)
+                number_slider(&mut self.dt, 0.01..=0.2)
                     .step_by(0.005)
                     .text("krok Δt (s)")
                     .custom_formatter(|value, _| format_number(value, 3)),
@@ -379,7 +366,7 @@ impl HeatLesson {
                     self.time = 0.0;
                 }
                 ui.add(
-                    egui::Slider::new(&mut self.time, 0.0..=T_END)
+                    number_slider(&mut self.time, 0.0..=T_END)
                         .text("čas t (s)")
                         .custom_formatter(|value, _| format_number(value, 2)),
                 );
@@ -459,6 +446,16 @@ impl HeatLesson {
             .fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), &u| {
                 (lo.min(u), hi.max(u))
             });
+
+        // Po výbuchu nestabilního schématu můžou být teploty nekonečné nebo NaN.
+        let overflowed = state.iter().any(|u| !u.is_finite());
+        let temperature = |value: f64, digits: usize| {
+            if overflowed {
+                "přeteklo".to_owned()
+            } else {
+                format!("{} °C", format_significant(value, digits))
+            }
+        };
 
         let available = ui.available_size();
         let plot_width = available.x - SIDE_WIDTH - 16.0;
@@ -589,20 +586,17 @@ impl HeatLesson {
                         ui.label(steps_done.to_string());
                         ui.end_row();
                         ui.label("nejvyšší teplota");
-                        ui.label(format!("{} °C", format_significant(max_u, 4)));
+                        ui.label(temperature(max_u, 4));
                         ui.end_row();
                         ui.label("nejnižší teplota");
-                        ui.label(format!("{} °C", format_significant(min_u, 4)));
+                        ui.label(temperature(min_u, 4));
                         ui.end_row();
                         ui.label("průměrná teplota");
-                        ui.label(format!(
-                            "{} °C",
-                            format_significant(pde::mean_temperature(&state), 4)
-                        ));
+                        ui.label(temperature(pde::mean_temperature(&state), 4));
                         ui.end_row();
                         if let Some(error) = max_error {
                             ui.label("největší odchylka od přesného");
-                            ui.label(format!("{} °C", format_significant(error, 3)));
+                            ui.label(temperature(error, 3));
                             ui.end_row();
                         }
                     });

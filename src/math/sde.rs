@@ -66,9 +66,10 @@ impl Gbm {
     }
 
     /// Hustota S(t) (logaritmicko-normální rozdělení). ln S je normální, a protože
-    /// d(ln s) = ds/s, je hustota S hustota ln S dělená s.
+    /// d(ln s) = ds/s, je hustota S hustota ln S dělená s. Bez náhody (σ = 0 nebo t = 0) je S(t)
+    /// jediné číslo a hustotu nemá; vracíme 0.
     pub fn density(&self, t: f64, s: f64) -> f64 {
-        if s <= 0.0 {
+        if s <= 0.0 || self.sigma * t.sqrt() == 0.0 {
             return 0.0;
         }
         let m = self.s0.ln() + self.log_drift() * t;
@@ -474,5 +475,15 @@ mod tests {
             .map(|_| rng.standard_normal().powi(4))
             .collect();
         assert!(close(stats::mean(&fourth), 3.0, 0.05));
+    }
+
+    #[test]
+    fn density_without_noise_is_zero() {
+        let gbm = Gbm {
+            s0: 100.0,
+            mu: 0.08,
+            sigma: 0.0,
+        };
+        assert_eq!(gbm.density(1.0, gbm.median(1.0)), 0.0);
     }
 }

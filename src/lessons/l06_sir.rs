@@ -3,9 +3,10 @@
 
 use anyhow::bail;
 use egui::{Color32, RichText};
-use egui_plot::{Corner, HLine, Legend, Line, LineStyle, Plot, PlotBounds, Points, VLine};
+use egui_plot::{Corner, HLine, Legend, Line, LineStyle, PlotBounds, Points, VLine};
 
-use super::{Lesson, Scene, axis_label, format_number, nice_spacer};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number, nice_spacer};
 use crate::math::sir::{self, Sir, SirState};
 
 const SCENES: &[Scene] = &[
@@ -58,39 +59,25 @@ impl Default for SirLesson {
     }
 }
 
-/// Graf bez možnosti posouvání a přibližování; rozsah os určí lekce.
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(200.0))
-        .height(height.max(200.0))
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .allow_double_click_reset(false)
-        .x_axis_formatter(axis_label)
-        .y_axis_formatter(axis_label)
-}
-
 impl SirLesson {
     fn controls(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.beta, 0.05..=1.0)
+                number_slider(&mut self.beta, 0.05..=1.0)
                     .step_by(0.01)
                     .text("β (za den)")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.gamma, 0.02..=0.5)
+                number_slider(&mut self.gamma, 0.02..=0.5)
                     .step_by(0.01)
                     .text("γ (za den)")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.days, 50.0..=400.0)
+                number_slider(&mut self.days, 50.0..=400.0)
                     .step_by(10.0)
                     .text("dní")
                     .custom_formatter(|value, _| format_number(value, 0)),
@@ -98,14 +85,14 @@ impl SirLesson {
         });
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.vaccinated_percent, 0.0..=95.0)
+                number_slider(&mut self.vaccinated_percent, 0.0..=95.0)
                     .step_by(1.0)
                     .text("očkovaní %")
                     .custom_formatter(|value, _| format_number(value, 0)),
             );
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.infected_percent, 0.01..=5.0)
+                number_slider(&mut self.infected_percent, 0.01..=5.0)
                     .logarithmic(true)
                     .text("nakažení na začátku %")
                     .custom_formatter(|value, _| format_number(value, 2)),

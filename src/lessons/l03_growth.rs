@@ -2,9 +2,10 @@
 
 use anyhow::bail;
 use egui::{Color32, RichText};
-use egui_plot::{Legend, Line, LineStyle, Plot, Points};
+use egui_plot::{Legend, Line, LineStyle, Points};
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number, format_significant};
 use crate::math::growth;
 
 const SCENES: &[Scene] = &[
@@ -69,32 +70,18 @@ impl Default for GrowthLesson {
     }
 }
 
-/// Graf bez možnosti posouvání a přibližování (rozsah se přizpůsobí datům).
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(200.0))
-        .height(height.max(200.0))
-        .legend(Legend::default())
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .x_axis_formatter(axis_label)
-        .y_axis_formatter(axis_label)
-}
-
 impl GrowthLesson {
     fn growth_ui(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.k, -1.0..=1.0)
+                number_slider(&mut self.k, -1.0..=1.0)
                     .step_by(0.01)
                     .text("k")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
             ui.add_space(16.0);
             ui.add(
-                egui::Slider::new(&mut self.y0, 0.5..=5.0)
+                number_slider(&mut self.y0, 0.5..=5.0)
                     .step_by(0.1)
                     .text("y(0)")
                     .custom_formatter(|value, _| format_number(value, 1)),
@@ -124,6 +111,7 @@ impl GrowthLesson {
                 available.x - SIDE_WIDTH - 16.0,
                 available.y,
             )
+            .legend(Legend::default())
             .include_y(0.0)
             .x_axis_label("t")
             .y_axis_label("y")
@@ -134,7 +122,8 @@ impl GrowthLesson {
                         Line::new("", vec![[t, 0.0], [t, y], [0.0, y]])
                             .color(MARK_COLOR)
                             .style(LineStyle::dotted_loose())
-                            .width(1.0),
+                            .width(1.0)
+                            .allow_band(false),
                     );
                 }
                 plot_ui.line(
@@ -213,21 +202,21 @@ impl GrowthLesson {
     fn interest_ui(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.principal, 1.0..=10_000.0)
+                number_slider(&mut self.principal, 1.0..=10_000.0)
                     .logarithmic(true)
                     .text("vklad (Kč)")
                     .custom_formatter(|value, _| format_number(value, 0)),
             );
             ui.add_space(16.0);
             ui.add(
-                egui::Slider::new(&mut self.rate_percent, 0.0..=100.0)
+                number_slider(&mut self.rate_percent, 0.0..=100.0)
                     .step_by(0.5)
                     .text("úrok % ročně")
                     .custom_formatter(|value, _| format_number(value, 1)),
             );
             ui.add_space(16.0);
             ui.add(
-                egui::Slider::new(&mut self.years, 1.0..=30.0)
+                number_slider(&mut self.years, 1.0..=30.0)
                     .step_by(1.0)
                     .text("let")
                     .custom_formatter(|value, _| format_number(value, 0)),
@@ -252,6 +241,7 @@ impl GrowthLesson {
                 available.x - SIDE_WIDTH - 16.0,
                 available.y,
             )
+            .legend(Legend::default())
             .x_axis_label("roky")
             .y_axis_label("Kč")
             .show(ui, |plot_ui| {

@@ -4,13 +4,14 @@
 use anyhow::bail;
 use egui::{Color32, RichText};
 use egui_plot::{
-    Bar, BarChart, Corner, HLine, Legend, Line, LineStyle, Plot, PlotBounds, Points,
-    uniform_grid_spacer,
+    Bar, BarChart, Corner, HLine, Legend, Line, LineStyle, PlotBounds, Points, uniform_grid_spacer,
 };
 
+use super::widgets::{
+    PATH_COLORS, number_slider, path_color, path_points, power_slider, seed_controls, static_plot,
+};
 use super::{
-    Lesson, Scene, axis_label, coarse_spacer, format_number, format_significant, log_label,
-    nice_spacer,
+    Lesson, Scene, coarse_spacer, format_number, format_significant, log_label, nice_spacer,
 };
 use crate::math::brownian::{self, Scaling};
 use crate::math::rng::Rng;
@@ -55,14 +56,6 @@ const SCENES: &[Scene] = &[
     },
 ];
 
-const PATH_COLORS: [Color32; 6] = [
-    Color32::from_rgb(31, 119, 180),
-    Color32::from_rgb(255, 127, 14),
-    Color32::from_rgb(44, 160, 44),
-    Color32::from_rgb(148, 103, 189),
-    Color32::from_rgb(140, 86, 75),
-    Color32::from_rgb(23, 190, 207),
-];
 const BAND_COLOR: Color32 = Color32::from_rgb(214, 39, 40);
 const BAR_COLOR: Color32 = Color32::from_rgb(158, 202, 225);
 const MEAN_COLOR: Color32 = Color32::from_rgb(40, 40, 40);
@@ -134,53 +127,17 @@ impl Default for BrownianLesson {
     }
 }
 
-/// Graf bez možnosti posouvání a přibližování; rozsah os určí lekce.
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(150.0))
-        .height(height.max(150.0))
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .allow_double_click_reset(false)
-        .x_axis_formatter(axis_label)
-        .y_axis_formatter(axis_label)
-}
-
-fn path_color(index: usize) -> Color32 {
-    PATH_COLORS[index % PATH_COLORS.len()].gamma_multiply(0.8)
-}
-
-/// Body cesty v časech 0, dt, 2·dt, … (nejvýš `max_points` bodů, ostatní se přeskočí).
-fn path_points(path: &[f64], dt: f64, max_points: usize) -> Vec<[f64; 2]> {
-    let stride = path.len().div_ceil(max_points).max(1);
-    path.iter()
-        .enumerate()
-        .filter(|(i, _)| i % stride == 0 || *i == path.len() - 1)
-        .map(|(i, &x)| [dt * i as f64, x])
-        .collect()
-}
-
-fn seed_controls(ui: &mut egui::Ui, seed: &mut u64) {
-    ui.label("semínko:");
-    ui.add(egui::DragValue::new(seed).range(0..=u64::MAX / 2));
-    if ui.button("Nové semínko").clicked() {
-        *seed += 1;
-    }
-}
-
 impl BrownianLesson {
     fn walks_ui(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.walkers, 10..=5000)
+                number_slider(&mut self.walkers, 10..=5000)
                     .logarithmic(true)
                     .text("chodců"),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.steps, 10..=1000)
+                number_slider(&mut self.steps, 10..=1000)
                     .logarithmic(true)
                     .text("kroků"),
             );
@@ -354,7 +311,7 @@ impl BrownianLesson {
                 });
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.refine_steps, 1..=4096)
+                number_slider(&mut self.refine_steps, 1..=4096)
                     .logarithmic(true)
                     .text("kroků do času 1"),
             );
@@ -501,11 +458,7 @@ impl BrownianLesson {
 
     fn microscope_ui(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
-            ui.add(
-                egui::Slider::new(&mut self.zoom, 0..=6)
-                    .text("zvětšení v čase")
-                    .custom_formatter(|value, _| format!("{}×", 4u32.pow(value as u32))),
-            );
+            ui.add(power_slider(&mut self.zoom, 6, 4, "×").text("zvětšení v čase"));
             ui.add_space(8.0);
             ui.checkbox(&mut self.sqrt_scaling, "svisle zvětšit jen √-krát");
             ui.add_space(8.0);
@@ -658,14 +611,14 @@ impl BrownianLesson {
     fn drift_ui(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.mu, -20.0..=30.0)
+                number_slider(&mut self.mu, -20.0..=30.0)
                     .step_by(0.5)
                     .text("drift μ (% za rok)")
                     .custom_formatter(|value, _| format_number(value, 1)),
             );
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.sigma, 0.0..=50.0)
+                number_slider(&mut self.sigma, 0.0..=50.0)
                     .step_by(0.5)
                     .text("volatilita σ (% za rok)")
                     .custom_formatter(|value, _| format_number(value, 1)),
@@ -673,7 +626,7 @@ impl BrownianLesson {
         });
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.horizon, 0.004..=50.0)
+                number_slider(&mut self.horizon, 0.004..=50.0)
                     .logarithmic(true)
                     .text("doba T (roky)")
                     .custom_formatter(|value, _| format_significant(value, 3)),

@@ -94,7 +94,7 @@ const INTER_REGULAR: &[u8] = include_bytes!("../assets/fonts/Inter-Regular.ttf")
 
 /// Inter se použije pro proporcionální i neproporcionální text. Písmo s pevnou šířkou
 /// znaků zatím nepotřebujeme.
-fn font_definitions() -> egui::FontDefinitions {
+pub fn font_definitions() -> egui::FontDefinitions {
     let mut fonts = egui::FontDefinitions::empty();
     fonts.font_data.insert(
         "inter".to_owned(),

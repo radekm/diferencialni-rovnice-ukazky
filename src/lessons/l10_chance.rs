@@ -4,12 +4,13 @@
 use anyhow::bail;
 use egui::{Color32, RichText};
 use egui_plot::{
-    Bar, BarChart, Corner, FilledArea, HLine, Legend, Line, LineStyle, Plot, PlotBounds, Points,
-    VLine, uniform_grid_spacer,
+    Bar, BarChart, Corner, FilledArea, HLine, Legend, Line, LineStyle, PlotBounds, Points, VLine,
+    uniform_grid_spacer,
 };
 
+use super::widgets::{PATH_COLORS, number_slider, seed_controls, static_plot};
 use super::{
-    Lesson, Scene, axis_label, coarse_spacer, format_number, format_significant, log_label,
+    Lesson, Scene, coarse_spacer, format_count, format_number, format_significant, log_label,
     nice_spacer,
 };
 use crate::math::stats::{self, Experiment, Histogram};
@@ -53,13 +54,6 @@ const BAR_COLOR: Color32 = Color32::from_rgb(158, 202, 225);
 const EXACT_COLOR: Color32 = Color32::from_rgb(31, 119, 180);
 const NORMAL_COLOR: Color32 = Color32::from_rgb(214, 39, 40);
 const AREA_COLOR: Color32 = Color32::from_rgba_premultiplied(214, 39, 40, 70);
-const PATH_COLORS: [Color32; 5] = [
-    Color32::from_rgb(31, 119, 180),
-    Color32::from_rgb(255, 127, 14),
-    Color32::from_rgb(44, 160, 44),
-    Color32::from_rgb(148, 103, 189),
-    Color32::from_rgb(140, 86, 75),
-];
 
 const SIDE_WIDTH: f32 = 320.0;
 /// Kolik řad hodů kostkou ukazuje graf běžícího průměru.
@@ -124,32 +118,6 @@ impl Default for ChanceLesson {
     }
 }
 
-/// Graf bez možnosti posouvání a přibližování; rozsah os určí lekce.
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(200.0))
-        .height(height.max(150.0))
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .allow_double_click_reset(false)
-        .y_axis_formatter(axis_label)
-}
-
-/// Popisek počtu: 10 000 místo 10000.
-fn format_count(value: usize) -> String {
-    let digits = value.to_string();
-    let mut result = String::new();
-    for (i, c) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i).is_multiple_of(3) {
-            result.push(' ');
-        }
-        result.push(c);
-    }
-    result
-}
-
 impl ChanceLesson {
     fn sums_ui(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
@@ -163,21 +131,17 @@ impl ChanceLesson {
                     }
                 });
             ui.add_space(8.0);
-            ui.add(egui::Slider::new(&mut self.n, 1..=100).text("sčítaných pokusů n"));
+            ui.add(number_slider(&mut self.n, 1..=100).text("sčítaných pokusů n"));
             ui.add_space(8.0);
             ui.add(
-                egui::Slider::new(&mut self.repetitions, 100..=100_000)
+                number_slider(&mut self.repetitions, 100..=100_000)
                     .logarithmic(true)
                     .text("opakování")
                     .custom_formatter(|value, _| format_count(value as usize)),
             );
         });
         ui.horizontal(|ui| {
-            ui.label("semínko:");
-            ui.add(egui::DragValue::new(&mut self.seed).range(0..=u64::MAX / 2));
-            if ui.button("Nové semínko").clicked() {
-                self.seed += 1;
-            }
+            seed_controls(ui, &mut self.seed);
             ui.add_space(8.0);
             if self.experiment.lattice_step().is_some() {
                 ui.checkbox(&mut self.show_exact, "přesné pravděpodobnosti");
@@ -280,7 +244,6 @@ impl ChanceLesson {
         ui.horizontal_top(|ui| {
             static_plot("l10_sums", available.x - SIDE_WIDTH - 16.0, available.y)
                 .legend(Legend::default().position(Corner::RightTop))
-                .x_axis_formatter(axis_label)
                 .x_grid_spacer(nice_spacer(0.5 * (x_max - x_min)))
                 .y_grid_spacer(coarse_spacer(y_max))
                 .x_axis_label("součet")
@@ -521,12 +484,16 @@ impl ChanceLesson {
                 self.sigma = 1.0;
                 self.a = -1.0;
                 self.b = 1.0;
+                self.a_infinite = false;
+                self.b_infinite = false;
             }
             if ui.button("IQ (μ = 100, σ = 15)").clicked() {
                 self.mu = 100.0;
                 self.sigma = 15.0;
                 self.a = 85.0;
                 self.b = 115.0;
+                self.a_infinite = false;
+                self.b_infinite = false;
             }
             ui.add_space(8.0);
             for k in [1.0, 2.0, 3.0] {
@@ -540,12 +507,12 @@ impl ChanceLesson {
         });
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.mu, -10.0..=200.0)
+                number_slider(&mut self.mu, -10.0..=200.0)
                     .text("μ")
                     .custom_formatter(|value, _| format_number(value, 1)),
             );
             ui.add(
-                egui::Slider::new(&mut self.sigma, 0.2..=40.0)
+                number_slider(&mut self.sigma, 0.2..=40.0)
                     .logarithmic(true)
                     .text("σ")
                     .custom_formatter(|value, _| format_number(value, 2)),
@@ -557,7 +524,7 @@ impl ChanceLesson {
             ui.checkbox(&mut self.a_infinite, "a = −∞");
             ui.add_enabled(
                 !self.a_infinite,
-                egui::Slider::new(&mut self.a, lo..=hi)
+                number_slider(&mut self.a, lo..=hi)
                     .text("a")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
@@ -565,7 +532,7 @@ impl ChanceLesson {
             ui.checkbox(&mut self.b_infinite, "b = +∞");
             ui.add_enabled(
                 !self.b_infinite,
-                egui::Slider::new(&mut self.b, lo..=hi)
+                number_slider(&mut self.b, lo..=hi)
                     .text("b")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
@@ -611,7 +578,6 @@ impl ChanceLesson {
         ui.horizontal_top(|ui| {
             static_plot("l10_normal", available.x - SIDE_WIDTH - 16.0, available.y)
                 .legend(Legend::default().position(Corner::RightTop))
-                .x_axis_formatter(axis_label)
                 .x_grid_spacer(nice_spacer(0.5 * (hi - lo)))
                 .y_grid_spacer(coarse_spacer(peak * 1.15))
                 .x_axis_label("x")

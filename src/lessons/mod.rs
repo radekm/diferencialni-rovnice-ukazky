@@ -16,6 +16,7 @@ mod l11_brownian;
 mod l12_ito;
 mod l13_options;
 mod l14_black_scholes;
+mod widgets;
 
 use anyhow::bail;
 
@@ -45,23 +46,65 @@ pub trait Lesson {
     fn apply_scene(&mut self, scene_id: &str) -> anyhow::Result<()>;
 }
 
-/// Naformátuje číslo s daným počtem desetinných míst a s desetinnou čárkou, jak je v češtině zvykem.
+/// Naformátuje číslo s daným počtem desetinných míst, s desetinnou čárkou, jak je v češtině
+/// zvykem, a s typografickým minusem (−). Záporné číslo, které se zaokrouhlí na nulu, je `0`.
+/// Obrovská čísla se zapíšou s exponentem a výsledek, který přetekl (nekonečno, NaN), slovem.
 pub fn format_number(value: f64, decimals: usize) -> String {
-    format!("{value:.decimals$}").replace('.', ",")
+    if !value.is_finite() {
+        return "přeteklo".to_owned();
+    }
+    if value.abs() >= 1e12 {
+        return format_significant(value, 4);
+    }
+    let digits = format!("{:.decimals$}", value.abs()).replace('.', ",");
+    let is_zero = digits.chars().all(|c| matches!(c, '0' | ','));
+    if value < 0.0 && !is_zero {
+        format!("−{digits}")
+    } else {
+        digits
+    }
+}
+
+/// Druhý sčítanec ve vzorci: znaménko, mezera a velikost čísla (`+ 5`, `− 15`), aby ve vzorci
+/// nevzniklo „20 + −15“. Velikost čísla naformátuje `format`.
+pub fn format_term(value: f64, format: impl Fn(f64) -> String) -> String {
+    let sign = if value < 0.0 { '−' } else { '+' };
+    format!("{sign} {}", format(value.abs()))
+}
+
+/// Popisek počtu: 10 000 místo 10000.
+fn format_count(value: usize) -> String {
+    let digits = value.to_string();
+    let mut result = String::new();
+    for (i, c) in digits.chars().enumerate() {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
+            result.push(' ');
+        }
+        result.push(c);
+    }
+    result
 }
 
 /// Naformátuje číslo na daný počet platných číslic, s desetinnou čárkou a bez koncových
-/// nul (`2,010` → `2,01`). Velmi malá čísla zapíše jako `1·10⁻⁸`, aby se nemusely počítat nuly.
+/// nul (`2,010` → `2,01`). Velmi malá a obrovská čísla zapíše jako `1·10⁻⁸` nebo `3·10²⁰`, aby se
+/// nemusely počítat nuly.
 pub fn format_significant(value: f64, digits: usize) -> String {
     if value == 0.0 || !value.is_finite() {
         return format_number(value, 0);
     }
     let magnitude = value.abs().log10().floor() as i32;
-    if magnitude >= -4 {
+    if (-4..9).contains(&magnitude) {
         let decimals = (digits as i32 - 1 - magnitude).max(0) as usize;
         return trim_zeros(format_number(value, decimals));
     }
-    let mantissa = value / 10f64.powi(magnitude);
+    let mut magnitude = magnitude;
+    let mut mantissa = value / 10f64.powi(magnitude);
+    // Zaokrouhlením může mantisa přetéct na 10 (9,99·10⁻⁶ na dvě číslice), pak je to 1·10⁻⁵.
+    let rounding = 10f64.powi(digits.saturating_sub(1) as i32);
+    if (mantissa.abs() * rounding).round() >= 10.0 * rounding {
+        magnitude += 1;
+        mantissa = value.signum();
+    }
     format!(
         "{}·10{}",
         trim_zeros(format_number(mantissa, digits.saturating_sub(1))),
@@ -194,7 +237,8 @@ mod tests {
     #[test]
     fn format_number_uses_decimal_comma() {
         assert_eq!(format_number(0.1666, 2), "0,17");
-        assert_eq!(format_number(-3.0, 1), "-3,0");
+        assert_eq!(format_number(-3.0, 1), "−3,0");
+        assert_eq!(format_number(-0.004, 2), "0,00");
     }
 
     #[test]
@@ -206,7 +250,23 @@ mod tests {
         assert_eq!(format_significant(1234.6, 3), "1235");
         assert_eq!(format_significant(0.0, 3), "0");
         assert_eq!(format_significant(1.0e-8, 2), "1·10⁻⁸");
-        assert_eq!(format_significant(-2.5e-6, 2), "-2,5·10⁻⁶");
+        assert_eq!(format_significant(-2.5e-6, 2), "−2,5·10⁻⁶");
+        assert_eq!(format_significant(3.0e20, 3), "3·10²⁰");
+        assert_eq!(format_significant(f64::NAN, 3), "přeteklo");
+        assert_eq!(format_significant(9.99e-6, 2), "1·10⁻⁵");
+        assert_eq!(format_significant(-9.996e-5, 3), "−1·10⁻⁴");
+    }
+
+    #[test]
+    fn format_term_puts_sign_first() {
+        assert_eq!(format_term(-15.0, |v| format_number(v, 0)), "− 15");
+        assert_eq!(format_term(2.5, |v| format_number(v, 1)), "+ 2,5");
+    }
+
+    #[test]
+    fn format_count_groups_thousands() {
+        assert_eq!(format_count(999), "999");
+        assert_eq!(format_count(100_000), "100 000");
     }
 
     #[test]
@@ -234,5 +294,57 @@ mod tests {
                 lesson.apply_scene(scene.id).unwrap();
             }
         }
+    }
+
+    /// Popisky, které by na obrazovce znamenaly chybu: nečíselné hodnoty a dvě znaménka za sebou.
+    fn suspicious(text: &str) -> bool {
+        let not_a_number = text
+            .split(|c: char| !c.is_alphabetic())
+            .any(|word| word == "NaN" || word == "inf");
+        // Tak dlouhé číslo bez exponentu nikdo nepřečte.
+        let longest_number = text
+            .split(|c: char| !c.is_ascii_digit())
+            .map(str::len)
+            .max()
+            .unwrap_or(0);
+        not_a_number
+            || longest_number > 12
+            || ["+ −", "− −", "+ -", "− -", "--", "−-"]
+                .iter()
+                .any(|pattern| text.contains(pattern))
+    }
+
+    #[test]
+    fn scenes_render_without_broken_numbers() {
+        for mut lesson in all_lessons() {
+            for scene in lesson.scenes() {
+                lesson.apply_scene(scene.id).unwrap();
+                for text in widgets::testing::render(lesson.as_mut()) {
+                    assert!(!suspicious(&text), "{}: {text}", scene.id);
+                }
+            }
+        }
+    }
+
+    // Všechny posuvníky na minimu a pak na maximu: nic nesmí spadnout ani ukázat NaN.
+    #[test]
+    fn scenes_survive_extreme_sliders() {
+        use widgets::testing::{Extreme, force_sliders, render};
+        let mut found = Vec::new();
+        for extreme in [Extreme::Min, Extreme::Max] {
+            force_sliders(Some(extreme));
+            for mut lesson in all_lessons() {
+                for scene in lesson.scenes() {
+                    lesson.apply_scene(scene.id).unwrap();
+                    for text in render(lesson.as_mut()) {
+                        if suspicious(&text) {
+                            found.push(format!("{} {extreme:?}: {text}", scene.id));
+                        }
+                    }
+                }
+            }
+        }
+        force_sliders(None);
+        assert!(found.is_empty(), "{}", found.join("\n"));
     }
 }

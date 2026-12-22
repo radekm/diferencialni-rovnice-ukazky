@@ -76,15 +76,28 @@ pub struct Cycle {
 /// Krok, se kterým se počítá oběh (v letech).
 const CYCLE_STEP: f64 = 0.001;
 /// Nejdelší doba, po kterou oběh hledáme.
-const CYCLE_MAX_TIME: f64 = 500.0;
+pub const CYCLE_MAX_TIME: f64 = 500.0;
+
+/// Proč oběh kolem rovnováhy neexistuje nebo ho neznáme.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NoCycle {
+    /// Start leží přímo v rovnováze, nic se nemění.
+    AtEquilibrium,
+    /// Start nemá obě populace kladné, trajektorie není uzavřená smyčka.
+    OutsideQuadrant,
+    /// Oběh se do `CYCLE_MAX_TIME` nestihl uzavřít.
+    TooLong,
+}
 
 /// Spočítá jeden oběh trajektorie z bodu `start` kolem rovnováhy. Oběh pozná podle toho,
-/// že úhel průvodiče od rovnováhy k bodu urazí celých 2π. Vrací `None`, pokud start leží
-/// v rovnováze nebo mimo kladný kvadrant, nebo se oběh nepodaří dokončit.
-pub fn cycle(model: LotkaVolterra, start: [f64; 2]) -> Option<Cycle> {
+/// že úhel průvodiče od rovnováhy k bodu urazí celých 2π.
+pub fn cycle(model: LotkaVolterra, start: [f64; 2]) -> Result<Cycle, NoCycle> {
     let [ex, ey] = model.equilibrium();
-    if start[0] <= 0.0 || start[1] <= 0.0 || (start[0] - ex).hypot(start[1] - ey) < 1e-9 {
-        return None;
+    if start[0] <= 0.0 || start[1] <= 0.0 {
+        return Err(NoCycle::OutsideQuadrant);
+    }
+    if (start[0] - ex).hypot(start[1] - ey) < 1e-9 {
+        return Err(NoCycle::AtEquilibrium);
     }
     let angle = |[x, y]: [f64; 2]| (y - ey).atan2(x - ex);
     let mut state = start;
@@ -122,7 +135,7 @@ pub fn cycle(model: LotkaVolterra, start: [f64; 2]) -> Option<Cycle> {
             cycle.period = t + h;
             cycle.x_mean = x_area / cycle.period;
             cycle.y_mean = y_area / cycle.period;
-            return Some(cycle);
+            return Ok(cycle);
         }
         turned += delta;
         x_area += 0.5 * (state[0] + next[0]) * CYCLE_STEP;
@@ -135,7 +148,7 @@ pub fn cycle(model: LotkaVolterra, start: [f64; 2]) -> Option<Cycle> {
         cycle.y_min = cycle.y_min.min(state[1]);
         cycle.y_max = cycle.y_max.max(state[1]);
     }
-    None
+    Err(NoCycle::TooLong)
 }
 
 /// Ukázkové soustavy ve fázové rovině.
@@ -335,5 +348,20 @@ mod tests {
         ));
         // Stav (25, 5): zajíci přibývají rychlostí 12,5, rysi se nemění.
         assert_eq!(m.velocity([25.0, 5.0]), [12.5, 0.0]);
+    }
+
+    #[test]
+    fn missing_cycle_has_reason() {
+        let model = LotkaVolterra::DEFAULT;
+        assert_eq!(cycle(model, [25.0, 10.0]), Err(NoCycle::AtEquilibrium));
+        assert_eq!(cycle(model, [25.0, 0.0]), Err(NoCycle::OutsideQuadrant));
+        // Obří první vlna dravců stlačí kořist skoro na nulu a ta se vzpamatovává celá staletí.
+        let slow = LotkaVolterra {
+            a: 0.2,
+            b: 0.3,
+            c: 0.02,
+            d: 0.1,
+        };
+        assert_eq!(cycle(slow, [100.0, 40.0]), Err(NoCycle::TooLong));
     }
 }

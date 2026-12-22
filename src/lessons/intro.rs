@@ -1,9 +1,10 @@
 //! Úvodní stránka aplikace: co program umí a jak ho používat.
 
 use anyhow::bail;
-use egui_plot::{Legend, Line, Plot};
+use egui_plot::{Legend, Line};
 
-use super::{Lesson, Scene, axis_label, format_number};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number};
 
 const SCENES: &[Scene] = &[Scene {
     id: "uvod",
@@ -42,16 +43,13 @@ impl Lesson for Intro {
              Každá lekce v levém panelu má svou vizualizaci, se kterou si můžeš hrát.",
         );
         ui.add_space(8.0);
-        ui.add(egui::Slider::new(&mut self.curve_count, 1..=10).text("počet křivek"));
+        ui.add(number_slider(&mut self.curve_count, 1..=10).text("počet křivek"));
         ui.add_space(8.0);
 
-        Plot::new("intro_plot")
+        static_plot("intro_plot", ui.available_width(), ui.available_height())
             .legend(Legend::default())
             .include_y(0.0)
             .include_y(1.1)
-            // Popisky os s desetinnou čárkou.
-            .x_axis_formatter(axis_label)
-            .y_axis_formatter(axis_label)
             .show(ui, |plot_ui| {
                 for i in 0..self.curve_count {
                     // Počáteční hodnoty rovnoměrně mezi 0 a 1 (bez krajních bodů).

@@ -3,9 +3,10 @@
 
 use anyhow::bail;
 use egui::{Color32, RichText};
-use egui_plot::{Corner, Legend, Line, LineStyle, Plot, PlotBounds, Points, uniform_grid_spacer};
+use egui_plot::{Corner, Legend, Line, LineStyle, PlotBounds, Points, uniform_grid_spacer};
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant, log_label};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number, format_significant, log_label};
 use crate::math::methods::{self, Method, TestEquation};
 
 const SCENES: &[Scene] = &[
@@ -69,18 +70,6 @@ impl Default for MethodsLesson {
     }
 }
 
-/// Graf bez možnosti posouvání a přibližování; rozsah os určí lekce.
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(200.0))
-        .height(height.max(200.0))
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .allow_double_click_reset(false)
-}
-
 /// Počty kroků pro graf chyby: 1, 1,6, 2,5, 4, 6,3, 10, … zaokrouhleno, bez opakování.
 fn step_counts() -> Vec<usize> {
     let mut counts: Vec<usize> = (0..=MAX_STEPS_EXPONENT * POINTS_PER_DECADE)
@@ -131,7 +120,7 @@ impl MethodsLesson {
             self.equation_combo(ui);
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.step, 0.01..=0.5)
+                number_slider(&mut self.step, 0.01..=0.5)
                     .step_by(0.005)
                     .text("krok h")
                     .custom_formatter(|value, _| format_number(value, 3)),
@@ -184,8 +173,6 @@ impl MethodsLesson {
         ui.horizontal_top(|ui| {
             static_plot("l08_compare", available.x - SIDE_WIDTH - 16.0, available.y)
                 .legend(Legend::default().position(Corner::LeftTop))
-                .x_axis_formatter(axis_label)
-                .y_axis_formatter(axis_label)
                 .x_axis_label("t")
                 .y_axis_label("y")
                 .show(ui, |plot_ui| {

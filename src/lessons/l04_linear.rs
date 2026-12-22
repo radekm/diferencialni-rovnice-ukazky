@@ -3,11 +3,10 @@
 
 use anyhow::bail;
 use egui::{Color32, RichText};
-use egui_plot::{
-    Arrows, Corner, HLine, Legend, Line, LineStyle, MarkerShape, Plot, PlotBounds, Points,
-};
+use egui_plot::{Arrows, Corner, HLine, Legend, Line, LineStyle, MarkerShape, PlotBounds, Points};
 
-use super::{Lesson, Scene, axis_label, format_number, format_significant, nice_spacer};
+use super::widgets::{number_slider, static_plot};
+use super::{Lesson, Scene, format_number, format_significant, format_term, nice_spacer};
 use crate::math::linear;
 use crate::math::ode;
 use crate::math::phase_line::{AutonomousEquation, Stability};
@@ -151,21 +150,6 @@ impl Default for LinearLesson {
     }
 }
 
-/// Graf bez možnosti posouvání a přibližování; rozsah os určí lekce.
-fn static_plot(id: &str, width: f32, height: f32) -> Plot<'static> {
-    Plot::new(id)
-        .width(width.max(200.0))
-        .height(height.max(200.0))
-        .legend(Legend::default())
-        .allow_drag(false)
-        .allow_zoom(false)
-        .allow_scroll(false)
-        .allow_boxed_zoom(false)
-        .allow_double_click_reset(false)
-        .x_axis_formatter(axis_label)
-        .y_axis_formatter(axis_label)
-}
-
 /// Navzorkuje funkci na intervalu [from, to].
 fn sample(from: f64, to: f64, count: usize, f: impl Fn(f64) -> f64) -> Vec<[f64; 2]> {
     (0..=count)
@@ -203,20 +187,20 @@ impl LinearLesson {
     fn cooling_ui(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.initial_temp, 0.0..=100.0)
+                number_slider(&mut self.initial_temp, 0.0..=100.0)
                     .step_by(1.0)
                     .text("T(0) °C"),
             );
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.ambient, -10.0..=40.0)
+                number_slider(&mut self.ambient, -10.0..=40.0)
                     .step_by(1.0)
                     .text("okolí °C")
                     .custom_formatter(|value, _| format_number(value, 0)),
             );
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.cooling_k, 0.01..=0.5)
+                number_slider(&mut self.cooling_k, 0.01..=0.5)
                     .step_by(0.01)
                     .text("k (za minutu)")
                     .custom_formatter(|value, _| format_number(value, 2)),
@@ -224,7 +208,7 @@ impl LinearLesson {
         });
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.target, 0.0..=100.0)
+                number_slider(&mut self.target, 0.0..=100.0)
                     .step_by(1.0)
                     .text("cílová teplota °C"),
             );
@@ -247,6 +231,7 @@ impl LinearLesson {
         let available = ui.available_size();
         ui.horizontal_top(|ui| {
             static_plot("l04_cooling", available.x - SIDE_WIDTH - 16.0, available.y)
+                .legend(Legend::default())
                 .x_axis_label("čas (min)")
                 .y_axis_label("teplota (°C)")
                 .show(ui, |plot_ui| {
@@ -291,16 +276,21 @@ impl LinearLesson {
                 ui.set_width(SIDE_WIDTH);
                 ui.label(RichText::new("Newtonův zákon ochlazování").strong());
                 ui.label(format!(
-                    "dT/dt = −{}·(T − {})",
+                    "dT/dt = −{}·(T {})",
                     format_number(k, 2),
-                    format_number(ambient, 0)
+                    // Pro 0 °C zůstane „T − 0“.
+                    if ambient == 0.0 {
+                        "− 0".to_owned()
+                    } else {
+                        format_term(-ambient, |v| format_number(v, 0))
+                    }
                 ));
                 ui.add_space(4.0);
                 ui.label(RichText::new("Řešení").strong());
                 ui.label(format!(
-                    "T(t) = {} + {}·e^(−{}·t)",
+                    "T(t) = {} {}·e^(−{}·t)",
                     format_number(ambient, 0),
-                    format_number(initial - ambient, 0),
+                    format_term(initial - ambient, |v| format_number(v, 0)),
                     format_number(k, 2)
                 ));
                 ui.add_space(6.0);
@@ -391,14 +381,14 @@ impl LinearLesson {
             match self.phase_kind {
                 PhaseKind::Affine => {
                     ui.add(
-                        egui::Slider::new(&mut self.a, -1.0..=1.0)
+                        number_slider(&mut self.a, -1.0..=1.0)
                             .step_by(0.05)
                             .text("a")
                             .custom_formatter(|value, _| format_number(value, 2)),
                     );
                     ui.add_space(12.0);
                     ui.add(
-                        egui::Slider::new(&mut self.b, -2.0..=2.0)
+                        number_slider(&mut self.b, -2.0..=2.0)
                             .step_by(0.1)
                             .text("b")
                             .custom_formatter(|value, _| format_number(value, 1)),
@@ -406,21 +396,21 @@ impl LinearLesson {
                 }
                 PhaseKind::Logistic => {
                     ui.add(
-                        egui::Slider::new(&mut self.phase_r, 0.2..=2.0)
+                        number_slider(&mut self.phase_r, 0.2..=2.0)
                             .step_by(0.1)
                             .text("r")
                             .custom_formatter(|value, _| format_number(value, 1)),
                     );
                     ui.add_space(12.0);
                     ui.add(
-                        egui::Slider::new(&mut self.phase_capacity, 100.0..=2000.0)
+                        number_slider(&mut self.phase_capacity, 100.0..=2000.0)
                             .step_by(50.0)
                             .text("K"),
                     );
                     ui.add_space(12.0);
                     let max_harvest = 0.5 * self.phase_r * self.phase_capacity;
                     ui.add(
-                        egui::Slider::new(&mut self.harvest, 0.0..=max_harvest)
+                        number_slider(&mut self.harvest, 0.0..=max_harvest)
                             .step_by(5.0)
                             .text("odlov h"),
                     );
@@ -538,6 +528,7 @@ impl LinearLesson {
                 });
             ui.add_space(8.0);
             static_plot("l04_phase_solutions", plot_width, available.y)
+                .legend(Legend::default())
                 .x_grid_spacer(nice_spacer(t_max))
                 .x_axis_label("t")
                 .y_axis_label("y")
@@ -570,7 +561,10 @@ impl LinearLesson {
                      počátečních hodnot.",
                 );
                 ui.add_space(6.0);
-                if equilibria.is_empty() {
+                if equation.is_identically_zero() {
+                    ui.label(RichText::new("Rovnovážný stav je každé y.").strong());
+                    ui.label("Pro a = 0 a b = 0 se nic nemění: dy/dt = 0.");
+                } else if equilibria.is_empty() {
                     ui.label(RichText::new("Žádný rovnovážný stav.").strong());
                 } else {
                     ui.label(RichText::new("Rovnovážné stavy").strong());
@@ -612,20 +606,20 @@ impl LinearLesson {
     fn logistic_ui(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.r, 0.1..=2.0)
+                number_slider(&mut self.r, 0.1..=2.0)
                     .step_by(0.05)
                     .text("r (za rok)")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.capacity, 100.0..=2000.0)
+                number_slider(&mut self.capacity, 100.0..=2000.0)
                     .step_by(50.0)
                     .text("K"),
             );
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.n0, 1.0..=2000.0)
+                number_slider(&mut self.n0, 1.0..=2000.0)
                     .logarithmic(true)
                     .step_by(1.0)
                     .text("N(0)"),
@@ -652,6 +646,7 @@ impl LinearLesson {
         let available = ui.available_size();
         ui.horizontal_top(|ui| {
             static_plot("l04_logistic", available.x - SIDE_WIDTH - 16.0, available.y)
+                .legend(Legend::default())
                 .x_axis_label("čas (roky)")
                 .y_axis_label("N")
                 .show(ui, |plot_ui| {
@@ -699,9 +694,9 @@ impl LinearLesson {
                 ui.add_space(4.0);
                 ui.label(RichText::new("Řešení").strong());
                 ui.label(format!(
-                    "N(t) = {} / (1 + {}·e^(−{}·t))",
+                    "N(t) = {} / (1 {}·e^(−{}·t))",
                     format_number(capacity, 0),
-                    format_significant((capacity - n0) / n0, 4),
+                    format_term((capacity - n0) / n0, |v| format_significant(v, 4)),
                     format_number(r, 2)
                 ));
                 ui.add_space(6.0);
@@ -741,14 +736,14 @@ impl LinearLesson {
     fn house_ui(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.add(
-                egui::Slider::new(&mut self.house_k, 0.02..=1.0)
+                number_slider(&mut self.house_k, 0.02..=1.0)
                     .step_by(0.01)
                     .text("k (za hodinu)")
                     .custom_formatter(|value, _| format_number(value, 2)),
             );
             ui.add_space(12.0);
             ui.add(
-                egui::Slider::new(&mut self.house_initial, 0.0..=30.0)
+                number_slider(&mut self.house_initial, 0.0..=30.0)
                     .step_by(1.0)
                     .text("T(0) °C")
                     .custom_formatter(|value, _| format_number(value, 0)),
@@ -894,5 +889,31 @@ mod tests {
     fn clock_time_formats_hours() {
         assert_eq!(clock_time(14.0 + 3.508), "17:30");
         assert_eq!(clock_time(25.5), "1:30");
+    }
+
+    fn rendered(mut lesson: LinearLesson) -> Vec<String> {
+        super::super::widgets::testing::render(&mut lesson)
+    }
+
+    #[test]
+    fn formulas_have_single_sign() {
+        let texts = rendered(LinearLesson {
+            initial_temp: 5.0,
+            ambient: -5.0,
+            ..Default::default()
+        });
+        assert!(texts.iter().any(|t| t == "dT/dt = −0,10·(T + 5)"));
+        assert!(texts.iter().any(|t| t == "T(t) = −5 + 10·e^(−0,10·t)"));
+    }
+
+    #[test]
+    fn zero_equation_has_every_equilibrium() {
+        let texts = rendered(LinearLesson {
+            mode: Mode::PhaseLine,
+            a: 0.0,
+            b: 0.0,
+            ..Default::default()
+        });
+        assert!(texts.iter().any(|t| t == "Rovnovážný stav je každé y."));
     }
 }
